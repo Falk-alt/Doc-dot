@@ -33,7 +33,7 @@ Désinstaller : `app\Desinstaller.cmd`.
 
 ### Version 7.0 en préparation : un seul `DocDot.exe`
 
-Sans PowerShell ni VBScript. Construite et essayée sur Windows par GitHub (onglet Actions, fichier `DocDot-non-signe`). **Pas encore signée** : Smart App Control la bloque. Mémoire utilisée par l'application en fond : 43 Mo, contre 108 Mo pour la version en scripts, sur la même machine de test.
+Sans PowerShell ni VBScript. Construite et essayée sur Windows par GitHub (à télécharger sur la page [Releases](../../releases), préversion remplacée à chaque mise à jour). **Pas encore signée** : Smart App Control la bloque. Mémoire utilisée par l'application en fond : 43 Mo, contre 108 Mo pour la version en scripts, sur la même machine de test.
 
 ## Utiliser
 

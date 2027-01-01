@@ -17,6 +17,7 @@
 ## Version 7.0 (`.exe`, en attente de signature)
 - `Programme.cs` (entrée `/main:Programme`) remplace `Installer.ps1`, `Lanceur.vbs` et `DocDot.ps1` ; `DocDot.cs` reste partagé avec la 6.1.
 - Clic droit : `DocDot.exe clic <action>` dépose le `*.ask`. Construction et essai : `.github/workflows/construire.yml` et `tests/windows.ps1`.
+- La CI remplace la préversion `preversion` (page Releases) : une seule, jamais d'empilement.
 
 ## Tests
 `bash tests/run.sh` (mono) : 31 vérifications. Elles ne couvrent ni l'Explorateur, ni le VBS, ni le registre : essayer aussi sur un vrai Windows.

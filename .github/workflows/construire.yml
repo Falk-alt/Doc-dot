@@ -5,7 +5,7 @@ on:
     paths: ['app/**', 'tests/windows.ps1', '.github/workflows/construire.yml']
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write   # pour remplacer la préversion sur la page Releases
 jobs:
   construire:
     runs-on: windows-latest
@@ -29,3 +29,14 @@ jobs:
         with:
           name: DocDot-non-signe
           path: sortie/DocDot.exe
+      # Une seule preversion : l'ancienne est remplacee, rien ne s'accumule.
+      - name: Remplacer la préversion sur la page Releases
+        if: github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete preversion --yes --cleanup-tag || true
+          gh release create preversion sortie/DocDot.exe --target "$GITHUB_SHA" --prerelease \
+            --title "DocDot, préversion non signée" \
+            --notes "Construit et essayé automatiquement par GitHub à partir du code de ce dépôt. Non signé : Smart App Control le bloque tant que la signature n'est pas faite. Pour utiliser DocDot aujourd'hui, voir app/LISEZ-MOI.txt."
