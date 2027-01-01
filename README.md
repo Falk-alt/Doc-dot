@@ -138,4 +138,8 @@ Idée et logo : **Falkland**. Code développé avec l'aide de [Claude](https://c
 
 Code et logos sous licence [MIT](LICENSE) : utilise-les, modifie-les, partage-les, en gardant la mention « Copyright (c) 2027 Falkland ». Le nom « DocDot » reste réservé ([détails](marque/LICENCE.md)). Police Inter sous licence [SIL OFL](app/moteur/Inter-LICENCE.txt).
 
-[Code signing policy](CODE_SIGNING_POLICY.md)
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+
+**Pas encore active :** la demande n'a pas été envoyée et DocDot n'est pas signé. Auteur, relecteur et approbateur : [Falk-alt](https://github.com/Falk-alt). DocDot n'envoie rien sur le réseau. [Règles complètes, en anglais](CODE_SIGNING_POLICY.md).

@@ -2,6 +2,8 @@
 
 **Status: DocDot is not signed yet.** No application has been approved. This document describes how releases will be signed.
 
+Once an application is approved: Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+
 ## What gets signed
 
 Only binaries built from the source code of this repository by an automated build. Third-party files are not signed with the project certificate.

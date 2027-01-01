@@ -40,6 +40,9 @@ jobs:
           cat > notes.md <<'NOTES'
           **Bêta 7.0, non signée / unsigned 7.0 beta**
 
+          DocDot ajoute des pastilles de couleur aux dossiers Windows, avec un aperçu et le poids du dossier, depuis le clic droit.
+          DocDot adds colored dots to Windows folders, with a content preview and the folder size, from the right-click menu.
+
           **Français**
           - Windows affiche en général « Windows a protégé votre ordinateur » : **Informations complémentaires**, puis **Exécuter quand même**.
           - Si Smart App Control (Contrôle intelligent des applications) est activé, le fichier est bloqué, sans exception possible pour un seul fichier. Ne le désactive pas pour DocDot : attends la version signée.
@@ -51,6 +54,10 @@ jobs:
           - On a company-managed PC, "Run anyway" may not be allowed.
 
           Construit et essayé automatiquement par GitHub à partir du code de ce dépôt. / Built and tested automatically by GitHub from this repository.
+
+          **Code signing policy**
+
+          Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/). Pas encore active, ce fichier n'est pas signé. / Not active yet, this file is not signed. [Policy](https://github.com/Falk-alt/Doc-dot/blob/main/CODE_SIGNING_POLICY.md)
           NOTES
           gh release create preversion sortie/DocDot.exe --target "$GITHUB_SHA" --prerelease \
             --title "DocDot, bêta 7.0 non signée" \
