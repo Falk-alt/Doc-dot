@@ -1,0 +1,19 @@
+export DOCDOT_MUET=1 HOME="$W/h"; mkdir -p "$W/h/.local/share" "$W/T"; cd "$W/T"
+M="mono $W/dd.exe"; A=$W/h/.local/share/DocDot; F="$1"
+ok(){ if eval "$2"; then echo "OK   $1"; else echo "FAIL $1"; fi; }
+ini(){ iconv -f utf-16 -t utf-8 "$1/desktop.ini" 2>/dev/null; }
+mkdir "Été images" vide docs perso ancien; cp $IMG "Été images/a.png"; head -c 226000000 /dev/zero > "Été images/gros.bin"; echo x > docs/n.blend
+$M couleur Orange "Été images"; ok "couleur posee" 'ini "Été images" | grep -q "apercus/[0-9a-f]*_Orange_"'
+p1=$(ini "Été images"|grep IconR); rm "Été images/gros.bin"; $M actualiser "Été images"; ok "actualiser change l icone" '[ "$p1" != "$(ini "Été images"|grep IconR)" ]'
+ok "actualiser garde la couleur" 'ini "Été images" | grep -q _Orange_'
+$M couleur Bleu "Été images"; ok "changer de couleur" 'ini "Été images" | grep -q _Bleu_ && [ $(ini "Été images"|grep -c IconR) = 1 ]'
+$M couleur 12ABEF "Été images"; $M actualiser "Été images"; ok "couleur libre" 'ini "Été images" | grep -q _12ABEF_'
+$M retirer "Été images"; ok "retirer" '[ ! -e "Été images/desktop.ini" ] && ! grep -q images $A/dossiers.txt'
+$M actualiser vide; ok "actualiser sans pastille = avertit" '[ $? != 0 ]; grep -q "pas encore" $A/journal.txt'
+printf '[.ShellClassInfo]\r\nLocalizedResourceName=@shell32.dll,-21779\r\nIconResource=C:\\x.dll,-113\r\n' > perso/desktop.ini
+$M couleur Vert perso; $M couleur Rouge perso; $M retirer perso; ok "icone d origine rendue" 'ini perso | grep -q "^IconResource=C:.x.dll,-113" && ini perso | grep -q Localized && ! ini perso | grep -q DocDot'
+mkdir -p $W/h/.local/share/CouleursDossiers; printf '[.ShellClassInfo]\r\nIconResource=C:\\U\\AppData\\Local\\CouleursDossiers\\apercus\\0123456789abcdef_Violet_63870000.ico,0\r\n' > ancien/desktop.ini
+echo $W/T/ancien > $W/h/.local/share/CouleursDossiers/dossiers.txt; $M migrer; ok "migration ancienne version" 'ini ancien | grep -q "DocDot/apercus.*_Violet_"'
+$M couleur Rouge vide & $M couleur Jaune docs & wait; ok "deux en parallele" '[ $(grep -c . $A/dossiers.txt) = 3 ]'
+$M style; ok "style" 'grep -q teinte $A/style.txt'; $M toutretirer; ok "tout retirer" '[ -z "$(find . -name desktop.ini | grep -v perso)" ]'
+$M icones $W/T/ic; ok "icones menu" '[ $(ls ic | wc -l) = 7 ] && identify ic/Rouge.ico | head -1 | grep -q ICO'

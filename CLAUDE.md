@@ -1,0 +1,18 @@
+# DocDot : notes de développement
+
+## Règles
+- **Smart App Control est activé sur le PC cible.** Aucun `.exe` ni `.dll` livré. Aucun script livré qui arrive avec la marque « venu d'Internet » (`.cmd`, `.ps1`, `.vbs`…) : débloquer avant extraction, ou installer depuis un `git clone`. Ne jamais désactiver la protection.
+- Le moteur est du **C# 5** compilé en mémoire par Windows PowerShell 5.1 (`Add-Type`). Pas de syntaxe plus récente.
+- Avant tout nouveau changement du registre ou de Windows : l'expliquer et obtenir l'accord.
+- `.cmd`, `.ps1`, `.vbs` : garder les fins de ligne CRLF et le BOM (`.gitattributes` désactive la conversion).
+- Interface et messages en français, simples. Style voulu : sobre, façon Apple, rapide, sans F5.
+
+## Architecture
+- Clic droit (HKCU) → `wscript Lanceur.vbs` → dépose un fichier `*.ask` dans `%LOCALAPPDATA%\DocDot\file` → l'application résidente (`DocDot.ps1 agent`, classe `Agent`) l'exécute.
+- `Agent` surveille les dossiers colorés et redessine l'icône quand le contenu ou le poids change.
+- `DocDot.Mettre` dessine un `.ico` dans `apercus\`, puis écrit `desktop.ini` (l'icône d'origine est gardée en commentaire pour le retrait).
+- Un mutex `DocDot6` protège les écritures ; `agent.lock` garantit une seule application résidente.
+- `Installer.ps1` copie le moteur dans `%LOCALAPPDATA%\DocDot`, crée le menu et la clé `Run`, reprend l'ancienne version `CouleursDossiers`.
+
+## Tests
+`bash tests/run.sh` (mono) : 23 vérifications. Elles ne couvrent ni l'Explorateur, ni le VBS, ni le registre : essayer aussi sur un vrai Windows.

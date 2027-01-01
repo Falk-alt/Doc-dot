@@ -1,0 +1,25 @@
+﻿DocDot 6.1 : pastille de couleur, apercu du contenu et poids sur les dossiers Windows
+
+INSTALLER OU METTRE A JOUR
+1. Avant de decompresser : clic droit sur le zip > Proprietes > cocher "Debloquer" > OK.
+2. Decompresser, puis double-cliquer sur Installer.cmd
+
+CE QUE L'INSTALLATION CHANGE (compte actuel seulement, sans droits administrateur)
+- Registre : le menu clic droit "DocDot" et un demarrage avec Windows
+  (HKCU\Software\Microsoft\Windows\CurrentVersion\Run, visible dans Gestionnaire des taches > Applications de demarrage).
+- Fichiers : %LOCALAPPDATA%\DocDot
+- Dossiers colores : un fichier cache desktop.ini et l'attribut "lecture seule" (il ne bloque rien).
+- Application residente : un PowerShell invisible qui execute tes clics et tient les poids a jour.
+
+UTILISER
+Clic droit sur un dossier > DocDot
+- une couleur, ou Autre couleur...
+- Actualiser l'apercu (normalement inutile : DocDot suit les changements)
+- Style : dossier jaune + pastille, ou dossier colore
+- Retirer la pastille
+
+BON A SAVOIR
+- Pour ejecter une cle ou un disque externe qui contient des dossiers colores, DocDot peut le retenir :
+  ferme "Windows PowerShell" depuis le Gestionnaire des taches ou redemarre.
+- En cas de souci : %LOCALAPPDATA%\DocDot\journal.txt (il note aussi le temps pris par chaque action).
+- Police : Inter (licence SIL OFL, jointe).
