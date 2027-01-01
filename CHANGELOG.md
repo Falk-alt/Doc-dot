@@ -2,6 +2,9 @@
 
 ## 6.5 bêta
 
+- Logo horizontal (le D, un trait, DocDot), avec une lumière qui le traverse sur GitHub et suit la souris sur la page.
+- Page de présentation : démo à essayer (clic sur un dossier, choix de la couleur, ajout d'un fichier).
+- README complet en français et en anglais, avec un lien pour passer de l'un à l'autre.
 - Menus, messages et unités de poids en anglais quand Windows n'est pas en français (6.5 et 7.0).
 - Page de présentation en français et en anglais, avec un bouton pour changer.
 - L'installateur en scripts est maintenant essayé sur Windows par GitHub, dans les deux langues.

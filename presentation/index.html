@@ -38,20 +38,18 @@ button:focus-visible{outline:2px solid var(--dot);outline-offset:3px}
 .lueur.claire{width:340px;height:340px;margin:-170px 0 0 -170px;background:radial-gradient(closest-side,rgba(200,198,255,.66),rgba(150,147,255,.3) 38%,rgba(121,118,255,.08) 68%,transparent)}
 .halo{position:relative;display:block;width:max-content;margin:0 auto}
 .halo>img{position:relative}
-.halo::before,footer .mark::before,header .mark::before{content:"";position:absolute;border-radius:50%;pointer-events:none;
+.halo::before,footer .mark::before{content:"";position:absolute;border-radius:50%;pointer-events:none;
   background:radial-gradient(closest-side,rgba(121,118,255,.5),rgba(121,118,255,.22) 42%,rgba(121,118,255,.06) 70%,transparent);animation:souffle 5s ease-in-out infinite}
 .halo::before{inset:-42%}
 .halo>img{z-index:1}
 /* Sur les logos, la lueur est centrée sur le point. */
-footer .mark::before{left:65%;top:77%;width:80%;aspect-ratio:1;translate:-50% -50%}
-header .mark::before{left:90%;top:81%;width:110%;aspect-ratio:1;translate:-50% -50%}
-footer .mark img,header .mark img{position:relative}
+footer .mark::before{left:85%;top:50%;width:34%;aspect-ratio:1;translate:-50% -50%}
+footer .mark svg{position:relative;display:block;width:100%;height:auto}
 @keyframes souffle{0%,100%{opacity:.45;transform:scale(.88)}50%{opacity:1;transform:scale(1.12)}}
 .fige .halo::before,.fige .mark::before{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.halo::before,.mark::before{animation:none!important;opacity:.6}}
 
 header{display:flex;justify-content:space-between;align-items:center;padding-top:28px}
-header .mark{width:64px}
 header{gap:12px 20px;flex-wrap:wrap}
 header span{color:var(--muted);font-size:14px}
 .langues{display:flex;gap:4px;margin-left:auto}
@@ -60,7 +58,59 @@ header span{color:var(--muted);font-size:14px}
 .langues button[aria-pressed="true"]{background:#fff;color:#000}
 ol p a{color:var(--text)}
 
-.hero{text-align:center;padding-top:64px}
+.hero{text-align:center;padding-top:56px}
+.hero .actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.hero .actions .pill:first-child{background:#fff;color:#000;border-color:#fff}
+
+/* Logo vivant : la lumiere suit la souris, dans les lettres et derriere elles. */
+.logo-vivant{position:relative;width:min(560px,100%);margin:0 auto 52px}
+.logo-vivant svg{position:relative;display:block;width:100%;height:auto;overflow:visible}
+.logo-lueur{position:absolute;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;pointer-events:none;opacity:.5;transition:opacity .35s;will-change:transform;
+  background:radial-gradient(closest-side,rgba(121,118,255,.55),rgba(121,118,255,.2) 45%,rgba(121,118,255,.05) 72%,transparent)}
+.logo-vivant.suivi .logo-lueur{opacity:1}
+/* Lumiere d'ambiance qui accompagne la souris sur toute la page. */
+.curseur{position:fixed;left:0;top:0;width:640px;height:640px;margin:-320px 0 0 -320px;border-radius:50%;pointer-events:none;z-index:0;opacity:0;transition:opacity .5s;will-change:transform;
+  background:radial-gradient(closest-side,rgba(121,118,255,.17),rgba(121,118,255,.06) 50%,transparent)}
+.curseur.visible{opacity:1}
+.wrap{position:relative;z-index:1}
+.eclaire{position:relative}
+.eclaire::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(180px circle at var(--mx,50%) var(--my,50%),rgba(170,168,255,.2),rgba(121,118,255,.08) 45%,transparent 70%)}
+.eclaire:hover::after,.eclaire:focus-visible::after{opacity:1}
+
+/* Demo : une fenetre d'Explorateur a essayer. */
+#demo{scroll-margin-top:16px}
+.explorateur{margin-top:24px;border:1px solid var(--line);border-radius:18px;background:#1a1a1d}
+.barre{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);font-size:14px}
+.barre b{font-weight:600}
+.barre span{color:var(--muted)}
+.grille{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:16px}
+.tuile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border-radius:12px;min-width:0}
+.tuile:hover{background:rgba(255,255,255,.04)}
+.tuile.choisi{background:rgba(121,118,255,.14)}
+.tuile svg{width:min(150px,100%);height:auto;display:block;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.tuile:hover svg,.tuile:focus-visible svg{transform:translateY(-4px) scale(1.04)}
+.tuile.pop svg{animation:pop .45s cubic-bezier(.2,.8,.2,1)}
+.tuile .nom{font-size:14px;line-height:1.35;text-align:center;overflow-wrap:anywhere}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.08)}100%{transform:none}}
+.ctx{position:absolute;z-index:20;width:224px;text-align:left;background:rgba(38,38,44,.94);box-shadow:0 18px 50px rgba(0,0,0,.55);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.ctx[hidden]{display:none}
+.ctx .titre{padding:6px 10px 8px;color:var(--muted);font-size:12px}
+.ctx button{display:flex;align-items:center;gap:10px;width:100%;min-height:31px;padding:5px 10px;border-radius:7px;text-align:left}
+.ctx button:hover,.ctx button:focus-visible{background:rgba(121,118,255,.28);outline:0}
+.ctx button i{width:11px;height:11px;border-radius:50%;background:var(--c,transparent);flex:none}
+.ctx button[aria-checked="true"]{background:rgba(255,255,255,.09)}
+.ctx button:disabled{opacity:.4;cursor:default;background:none}
+.ctx input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.demo-bas{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.demo-bas p{flex:1 1 100%;min-height:1.6em;font-size:14px}
+@media (pointer:coarse){.ctx button{min-height:38px}}
+/* Petit écran : le menu devient un panneau en bas, toujours entier. */
+@media (max-width:760px){
+  .ctx.menu{position:fixed;left:12px;right:12px;bottom:12px;top:auto;width:auto;max-height:calc(100vh - 24px);overflow:auto;display:grid;grid-template-columns:1fr 1fr;align-content:start;column-gap:4px}
+  .ctx.menu[hidden]{display:none}
+  .ctx .titre,.ctx hr{grid-column:1/-1}
+}
 .hero p{margin:18px auto 0;color:var(--muted);max-width:46ch}
 
 /* Scène : dessinée en 680 x 440, mise à l'échelle de l'écran. */
@@ -138,11 +188,13 @@ dt{font-weight:650}
 dd{color:var(--muted);max-width:62ch}
 
 footer{padding:128px 0 72px;text-align:center}
-footer .mark{width:min(360px,70vw)}
+footer .mark{width:min(440px,84vw)}
 footer p{margin:28px auto 0;color:var(--muted);font-size:14px}
 
 @media (max-width:760px){
-  .hero{padding-top:44px}
+  .hero{padding-top:36px}
+  .logo-vivant{margin-bottom:36px}
+  .grille{grid-template-columns:repeat(2,1fr);padding:10px}
   .real{grid-template-columns:1fr;gap:20px}
   ol>li{grid-template-columns:32px 1fr}
   .aside{grid-column:2;justify-self:start;margin-top:16px}
@@ -152,9 +204,15 @@ footer p{margin:28px auto 0;color:var(--muted);font-size:14px}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<g id="dd-lettres"><path transform="translate(-339.58 -246.01)" d="M491.65,271.29q-6.41-11.68-17.44-18.48t-24.93-6.8h-109.7v46.49h31.49v-23.52h69.61q11.45,0,18.63,7.99,7.18,7.99,7.18,20.67,0,12.67-7.18,20.7-7.18,8.03-18.63,8.03h-37.29v-33.26h-31.49v56.15h77.38q13.91,0,24.93-6.76,11.03-6.76,17.44-18.43,6.42-11.68,6.42-26.43Q498.07,282.97,491.65,271.29Z"/><g transform="translate(6.88 -212.75)"><path d="M316.38,293.18h-51.26v-57.61h51.26q7.98,0,14.17,3.88t9.73,10.41,3.54,14.51-3.54,14.47-9.73,10.44T316.38,293.18ZM312.18,274.92q2.92,0,4.95-1.44,2.04-1.43,3.11-3.81,1.07-2.38,1.07-5.3,0-2.91-1.07-5.31-1.07-2.4-3.11-3.82-2.03-1.41-4.95-1.41h-24.6v21.09H312.18Z"/><path d="M404.45,235.42q7.14,1.35,12.52,4.54t8.44,8.64,3.07,13.59v4.2q0,8.14-3.07,13.57-3.06,5.42-8.44,8.63-5.38,3.22-12.52,4.57-7.14,1.35-15.28,1.35-8.15,0-15.3-1.35-7.16-1.35-12.54-4.57-5.38-3.21-8.45-8.63-3.06-5.43-3.06-13.57v-4.2q0-8.15,3.06-13.59,3.07-5.44,8.45-8.64,5.38-3.19,12.54-4.54,7.15-1.35,15.3-1.35Q397.31,234.07,404.45,235.42ZM406.01,264.97v-1.41q0-4.63-2.27-7.05-2.27-2.42-6.11-3.3-3.83-.88-8.46-.88-4.67,0-8.51.88-3.84.88-6.11,3.3-2.27,2.42-2.27,7.05v1.41q0,4.68,2.27,7.1,2.27,2.42,6.11,3.3,3.84.88,8.51.88,4.63,0,8.46-.88,3.84-.88,6.11-3.3Q406.01,269.65,406.01,264.97Z"/><path d="M490.03,269.22h23.02q-.6,7.24-3.82,12.15t-8.53,7.8-12.19,4.12-14.68,1.22q-8.15,0-15.28-1.35-7.14-1.35-12.54-4.55-5.4-3.19-8.47-8.63-3.06-5.45-3.06-13.59v-4.2q0-8.15,3.06-13.57,3.07-5.42,8.47-8.62,5.4-3.19,12.54-4.56,7.13-1.37,15.28-1.37,7.8,0,14.68,1.24,6.88,1.24,12.19,4.14,5.32,2.89,8.53,7.78,3.22,4.88,3.82,12.13h-23.02q-1.03-2.79-3.39-4.33-2.35-1.54-5.65-2.1-3.3-.56-7.16-.56-4.63,0-8.47.86-3.83.86-6.11,3.28-2.27,2.42-2.27,7.09v1.42q0,4.63,2.27,7.05,2.28,2.42,6.11,3.3,3.84.88,8.47.88,3.86,0,7.16-.58,3.3-.58,5.65-2.1Q489,272.05,490.03,269.22Z"/><g transform="translate(166.8 -68.03)"><path d="M404.56,361.21h-51.27v-57.61h51.27q7.97,0,14.16,3.88t9.73,10.41,3.54,14.51-3.54,14.47-9.73,10.44T404.56,361.21ZM400.36,342.95q2.91,0,4.95-1.44,2.03-1.44,3.11-3.81,1.07-2.38,1.07-5.3,0-2.91-1.07-5.31-1.08-2.4-3.11-3.82-2.04-1.41-4.95-1.41h-24.61v21.09H400.36Z"/><path d="M550.07,361.21h-22.46v-39.35h-26.71v-18.26h75.87v18.26h-26.7V361.21Z"/></g></g></g>
+<g id="dd-logo"><use href="#dd-lettres" fill="#fff"/><rect x="233" y="-2" width="2.6" height="107" rx="1.3" fill="#fff" fill-opacity=".34"/><clipPath id="dd-p1"><circle cx="517.86" cy="329.47" r="19.8"/></clipPath><clipPath id="dd-p2"><circle cx="467.54" cy="332.4" r="28.81"/></clipPath><g transform="translate(-339.58 -246.01)"><g clip-path="url(#dd-p1)"><image width="90" height="91" transform="translate(498.04 309.58) scale(.44)" href="data:image/png;base64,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"/></g></g><g transform="translate(6.88 -212.75)"><g transform="translate(166.8 -68.03)"><g clip-path="url(#dd-p2)"><image width="90" height="91" transform="translate(438.69 303.46) scale(.64)" href="data:image/png;base64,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"/></g></g></g></g>
+</defs>
+</svg>
+<div class="curseur" id="curseur" aria-hidden="true"></div>
 <div class="wrap">
 <header>
-  <span class="mark d" role="img" aria-label="DocDot"><img src="images/logo-d.svg" alt=""></span>
   <span>Version 6.5 bêta pour Windows 11</span>
   <div class="langues" role="group" aria-label="Langue / Language">
     <button type="button" data-langue="fr" lang="fr" aria-pressed="true">Français</button>
@@ -163,10 +221,21 @@ footer p{margin:28px auto 0;color:var(--muted);font-size:14px}
 </header>
 
 <main>
-<div class="hero">
+<div class="hero" id="hero">
+  <div class="logo-vivant" id="logoVivant">
+    <div class="logo-lueur" id="logoLueur" aria-hidden="true"></div>
+    <svg viewBox="0 -2 750.5 107" role="img" aria-label="DocDot">
+      <defs>
+        <radialGradient id="eclat" gradientUnits="userSpaceOnUse" cx="375" cy="50" r="160"><stop offset="0" stop-color="#7976ff"/><stop offset=".4" stop-color="#8f8dff" stop-opacity=".7"/><stop offset="1" stop-color="#7976ff" stop-opacity="0"/></radialGradient>
+        <mask id="forme" maskUnits="userSpaceOnUse" x="0" y="-2" width="751" height="107"><use href="#dd-lettres" fill="#fff"/></mask>
+      </defs>
+      <use href="#dd-logo"/>
+      <rect x="0" y="-2" width="751" height="107" fill="url(#eclat)" mask="url(#forme)"/>
+    </svg>
+  </div>
   <h1>Tes dossiers, d'un coup d'œil.</h1>
   <p>Une couleur, un aperçu du contenu et le poids, directement dans l'Explorateur Windows.</p>
-  <p><a class="pill lien" href="#installer">Comment l'installer</a></p>
+  <p class="actions"><a class="pill lien" href="#demo">Essayer</a><a class="pill lien" href="#installer">Comment l'installer</a></p>
 
   <div class="scene-box" id="box">
     <div class="scene" id="scene" aria-hidden="true">
@@ -193,25 +262,41 @@ footer p{margin:28px auto 0;color:var(--muted);font-size:14px}
   <p class="note">Animation de présentation. Dans l'Explorateur, DocDot change l'icône du dossier.</p>
 </div>
 
+<section id="demo">
+  <h2>Essaie DocDot</h2>
+  <p class="muted">Clique sur un dossier, puis choisis une couleur. Cette démo reproduit dans la page ce que DocDot fait dans l'Explorateur.</p>
+  <div class="explorateur eclaire" id="explorateur">
+    <div class="barre"><b id="chemin">Projets clients</b><span id="compte">6 dossiers</span></div>
+    <div class="grille" id="grille"></div>
+    <div class="menu ctx" id="ctx" role="menu" hidden></div>
+  </div>
+  <div class="demo-bas">
+    <button class="pill" type="button" id="ajout"></button>
+    <button class="pill" type="button" id="bascule" aria-pressed="false"></button>
+    <button class="pill" type="button" id="raz"></button>
+    <p class="muted" id="etat" role="status"></p>
+  </div>
+</section>
+
 <section id="installer">
   <h2>Installer DocDot, étape par étape</h2>
   <p class="muted">Pour Windows 11. Pas besoin de droits administrateur, et rien à désactiver dans Windows.</p>
   <ol>
     <li>
       <div><h3>Clic droit sur le zip, puis Propriétés</h3><p>Télécharge-le depuis <a href="https://github.com/Falk-alt/Doc-dot">la page GitHub de DocDot</a>, mais ne l'ouvre pas encore. Fais un clic droit dessus et choisis <b>Propriétés</b>.</p></div>
-      <div class="aside menu" aria-label="Menu du clic droit, Propriétés sélectionné"><span><i></i>Ouvrir</span><span><i></i>Extraire tout…</span><hr><span class="on"><i></i>Propriétés</span></div>
+      <div class="aside menu eclaire" aria-label="Menu du clic droit, Propriétés sélectionné"><span><i></i>Ouvrir</span><span><i></i>Extraire tout…</span><hr><span class="on"><i></i>Propriétés</span></div>
     </li>
     <li>
       <div><h3>Coche « Débloquer », puis OK</h3><p>En bas de l'onglet <b>Général</b>, à la ligne Sécurité, clique dans la case <b>Débloquer</b> pour la cocher, puis clique sur <b>OK</b>. Pas de case ? Le fichier n'est pas bloqué, passe à la suite.</p></div>
-      <div class="aside menu fenetre" aria-label="Fenêtre Propriétés avec la case Débloquer cochée"><span><b>Propriétés</b></span><hr><span>Sécurité :</span><span class="on"><em aria-hidden="true">✓</em>Débloquer</span><hr><span class="boutons"><u>OK</u><s>Annuler</s></span></div>
+      <div class="aside menu eclaire fenetre" aria-label="Fenêtre Propriétés avec la case Débloquer cochée"><span><b>Propriétés</b></span><hr><span>Sécurité :</span><span class="on"><em aria-hidden="true">✓</em>Débloquer</span><hr><span class="boutons"><u>OK</u><s>Annuler</s></span></div>
     </li>
     <li>
       <div><h3>Extrais le dossier</h3><p>Clic droit sur le zip, <b>Extraire tout…</b>, puis le bouton <b>Extraire</b>.</p></div>
-      <div class="aside menu" aria-label="Menu du clic droit, Extraire tout sélectionné"><span><i></i>Ouvrir</span><span class="on"><i></i>Extraire tout…</span><hr><span><i></i>Propriétés</span></div>
+      <div class="aside menu eclaire" aria-label="Menu du clic droit, Extraire tout sélectionné"><span><i></i>Ouvrir</span><span class="on"><i></i>Extraire tout…</span><hr><span><i></i>Propriétés</span></div>
     </li>
     <li>
       <div><h3>Double-clic sur « Installer DocDot »</h3><p>Ouvre le dossier extrait, puis <b>app</b>, et lance ce fichier. Une fenêtre noire s'ouvre : quand elle affiche « DocDot est installe », appuie sur une touche pour la fermer.</p></div>
-      <div class="aside menu" aria-label="Contenu du dossier app"><span><i></i>moteur</span><span><i></i>Desinstaller</span><span class="on"><i></i>Installer DocDot</span><span><i></i>LISEZ-MOI</span></div>
+      <div class="aside menu eclaire" aria-label="Contenu du dossier app"><span><i></i>moteur</span><span><i></i>Desinstaller</span><span class="on"><i></i>Installer DocDot</span><span><i></i>LISEZ-MOI</span></div>
     </li>
     <li>
       <div><h3>Colore ton premier dossier</h3><p>Clic droit sur un dossier, <b>Afficher plus d'options</b>, <b>DocDot</b>, puis choisis une couleur.</p></div>
@@ -250,7 +335,7 @@ footer p{margin:28px auto 0;color:var(--muted);font-size:14px}
   <ol>
     <li>
       <div><h3>Tu fais un clic droit sur un dossier</h3><p>Afficher plus d'options, puis DocDot, puis une couleur. Un réglage facultatif affiche le menu complet dès le premier clic droit.</p></div>
-      <div class="aside menu" aria-label="Aperçu du menu DocDot">
+      <div class="aside menu eclaire" aria-label="Aperçu du menu DocDot">
         <span style="--c:#ff453a"><i></i>Rouge</span><span style="--c:#ff7a00"><i></i>Orange</span><span style="--c:#ffd60a"><i></i>Jaune</span><span style="--c:#30d158"><i></i>Vert</span><span class="on" style="--c:#0a84ff"><i></i>Bleu</span><span style="--c:#af52de"><i></i>Violet</span><span style="--c:#8e8e93"><i></i>Gris</span><span><i></i>Autre couleur…</span><hr><span><i></i>Actualiser l'aperçu</span><span><i></i>Style : jaune ou coloré</span><hr><span><i></i>Retirer la pastille</span>
       </div>
     </li>
@@ -298,7 +383,7 @@ footer p{margin:28px auto 0;color:var(--muted);font-size:14px}
 </main>
 
 <footer>
-  <span class="mark word" role="img" aria-label="Doc Dot"><img src="images/logo-mot.svg" alt=""></span>
+  <span class="mark"><svg viewBox="0 -2 750.5 107" role="img" aria-label="DocDot"><use href="#dd-logo"/></svg></span>
   <p>Logo créé par Falkland<br>Mis à jour le 1er janvier 2027</p>
 </footer>
 </div>
@@ -311,6 +396,9 @@ footer p{margin:28px auto 0;color:var(--muted);font-size:14px}
     "Tes dossiers, d'un coup d'œil.":"Your folders, at a glance.",
     "Une couleur, un aperçu du contenu et le poids, directement dans l'Explorateur Windows.":"A color, a preview of what's inside and the size, right in Windows File Explorer.",
     "Comment l'installer":"How to install it",
+    "Essayer":"Try it",
+    "Essaie DocDot":"Try DocDot",
+    "Clique sur un dossier, puis choisis une couleur. Cette démo reproduit dans la page ce que DocDot fait dans l'Explorateur.":"Click a folder, then pick a color. This demo recreates, right in the page, what DocDot does in File Explorer.",
     "216 Mo":"216 MB","124 Mo":"124 MB","86 Mo":"86 MB","4,2 Mo":"4.2 MB","1,8 Mo":"1.8 MB",
     "affiche.psd":"poster.psd",
     "Projet client<small>4 fichiers</small>":"Client project<small>4 files</small>",
@@ -499,6 +587,216 @@ footer p{margin:28px auto 0;color:var(--muted);font-size:14px}
   [].forEach.call(document.querySelectorAll("[data-style]"),function(b){b.onclick=function(){style=b.dataset.style; show()}});
   show();
 
+  /* ---------- démo : une fenêtre d'Explorateur à essayer ----------
+     Les dossiers sont redessinés ici en SVG avec les mêmes cotes et teintes que le moteur (DocDot.cs, Tracer). */
+  var TEINTES=[["Rouge","Red","#ff453a"],["Orange","Orange","#ff7a00"],["Jaune","Yellow","#ffd60a"],["Vert","Green","#30d158"],["Bleu","Blue","#0a84ff"],["Violet","Purple","#af52de"],["Gris","Gray","#8e8e93"]];
+  var APERCUS=["affiche","video","brief","logo"];
+  function depart(){return [
+    {fr:"Boulangerie Martin",en:"Martin Bakery",vue:"affiche",mo:216,c:"#ff453a"},
+    {fr:"Studio Nova",en:"Studio Nova",vue:"video",mo:1840,c:"#0a84ff"},
+    {fr:"Atelier Lune",en:"Lune Workshop",vue:"logo-blanc",mo:2.4,c:null},
+    {fr:"Factures 2027",en:"2027 Invoices",vue:"brief",mo:48,c:null},
+    {fr:"Campagne été",en:"Summer campaign",vue:"logo",mo:612,c:"#30d158"},
+    {fr:"Archives",en:"Archive",vue:null,mo:0,c:null}]}
+  var dossiers=depart(), choisi=1, colore=false, minuteur=null, message=null;
+  function T(fr,en){return L==="en"?en:fr}
+  function src(n){return "images/"+n+".png"}
+  function poids(mo){
+    if(!mo) return T("0 o","0 B");
+    var go=mo>=1000, v=go?mo/1000:mo;
+    var n=v<10?(Math.round(v*10)/10).toString():String(Math.round(v));
+    return T(n.replace(".",",")+(go?" Go":" Mo"), n+(go?" GB":" MB"));
+  }
+  function mix(a,b,t){
+    var x=parseInt(a.slice(1),16),y=parseInt(b.slice(1),16),r=0;
+    [16,8,0].forEach(function(s){var p=(x>>s)&255,q=(y>>s)&255; r|=Math.round(p+(q-p)*t)<<s});
+    return "#"+(0x1000000+r).toString(16).slice(1);
+  }
+  function degrade(id,x1,y1,x2,y2,a,b,oa,ob){
+    return '<linearGradient id="'+id+'" gradientUnits="userSpaceOnUse" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"><stop offset="0" stop-color="'+a+'" stop-opacity="'+(oa===undefined?1:oa)+'"/><stop offset="1" stop-color="'+b+'" stop-opacity="'+(ob===undefined?1:ob)+'"/></linearGradient>';
+  }
+  function rond(x,y,w,h,r,plus){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" '+plus+'/>'}
+  function icone(d,i){
+    /* DocDot ne dessine aperçu et poids que sur les dossiers qui ont une couleur */
+    var teinter=colore&&!!d.c, ouvert=!!(d.c&&d.vue), u="t"+i;
+    var corps=teinter?mix(d.c,"#ffffff",.22):"#ffcc44", fond=teinter?mix(d.c,"#000000",.16):"#ecab1c", haut=teinter?mix(corps,"#ffffff",.38):"#ffe599";
+    var front=ouvert?575:(d.c?275:290), arriere="M35 175A50 50 0 0 1 85 125H335C381.75 125 373.25 195 420 195H915A50 50 0 0 1 965 245V835A50 50 0 0 1 915 885H85A50 50 0 0 1 35 835Z";
+    var s='<svg viewBox="0 0 1000 1000" aria-hidden="true"><defs>'+degrade(u+"a",0,124,0,885,teinter?mix(fond,"#ffffff",.08):"#fcbd1a",fond)+degrade(u+"f",34,front-1,966,886,haut,corps)+'<clipPath id="'+u+'d"><path d="'+arriere+'"/></clipPath></defs>';
+    for(var k=4;k>=1;k--) s+=rond(35-k*4,215,930+k*8,670+k*9,50+k*4,'fill="#000" fill-opacity=".07"');
+    s+='<path d="'+arriere+'" fill="url(#'+u+'a)"/>';
+    if(ouvert){
+      s+='<defs>'+degrade(u+"i",67,221,933,front,teinter?mix(d.c,"#ffffff",.66):"#fde4a3",teinter?mix(d.c,"#ffffff",.52):"#f3d285")+'</defs>'+rond(68,222,864,500,30,'fill="url(#'+u+'i)"');
+      if(d.vue==="logo-blanc"){
+        s+='<image href="'+src(d.vue)+'" x="100" y="250" width="800" height="305" preserveAspectRatio="xMidYMid meet" style="filter:drop-shadow(0 5px 7px rgba(0,0,0,.4))"/>';
+      }else{
+        s+='<defs>'+degrade(u+"p",0,249,0,671,"#ffffff","#e9ebf0")+'<clipPath id="'+u+'c">'+rond(120,250,760,420,32,'')+'</clipPath></defs>';
+        for(var m=3;m>=1;m--) s+=rond(120-m*4,250-m*2,760+m*8,420,32+m*4,'fill="#000" fill-opacity=".06"');
+        s+=rond(120,250,760,420,32,'fill="url(#'+u+'p)"')+'<image href="'+src(d.vue)+'" x="120" y="250" width="760" height="337" preserveAspectRatio="xMidYMid slice" clip-path="url(#'+u+'c)"/>'+rond(120,250,760,420,32,'fill="none" stroke="#000" stroke-opacity=".18" stroke-width="4"');
+      }
+      s+='<g clip-path="url(#'+u+'d)">'+rond(35,front-12,930,100,50,'fill="#000" fill-opacity=".15"')+'</g>';
+    }
+    s+=rond(35,front,930,885-front,50,'fill="url(#'+u+'f)"');
+    s+='<clipPath id="'+u+'l"><rect x="0" y="'+front+'" width="1000" height="50"/></clipPath>'+rond(35,front,930,885-front,50,'fill="none" stroke="#fff" stroke-opacity=".59" stroke-width="6" clip-path="url(#'+u+'l)"');
+    if(!d.c) return s+'</svg>';
+    var py=ouvert?720:745, px=835, r=83;
+    if(!teinter){
+      for(var n=3;n>=1;n--) s+='<circle cx="'+px+'" cy="'+(py+r*.09)+'" r="'+(r*(1+n*.06))+'" fill="#000" fill-opacity=".08"/>';
+      s+='<defs>'+degrade(u+"o",0,py-r,0,py+r,mix(d.c,"#ffffff",.22),d.c)+'</defs><circle cx="'+px+'" cy="'+py+'" r="'+r+'" fill="'+mix(d.c,"#000000",.24)+'"/><circle cx="'+px+'" cy="'+py+'" r="'+(r*.91)+'" fill="url(#'+u+'o)"/>';
+    }
+    s+='<defs>'+degrade(u+"b",0,py-108,0,py+108,"#1c1814","#12100e",.46,.59)+'</defs>';
+    s+='<rect class="fond-bulle" x="85" y="'+(py-107.5)+'" width="520" height="215" rx="107.5" fill="url(#'+u+'b)" stroke="#fff" stroke-opacity=".37" stroke-width="5"/>';
+    s+='<text class="poids" x="150" y="'+py+'" dominant-baseline="central" font-family="Inter, system-ui, sans-serif" font-weight="600" font-size="138" fill="#fff" data-max="'+((teinter?915:px-r-50)-85-130)+'">'+poids(d.mo)+'</text>';
+    return s+'</svg>';
+  }
+  /* la bulle prend la largeur du texte, comme dans le moteur */
+  function ajuster(el){
+    [].forEach.call(el.querySelectorAll("text.poids"),function(t){
+      t.removeAttribute("textLength");
+      var w=t.getComputedTextLength(), max=+t.dataset.max;
+      if(!w) return;
+      if(w>max){t.setAttribute("textLength",max); t.setAttribute("lengthAdjust","spacingAndGlyphs"); w=max}
+      t.parentNode.querySelector(".fond-bulle").setAttribute("width",w+130);
+    });
+  }
+
+  var grille=$("grille"), ctx=$("ctx"), explorateur=$("explorateur");
+  function nom(d){return T(d.fr,d.en)}
+  function nomTeinte(c){for(var i=0;i<TEINTES.length;i++) if(TEINTES[i][2]===c) return T(TEINTES[i][0],TEINTES[i][1]).toLowerCase(); return T("personnalisée","custom")}
+  function tuile(i){
+    var d=dossiers[i], b=grille.children[i];
+    b.innerHTML=icone(d,i)+'<span class="nom">'+nom(d)+'</span>';
+    b.classList.toggle("choisi",i===choisi);
+    b.setAttribute("aria-label",nom(d)+(d.c?", "+T("pastille ","dot: ")+nomTeinte(d.c)+", "+poids(d.mo):", "+T("sans pastille","no dot")));
+    ajuster(b);
+  }
+  function pop(i){var b=grille.children[i]; b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop")}
+  function etat(fr,en){message=[fr,en]; $("etat").textContent=T(fr,en)}
+  function libelles(){
+    var n=nom(dossiers[choisi]);
+    $("ajout").textContent=T("Ajouter un fichier dans « "+n+" »","Add a file to “"+n+"”");
+    $("bascule").textContent=T(colore?"Style : dossier coloré":"Style : jaune et pastille",colore?"Style: colored folder":"Style: yellow with dot");
+    $("bascule").setAttribute("aria-pressed",String(colore));
+    $("raz").textContent=T("Recommencer","Start over");
+    $("chemin").textContent=T("Projets clients","Client projects");
+    $("compte").textContent=T(dossiers.length+" dossiers",dossiers.length+" folders");
+    $("etat").textContent=message?T(message[0],message[1]):"";
+  }
+  function choisir(i){
+    var avant=choisi; choisi=i;
+    grille.children[avant].classList.remove("choisi"); grille.children[i].classList.add("choisi"); libelles();
+  }
+  function demo(){
+    fermer();
+    dossiers.forEach(function(_,i){tuile(i)});
+    libelles();
+  }
+  function fermer(retour){
+    if(ctx.hidden) return;
+    ctx.hidden=true;
+    if(retour) grille.children[choisi].focus();
+  }
+  function colorer(c){
+    var d=dossiers[choisi]; d.c=c; tuile(choisi); pop(choisi);
+    if(c) etat("Couleur appliquée : l'aperçu et le poids apparaissent.","Color applied: the preview and size show up.");
+    else etat("Pastille retirée : le dossier reprend son icône d'origine.","Dot removed: the folder gets its original icon back.");
+  }
+  function article(texte,action,plus){
+    var b=document.createElement("button"); b.type="button"; b.setAttribute("role","menuitem"); b.innerHTML="<i></i>"; b.appendChild(document.createTextNode(texte));
+    b.onclick=function(e){e.stopPropagation(); action()}; if(plus) plus(b); ctx.appendChild(b); return b;
+  }
+  function ouvrir(i,x,y){
+    choisir(i);
+    var d=dossiers[i];
+    ctx.innerHTML='<div class="titre">DocDot · '+nom(d)+'</div>';
+    TEINTES.forEach(function(c){
+      article(T(c[0],c[1]),function(){fermer(true); colorer(c[2])},function(b){b.setAttribute("role","menuitemradio"); b.setAttribute("aria-checked",String(d.c===c[2])); b.style.setProperty("--c",c[2])});
+    });
+    var pipette=document.createElement("input"); pipette.type="color"; pipette.value=d.c||"#7976ff"; pipette.tabIndex=-1; pipette.setAttribute("aria-hidden","true");
+    pipette.oninput=function(){colorer(pipette.value)};
+    pipette.onchange=function(){colorer(pipette.value); fermer(true)};
+    pipette.onclick=function(e){e.stopPropagation()};
+    article(T("Autre couleur…","Other color…"),function(){pipette.click()});
+    ctx.appendChild(pipette);
+    ctx.appendChild(document.createElement("hr"));
+    article(T("Actualiser l'aperçu","Refresh preview"),function(){fermer(true); tuile(choisi); pop(choisi); etat("Aperçu actualisé.","Preview refreshed.")});
+    article(T("Style : jaune ou coloré","Style: yellow or colored"),function(){fermer(true); basculer()});
+    ctx.appendChild(document.createElement("hr"));
+    article(T("Retirer la pastille","Remove dot"),function(){fermer(true); colorer(null)},function(b){b.disabled=!d.c});
+    ctx.hidden=false;
+    /* près du pointeur, sans sortir de la fenêtre ni de l'écran (sur petit écran, la feuille de style le pose en bas) */
+    var r=explorateur.getBoundingClientRect(), bas=matchMedia("(max-width:760px)").matches;
+    ctx.style.left=bas?"":Math.max(8,Math.min(x-r.left,r.width-ctx.offsetWidth-8))+"px";
+    ctx.style.top=bas?"":(Math.max(8,Math.min(y,innerHeight-ctx.offsetHeight-8))-r.top)+"px";
+    ctx.querySelector("button").focus({preventScroll:true});
+  }
+  function basculer(){
+    colore=!colore; dossiers.forEach(function(_,i){tuile(i)}); pop(choisi); libelles();
+  }
+  dossiers.forEach(function(_,i){
+    var b=document.createElement("button"); b.type="button"; b.className="tuile eclaire"; b.setAttribute("aria-haspopup","menu");
+    function depuis(e){
+      var r=b.getBoundingClientRect();
+      /* au clavier, il n'y a pas de pointeur : le menu s'ouvre sur le dossier */
+      ouvrir(i, e.clientX||r.left+r.width/2, e.clientY||r.top+r.height/2);
+    }
+    b.onclick=function(e){e.stopPropagation(); depuis(e)};
+    b.oncontextmenu=function(e){e.preventDefault(); depuis(e)};
+    grille.appendChild(b);
+  });
+  ctx.addEventListener("keydown",function(e){
+    var l=[].filter.call(ctx.querySelectorAll("button"),function(b){return !b.disabled}), k=l.indexOf(document.activeElement);
+    if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault(); l[(k+(e.key==="ArrowDown"?1:l.length-1))%l.length].focus()}
+    if(e.key==="Escape"){e.preventDefault(); fermer(true)}
+    if(e.key==="Tab") fermer(true);
+  });
+  document.addEventListener("click",function(e){if(!ctx.contains(e.target)) fermer()});
+  $("ajout").onclick=function(){
+    var i=choisi, d=dossiers[i];
+    if(!d.c){etat("Ce dossier n'a pas de pastille, DocDot ne le surveille pas. Choisis d'abord une couleur.","This folder has no dot, so DocDot isn't watching it. Pick a color first."); return}
+    clearTimeout(minuteur);
+    etat("Nouveau fichier. DocDot attend 1,5 s de calme…","New file. DocDot waits for 1.5 quiet seconds…");
+    minuteur=setTimeout(function(){
+      d.vue=APERCUS[(APERCUS.indexOf(d.vue)+1)%APERCUS.length]; d.mo=d.mo?d.mo+Math.max(1,Math.round(d.mo*.12)):24;
+      tuile(i); pop(i); etat("Aperçu et poids à jour, sans F5.","Preview and size updated, no F5.");
+    },1500);
+  };
+  $("bascule").onclick=basculer;
+  $("raz").onclick=function(){clearTimeout(minuteur); dossiers=depart(); choisi=1; colore=false; message=null; demo()};
+  if(document.fonts) document.fonts.ready.then(function(){ajuster(grille)});
+
+  /* ---------- lumière qui suit la souris ---------- */
+  var calme=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var curseur=$("curseur"), vivant=$("logoVivant"), lueurLogo=$("logoLueur"), eclat=$("eclat"), hero=$("hero");
+  var souris={x:-999,y:-999}, amb={x:0,y:0,pose:false}, lum={x:375,y:50}, surHero=false;
+  document.addEventListener("pointermove",function(e){
+    souris.x=e.clientX; souris.y=e.clientY;
+    if(!amb.pose){amb.x=e.clientX; amb.y=e.clientY; amb.pose=true}
+    curseur.classList.add("visible");
+    var h=hero.getBoundingClientRect(), v=vivant.getBoundingClientRect();
+    surHero=e.clientY<v.bottom+180 && e.clientY>h.top-80;
+    var c=e.target.closest&&e.target.closest(".eclaire");
+    for(;c;c=c.parentElement&&c.parentElement.closest(".eclaire")){
+      var r=c.getBoundingClientRect(); c.style.setProperty("--mx",(e.clientX-r.left)+"px"); c.style.setProperty("--my",(e.clientY-r.top)+"px");
+    }
+  },{passive:true});
+  function eteindre(){curseur.classList.remove("visible"); surHero=false; amb.pose=false}
+  document.documentElement.addEventListener("pointerleave",eteindre);
+  document.addEventListener("pointercancel",eteindre);
+  document.addEventListener("pointerup",function(e){if(e.pointerType==="touch") eteindre()});
+  function lumiere(now){
+    var v=vivant.getBoundingClientRect(), k=calme?1:.12, but;
+    if(surHero) but={x:(souris.x-v.left)/v.width*750.5, y:(souris.y-v.top)/v.height*107-2};
+    else if(calme) but={x:641,y:50};                               // au repos : sur le point
+    else but={x:375+330*Math.sin(now/1800), y:50+30*Math.cos(now/1300)};   // sans souris, la lumière se promène seule
+    lum.x+=(but.x-lum.x)*k; lum.y+=(but.y-lum.y)*k;
+    eclat.setAttribute("cx",lum.x.toFixed(1)); eclat.setAttribute("cy",lum.y.toFixed(1));
+    lueurLogo.style.transform="translate3d("+(lum.x/750.5*v.width)+"px,"+((lum.y+2)/107*v.height)+"px,0)";
+    vivant.classList.toggle("suivi",surHero);
+    if(amb.pose){amb.x+=(souris.x-amb.x)*k; amb.y+=(souris.y-amb.y)*k; curseur.style.transform="translate3d("+amb.x+"px,"+amb.y+"px,0)"}
+    requestAnimationFrame(lumiere);
+  }
+  requestAnimationFrame(lumiere);
+
   /* langue : chaque texte garde sa version française, l'anglais vient du dictionnaire EN */
   var ZONES="h1,h2,h3,p,dt,dd,figcaption,header>span,.time,.aside small,.menu span,.name,.bubble,.file b,.file span,.pill:not(#play)";
   var textes=[], attributs=[];
@@ -512,7 +810,7 @@ footer p{margin:28px auto 0;color:var(--muted);font-size:14px}
     textes.forEach(function(t){t[0].innerHTML=l==="en"?t[2]:t[1]});
     attributs.forEach(function(t){t[0].setAttribute(t[1],l==="en"?t[3]:t[2])});
     [].forEach.call(document.querySelectorAll("[data-langue]"),function(b){b.setAttribute("aria-pressed",String(b.dataset.langue===l))});
-    label(); show();
+    label(); show(); demo();
   }
   [].forEach.call(document.querySelectorAll("[data-langue]"),function(b){
     b.onclick=function(){langue(b.dataset.langue); try{localStorage.setItem("docdot-langue",b.dataset.langue)}catch(e){}};

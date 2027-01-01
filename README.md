@@ -2,12 +2,13 @@
   <img src="marque/v2/docdot-banniere.svg" width="720" alt="Logo DocDot">
 </p>
 
+<p align="center"><strong>Français</strong> · <a href="README.en.md">English</a></p>
+
 <h3 align="center">Une pastille de couleur sur tes dossiers Windows, pour repérer tout de suite ce qui compte.</h3>
 
 <p align="center">
-  <a href="#installer">Installer</a> ·
+  <a href="#installer">Comment l'installer</a> ·
   <a href="#à-quoi-ça-sert">À quoi ça sert</a> ·
-  <a href="#in-english">In English</a> ·
   <a href="../../issues">Une question ou un bug</a>
 </p>
 
@@ -15,7 +16,7 @@
   <img src="presentation/apercu.webp" width="720" alt="Animation : un dossier client s'ouvre et montre ses fichiers, son poids et sa pastille de couleur">
 </p>
 
-<p align="center"><em>Animation de présentation. Dans l'Explorateur, DocDot change l'icône du dossier, comme ci-dessous.</em></p>
+<p align="center"><em>Animation de présentation. Dans l'Explorateur, DocDot change l'icône du dossier, comme ci-dessous.<br>La page <code>presentation/index.html</code> (à ouvrir dans un navigateur) permet d'essayer DocDot sans l'installer.</em></p>
 
 <p align="center">
   <img src="presentation/images/Rouge-jaune.png" width="128" alt="Dossier jaune avec aperçu, poids et pastille rouge">
@@ -95,16 +96,6 @@ Elle est compilée et testée sur Windows par GitHub, et disponible en préversi
 
 </details>
 
-## In English
-
-Windows has no color tags for folders. **DocDot adds them to File Explorer**: right-click a folder, pick a color, done. The folder icon then shows a color dot, a preview of the latest visual file, and the folder size. Handy when you handle many client folders and need to spot the urgent ones.
-
-Free, open source, no ads, and nothing is sent over the Internet. Windows 11, no administrator rights needed. The menus follow your Windows language: French on a French Windows, English everywhere else.
-
-**Install:** [download the zip](https://github.com/Falk-alt/Doc-dot/archive/refs/heads/main.zip), right-click it > **Properties** > tick **Unblock** > **OK**, extract it, then open `app` and double-click **Installer DocDot**. DocDot is not code-signed yet, so the Unblock step matters. Please don't turn off any Windows protection.
-
-**Uninstall:** double-click `app\Desinstaller.cmd`.
-
 ## La suite
 
 - Signature du code, pour installer sans manipulation ([où on en est](docs/signature.md)).
@@ -125,7 +116,7 @@ Une idée, un bug ? [Ouvre une « issue »](../../issues). Ton message y sera pu
 | `app/moteur/` | Moteur C# (`DocDot.cs`), programme 7.0 (`Programme.cs`), police Inter |
 | `marque/v2/` | Logo actuel |
 | `marque/` (hors `v2/`) | Première proposition de logo, gardée pour mémoire |
-| `presentation/` | Page animée (`index.html`, à ouvrir dans un navigateur) et ses images |
+| `presentation/` | Page animée avec démo à essayer (`index.html`, à ouvrir dans un navigateur) et ses images |
 | `tests/` | Tests du moteur (Linux, mono) et essai complet du `.exe` (`windows.ps1`, GitHub) |
 | `historique/v5/` | Code de l'ancienne version, pour mémoire |
 

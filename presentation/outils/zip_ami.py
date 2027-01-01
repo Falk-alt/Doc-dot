@@ -17,6 +17,7 @@ def remplace(avant, apres):
 # images choisies par le script de la page
 remplace("""'<img src="images/'+f[2]+'.png" alt="">""", """'<img src="'+IMG[f[2]+'.png']+'" alt="">""")
 remplace('img.src="images/"+teinte+"-"+style+".png";', 'img.src=IMG[teinte+"-"+style+".png"];')
+remplace('return "images/"+n+".png"', 'return IMG[n+".png"]')
 remplace('var LOOP=10', 'var IMG=%s;\n  var LOOP=10' % json.dumps({n: d for n, d in images.items() if n.endswith('.png')}))
 for nom, donnees in images.items():
     page = page.replace('src="images/%s"' % nom, 'src="%s"' % donnees)
