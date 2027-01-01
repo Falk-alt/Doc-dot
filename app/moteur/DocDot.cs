@@ -1,4 +1,4 @@
-﻿// DocDot 6.4 : pastille de couleur, apercu du contenu et poids sur les dossiers Windows.
+﻿// DocDot 6.5 : pastille de couleur, apercu du contenu et poids sur les dossiers Windows.
 // Une application residente (le "guetteur") execute les clics sans rien recharger et tient les poids a jour.
 // Contrainte : C# 5 (compilateur fourni avec Windows). Pas de $"", pas de ?. ni de nameof.
 using System;
@@ -27,6 +27,12 @@ public static class DocDot
     static readonly string FichierStyle = Path.Combine(Racine, "style.txt");
     static readonly string Journal = Path.Combine(Racine, "journal.txt");
     static readonly bool Muet = Environment.GetEnvironmentVariable("DOCDOT_MUET") == "1";
+
+    // Langue : francais si Windows est en francais, anglais sinon. DOCDOT_LANGUE=fr ou en force le choix (tests).
+    static readonly string Langue = Environment.GetEnvironmentVariable("DOCDOT_LANGUE");
+    internal static readonly bool Anglais = Langue == "en" || (Langue != "fr"
+        && System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName != "fr");
+    internal static string T(string fr, string en) { return Anglais ? en : fr; }
 
     static readonly Dictionary<string, string> Teintes = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) {
         { "Rouge", "FF453A" }, { "Orange", "FF7A00" }, { "Jaune", "FFD60A" }, { "Vert", "30D158" },
@@ -63,15 +69,15 @@ public static class DocDot
                     else if (action == "migrer") return ToutActualiser(AncienneListe);
                     else if (action == "toutretirer") return ToutRetirer();
                     else if (action == "icones" && a.Length == 2) IconesMenu(a[1]);
-                    else throw new Avis("Commande inconnue : " + string.Join(" ", a));
+                    else throw new Avis(T("Commande inconnue : ", "Unknown command: ") + string.Join(" ", a));
                 } finally { if (pris) verrou.ReleaseMutex(); }
             }
             return 0;
         } catch (Exception e) {
             Noter("ERREUR " + string.Join(" | ", a) + " : " + e.GetType().Name + " " + e.Message);
             string m = e is Avis ? e.Message
-                : e is UnauthorizedAccessException ? "Windows refuse de modifier ce dossier (il est prot\u00e9g\u00e9)."
-                : "Cette action n'a pas abouti.\n\n" + e.Message + "\n\nD\u00e9tail dans " + Journal;
+                : e is UnauthorizedAccessException ? T("Windows refuse de modifier ce dossier (il est prot\u00e9g\u00e9).", "Windows won't let DocDot change this folder (it is protected).")
+                : T("Cette action n'a pas abouti.", "This action didn't work.") + "\n\n" + e.Message + "\n\n" + T("D\u00e9tail dans ", "Details in ") + Journal;
             Dire(m);
             return 1;
         }
@@ -137,13 +143,13 @@ public static class DocDot
     internal static void Actualiser(string d)
     {
         string c = CouleurDe(d);
-        if (c == null) throw new Avis("Ce dossier n'a pas encore de pastille.\nChoisis d'abord une couleur.");
+        if (c == null) throw new Avis(T("Ce dossier n'a pas encore de pastille.\nChoisis d'abord une couleur.", "This folder has no dot yet.\nPick a color first."));
         Marquer(d, c);
     }
 
     internal static void Retirer(string d)
     {
-        if (CouleurDe(d) == null) { Natif.Prevenir(d, -1); throw new Avis("Ce dossier n'a pas de pastille DocDot."); }
+        if (CouleurDe(d) == null) { Natif.Prevenir(d, -1); throw new Avis(T("Ce dossier n'a pas de pastille DocDot.", "This folder has no DocDot dot.")); }
         EcrireIcone(d, null);
         Desinscrire(d);
         try { File.Delete(Path.Combine(Apercus, Cle(d) + ".sig")); } catch { }
@@ -207,15 +213,15 @@ public static class DocDot
     {
         string hex;
         if (!Teintes.TryGetValue(nom, out hex)) hex = nom;
-        if (!Regex.IsMatch(hex, "^[0-9A-Fa-f]{6}$")) throw new Avis("Couleur inconnue : " + nom);
+        if (!Regex.IsMatch(hex, "^[0-9A-Fa-f]{6}$")) throw new Avis(T("Couleur inconnue : ", "Unknown color: ") + nom);
         return Color.FromArgb(255, Convert.ToInt32(hex.Substring(0, 2), 16), Convert.ToInt32(hex.Substring(2, 2), 16), Convert.ToInt32(hex.Substring(4, 2), 16));
     }
 
     internal static string Verifier(string d)
     {
         d = Path.GetFullPath(d.Trim('"'));
-        if (!Directory.Exists(d)) throw new Avis("Dossier introuvable :\n" + d);
-        if (Path.GetPathRoot(d) == d) throw new Avis("Un disque entier ne peut pas recevoir de pastille.");
+        if (!Directory.Exists(d)) throw new Avis(T("Dossier introuvable :\n", "Folder not found:\n") + d);
+        if (Path.GetPathRoot(d) == d) throw new Avis(T("Un disque entier ne peut pas recevoir de pastille.", "A whole drive can't have a dot."));
         return d.TrimEnd(Path.DirectorySeparatorChar);
     }
 
@@ -225,13 +231,13 @@ public static class DocDot
             return BitConverter.ToString(h.ComputeHash(Encoding.UTF8.GetBytes(d.ToLowerInvariant()))).Replace("-", "").Substring(0, 16).ToLowerInvariant();
     }
 
-    // Toujours 3 chiffres au plus : "12 Ko", "216 Mo", "1,2 Go".
+    // Toujours 3 chiffres au plus : "12 Ko", "216 Mo", "1,2 Go" (en anglais : "12 KB", "216 MB", "1.2 GB").
     internal static string FormatPoids(long octets)
     {
-        string[] u = { "o", "Ko", "Mo", "Go", "To" };
+        string[] u = Anglais ? new string[] { "B", "KB", "MB", "GB", "TB" } : new string[] { "o", "Ko", "Mo", "Go", "To" };
         double v = octets; int i = 0;
         while (v >= 999.5 && i < u.Length - 1) { v /= 1024; i++; }
-        string n = i > 0 && v < 9.95 ? v.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture).Replace('.', ',') : Math.Round(v).ToString("0");
+        string n = i > 0 && v < 9.95 ? v.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture).Replace('.', Anglais ? '.' : ',') : Math.Round(v).ToString("0");
         return n + " " + u[i];
     }
 
@@ -370,7 +376,7 @@ static class Agent
                 });
             } catch (Exception e) {
                 DocDot.Noter("ERREUR " + string.Join(" | ", a) + " : " + e.Message);
-                DocDot.Dire(e is Avis ? e.Message : "Cette action n'a pas abouti.\n\n" + e.Message);
+                DocDot.Dire(e is Avis ? e.Message : DocDot.T("Cette action n'a pas abouti.", "This action didn't work.") + "\n\n" + e.Message);
             }
         }
         return true;

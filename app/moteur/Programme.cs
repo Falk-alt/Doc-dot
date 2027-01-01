@@ -36,7 +36,7 @@ static class Programme
             return DocDot.Main(a);                  // agent et commandes du moteur
         } catch (Exception e) {
             DocDot.Noter("ERREUR " + string.Join(" | ", a) + " : " + e.Message);
-            DocDot.Dire(e is Avis ? e.Message : "Cette action n'a pas abouti.\n\n" + e.Message);
+            DocDot.Dire(e is Avis ? e.Message : DocDot.T("Cette action n'a pas abouti.", "This action didn't work.") + "\n\n" + e.Message);
             return 1;
         }
     }
@@ -52,7 +52,8 @@ static class Programme
     {
         if (!File.Exists(Installe)) return Installer();
         if (Muet) return Installer();
-        DialogResult r = MessageBox.Show("DocDot est d\u00e9j\u00e0 install\u00e9.\n\nOui : r\u00e9installer ou mettre \u00e0 jour.\nNon : d\u00e9sinstaller.", "DocDot",
+        DialogResult r = MessageBox.Show(DocDot.T("DocDot est d\u00e9j\u00e0 install\u00e9.\n\nOui : r\u00e9installer ou mettre \u00e0 jour.\nNon : d\u00e9sinstaller.",
+                "DocDot is already installed.\n\nYes: reinstall or update.\nNo: uninstall."), "DocDot",
             MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question, MessageBoxDefaultButton.Button3, MessageBoxOptions.DefaultDesktopOnly);
         return r == DialogResult.Yes ? Installer() : r == DialogResult.No ? Desinstaller() : 0;
     }
@@ -61,7 +62,13 @@ static class Programme
 
     static int Installer()
     {
-        if (!Demander("Installer DocDot pour ton compte ?\n\nCe qui sera ajout\u00e9, sans droits administrateur :\n"
+        if (!Demander(DocDot.Anglais
+                    ? "Install DocDot for your account?\n\nWhat gets added, without administrator rights:\n"
+                    + "\u2022 a \"DocDot\" menu when you right-click a folder\n"
+                    + "\u2022 a small app that starts with Windows\n"
+                    + "\u2022 the folder " + DocDot.Racine + "\n"
+                    + "\u2022 DocDot in the list of installed apps, so you can remove it"
+                    : "Installer DocDot pour ton compte ?\n\nCe qui sera ajout\u00e9, sans droits administrateur :\n"
                     + "\u2022 un menu \u00ab DocDot \u00bb au clic droit sur les dossiers\n"
                     + "\u2022 une petite application lanc\u00e9e au d\u00e9marrage de Windows\n"
                     + "\u2022 le dossier " + DocDot.Racine + "\n"
@@ -87,11 +94,11 @@ static class Programme
         }
         int i = 1;
         foreach (string c in new string[] { "Rouge", "Orange", "Jaune", "Vert", "Bleu", "Violet", "Gris" })
-            Entree(i++, c, "couleur " + c, Path.Combine(icones, c + ".ico"), false);
-        Entree(8, "Autre couleur...", "choisir", null, false);
-        Entree(9, "Actualiser l'aper\u00e7u", "actualiser", null, true);
-        Entree(10, "Style : jaune ou color\u00e9 (tous les dossiers)", "style", null, false);
-        Entree(11, "Retirer la pastille", "retirer", null, true);
+            Entree(i++, NomCouleur(c), "couleur " + c, Path.Combine(icones, c + ".ico"), false);
+        Entree(8, DocDot.T("Autre couleur...", "Other color..."), "choisir", null, false);
+        Entree(9, DocDot.T("Actualiser l'aper\u00e7u", "Refresh preview"), "actualiser", null, true);
+        Entree(10, DocDot.T("Style : jaune ou color\u00e9 (tous les dossiers)", "Style: yellow or colored (all folders)"), "style", null, false);
+        Entree(11, DocDot.T("Retirer la pastille", "Remove dot"), "retirer", null, true);
 
         using (RegistryKey r = u.CreateSubKey(Demarrage)) r.SetValue("DocDot", "\"" + Installe + "\" agent");
         using (RegistryKey r = u.CreateSubKey(Applications)) {
@@ -107,8 +114,22 @@ static class Programme
         DocDot.Main(new string[] { "tout" });        // redessine les dossiers deja colores
         DemarrerAgent();
         DocDot.Noter("Installe");
-        DocDot.Dire("DocDot est install\u00e9.\n\nClic droit sur un dossier > DocDot.");
+        DocDot.Dire(DocDot.T("DocDot est install\u00e9.\n\nClic droit sur un dossier > DocDot.", "DocDot is installed.\n\nRight-click a folder > DocDot."));
         return 0;
+    }
+
+    // Le nom affiche change avec la langue ; la commande garde le nom francais, compris par le moteur.
+    static string NomCouleur(string c)
+    {
+        switch (c) {
+            case "Rouge": return DocDot.T(c, "Red");
+            case "Jaune": return DocDot.T(c, "Yellow");
+            case "Vert": return DocDot.T(c, "Green");
+            case "Bleu": return DocDot.T(c, "Blue");
+            case "Violet": return DocDot.T(c, "Purple");
+            case "Gris": return DocDot.T(c, "Gray");
+            default: return c;                          // Orange
+        }
     }
 
     static void Entree(int num, string texte, string commande, string icone, bool separateur)
@@ -124,7 +145,7 @@ static class Programme
     static void Extraire(string nom)
     {
         using (Stream s = Assembly.GetExecutingAssembly().GetManifestResourceStream(nom)) {
-            if (s == null) throw new Avis("Fichier manquant dans le programme : " + nom);
+            if (s == null) throw new Avis(DocDot.T("Fichier manquant dans le programme : ", "File missing from the program: ") + nom);
             using (FileStream f = File.Create(Path.Combine(DocDot.Racine, nom))) s.CopyTo(f);
         }
     }
@@ -133,7 +154,8 @@ static class Programme
 
     static int Desinstaller()
     {
-        if (!Demander("D\u00e9sinstaller DocDot ?\n\nLes pastilles seront retir\u00e9es et les dossiers reprendront leur ic\u00f4ne d'origine.",
+        if (!Demander(DocDot.T("D\u00e9sinstaller DocDot ?\n\nLes pastilles seront retir\u00e9es et les dossiers reprendront leur ic\u00f4ne d'origine.",
+                               "Uninstall DocDot?\n\nThe dots will be removed and folders will get their original icons back."),
                       MessageBoxButtons.OKCancel, DialogResult.OK)) return 0;
         // Un programme ne peut pas supprimer le dossier d'ou il tourne : on continue depuis une copie temporaire.
         string moi = Assembly.GetExecutingAssembly().Location;
@@ -151,7 +173,8 @@ static class Programme
         Directory.CreateDirectory(DocDot.Racine);
         Arreter();
         if (DocDot.Main(new string[] { "toutretirer" }) != 0)
-            throw new Avis("Certaines pastilles n'ont pas pu \u00eatre retir\u00e9es (disque d\u00e9branch\u00e9 ?). Rien n'a \u00e9t\u00e9 supprim\u00e9.");
+            throw new Avis(DocDot.T("Certaines pastilles n'ont pas pu \u00eatre retir\u00e9es (disque d\u00e9branch\u00e9 ?). Rien n'a \u00e9t\u00e9 supprim\u00e9.",
+                                    "Some dots couldn't be removed (drive unplugged?). Nothing was deleted."));
         RegistryKey u = Registry.CurrentUser;
         u.DeleteSubKeyTree(Cle, false);
         u.DeleteSubKeyTree(Applications, false);
@@ -161,7 +184,7 @@ static class Programme
             try { Directory.Delete(DocDot.Racine, true); }
             catch (Exception) { if (essai >= 20) throw; Thread.Sleep(250); }
         }
-        if (!Muet) MessageBox.Show("DocDot est d\u00e9sinstall\u00e9.", "DocDot", MessageBoxButtons.OK, MessageBoxIcon.Information,
+        if (!Muet) MessageBox.Show(DocDot.T("DocDot est d\u00e9sinstall\u00e9.", "DocDot is uninstalled."), "DocDot", MessageBoxButtons.OK, MessageBoxIcon.Information,
                                    MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
         return 0;
     }
@@ -211,7 +234,7 @@ static class Programme
             Thread.Sleep(250);
             if (!AgentLance()) return;
         }
-        throw new Avis("DocDot est encore ouvert. Red\u00e9marre le PC puis recommence.");
+        throw new Avis(DocDot.T("DocDot est encore ouvert. Red\u00e9marre le PC puis recommence.", "DocDot is still open. Restart your PC and try again."));
     }
 
     // Menu complet de Windows 11 des le premier clic droit (reglage facultatif, DocDot.exe menudirect).
@@ -219,8 +242,10 @@ static class Programme
     {
         bool actif;
         using (RegistryKey k = Registry.CurrentUser.OpenSubKey(Menu11)) actif = k != null;
-        if (!Demander((actif ? "R\u00e9tablir le menu de Windows 11" : "Afficher le menu complet d\u00e8s le premier clic droit")
-                      + " ?\n\nL'Explorateur va red\u00e9marrer.", MessageBoxButtons.OKCancel, DialogResult.OK)) return;
+        if (!Demander(DocDot.T((actif ? "R\u00e9tablir le menu de Windows 11" : "Afficher le menu complet d\u00e8s le premier clic droit")
+                      + " ?\n\nL'Explorateur va red\u00e9marrer.",
+                      (actif ? "Bring back the Windows 11 menu" : "Show the full menu on the first right-click")
+                      + "?\n\nFile Explorer will restart."), MessageBoxButtons.OKCancel, DialogResult.OK)) return;
         if (actif) Registry.CurrentUser.DeleteSubKeyTree(Menu11, false);
         else using (RegistryKey k = Registry.CurrentUser.CreateSubKey(Menu11 + @"\InprocServer32")) k.SetValue("", "");
         foreach (Process p in Process.GetProcessesByName("explorer")) p.Kill();
