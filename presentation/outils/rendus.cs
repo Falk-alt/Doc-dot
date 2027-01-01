@@ -20,6 +20,8 @@ static class Rendus
             Color bleu = ColorTranslator.FromHtml("#0A84FF");
             foreach (int t in new int[] { 16, 32, 64, 128 }) Ecrire(Dessin.Dossier(t, bleu, false, c, "216 Mo"), a[1], "taille-" + t);
             Ecrire(Dessin.Dossier(256, bleu, false, null, "0 o"), a[1], "vide");
+            using (var logo = new Bitmap(a[1] + "/logo-blanc.png"))
+                Ecrire(Dessin.Dossier(256, bleu, false, new Contenu { Image = logo }, "2,4 Mo"), a[1], "sans-fond");
         }
     }
 

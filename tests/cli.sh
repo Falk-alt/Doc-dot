@@ -17,6 +17,12 @@ echo $W/T/ancien > $W/h/.local/share/CouleursDossiers/dossiers.txt; $M migrer; o
 $M couleur Rouge vide & $M couleur Jaune docs & wait; ok "deux en parallele" '[ $(grep -c . $A/dossiers.txt) = 3 ]'
 $M style; ok "style" 'grep -q teinte $A/style.txt'; $M toutretirer; ok "tout retirer" '[ -z "$(find . -name desktop.ini | grep -v perso)" ]'
 mkdir blanc; convert -size 400x300 xc:none -fill white -draw "circle 200,150 200,60" png32:blanc/logo.png
-$M couleur Bleu blanc; ico=$(ini blanc | sed -n 's/^IconResource=\(.*\),0.*/\1/p' | tr -d '\r'); l=$(convert "$ico[9]" -format '%[fx:int(255*p{35,60}.intensity)]' info: 2>/dev/null)
-ok "logo blanc sur feuille sombre ($l)" '[ -n "$l" ] && [ "$l" -lt 110 ]'; $M retirer blanc
+$M couleur Bleu blanc; ico=$(ini blanc | sed -n 's/^IconResource=\(.*\),0.*/\1/p' | tr -d '\r')
+px(){ convert "$ico[9]" -format "%[pixel:p{$1}]" info: 2>/dev/null; }     # image 256 px de l'icone
+ok "logo blanc sans feuille derriere" '[ -n "$(px 35,60)" ] && [ "$(px 35,60)" = "$(px 14,60)" ]'
+ok "logo blanc visible" '[ $(convert "$ico[9]" -format "%[fx:int(255*p{128,101}.intensity)]" info:) -gt 240 ]'
+ok "logo : le haut du dossier reste degage" '[ "$(px 128,53)" = "$(px 14,53)" ]'; $M retirer blanc
+mkdir photo; convert -size 400x300 xc:red png24:photo/p.png
+$M couleur Bleu photo; ico=$(ini photo | sed -n 's/^IconResource=\(.*\),0.*/\1/p' | tr -d '\r')
+ok "image : le haut du dossier reste degage" '[ -n "$(px 128,53)" ] && [ "$(px 128,53)" = "$(px 14,53)" ] && [ "$(px 128,100)" != "$(px 14,100)" ]'; $M retirer photo
 $M icones $W/T/ic; ok "icones menu" '[ $(ls ic | wc -l) = 7 ] && identify ic/Rouge.ico | head -1 | grep -q ICO'

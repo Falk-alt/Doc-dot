@@ -1,4 +1,4 @@
-﻿// DocDot 6.2 : pastille de couleur, apercu du contenu et poids sur les dossiers Windows.
+﻿// DocDot 6.3 : pastille de couleur, apercu du contenu et poids sur les dossiers Windows.
 // Une application residente (le "guetteur") execute les clics sans rien recharger et tient les poids a jour.
 // Contrainte : C# 5 (compilateur fourni avec Windows). Pas de $"", pas de ?. ni de nameof.
 using System;
@@ -507,7 +507,7 @@ class Poids
 class Contenu : IDisposable
 {
     public Bitmap Image; public bool EstIcone; public RectangleF Zone; public string Source = "";
-    public bool Detoure, Clair;        // detoure : beaucoup de transparence (logo) ; clair : a poser sur une feuille sombre
+    public bool Detoure, Clair;        // detoure : beaucoup de transparence (logo) ; clair : ombre de contour renforcee
     static string Empreinte(FileInfo x) { return x.FullName + "@" + x.LastWriteTimeUtc.Ticks; }
     public void Dispose() { if (Image != null) Image.Dispose(); }
 
@@ -647,7 +647,7 @@ static class Dessin
         Color haut = Mix(corps, Color.White, .38f);
         float x = .035f * s, w = .93f * s, y = .125f * s, bas = .885f * s, r = .05f * s;
         bool ouvert = c != null;
-        float front = (ouvert ? .555f : .275f) * s;
+        float front = (ouvert ? .575f : .275f) * s;
 
         if (t >= 32) for (int i = 4; i >= 1; i--)               // ombre portee douce
             using (GraphicsPath p = Rond(x - i * .004f * s, y + .09f * s, w + i * .008f * s, bas - y - .09f * s + i * .009f * s, r + i * .004f * s))
@@ -656,7 +656,7 @@ static class Dessin
         using (GraphicsPath p = Arriere(x, y, w, bas - y, r, s))
         using (var o = new LinearGradientBrush(new PointF(0, y - 1), new PointF(0, bas), Mix(fond, Color.White, .08f), fond)) g.FillPath(o, p);
 
-        if (ouvert) Feuille(g, s, c, .085f * s, .19f * s, .83f * s, .48f * s, front);
+        if (ouvert) Apercu(g, s, c, front);
 
         using (GraphicsPath p = Rond(x, front, w, bas - front, r)) {
             if (ouvert) using (GraphicsPath q = Rond(x, front - .012f * s, w, .1f * s, r)) using (var o = new SolidBrush(Color.FromArgb(38, 0, 0, 0))) {
@@ -712,38 +712,61 @@ static class Dessin
         return police ?? (police = new FontFamily(GenericFontFamilies.SansSerif));
     }
 
-    // La feuille qui depasse du dossier. "front" : haut du panneau avant, donc fin de la partie visible.
-    static void Feuille(Graphics g, float s, Contenu c, float x, float y, float w, float h, float front)
+    // Ce qui depasse du dossier, pose directement sur le panneau arriere, sans feuille de fond.
+    // Rien ne monte au-dessus de "haut" : le bord superieur du dossier reste toujours degage.
+    // "front" : haut du panneau avant, donc fin de la partie visible.
+    static void Apercu(Graphics g, float s, Contenu c, float front)
     {
         if (c.Image != null && c.Zone.IsEmpty) Analyser(c);      // calcule une seule fois pour les 10 tailles
-        bool entier = c.EstIcone || c.Detoure;                   // icone ou logo : montre en entier
-        bool sombre = c.Image != null && entier && c.Clair;      // blanc sur blanc ne se voit pas
-        using (GraphicsPath p = Rond(x, y, w, h, .032f * s)) {
-            Color haut = sombre ? Color.FromArgb(70, 72, 82) : Color.White, bas = sombre ? Color.FromArgb(38, 39, 46) : Color.FromArgb(233, 235, 240);
-            using (var o = new LinearGradientBrush(new PointF(0, y - 1), new PointF(0, y + h), haut, bas)) g.FillPath(o, p);
+        float haut = .235f * s;
+        if (c.Image != null && (c.EstIcone || c.Detoure)) {      // pictogramme ou logo : jamais recadre
+            // Une icone peut passer un peu derriere le rabat, un logo reste entier au-dessus.
+            float bw = (c.EstIcone ? .56f : .80f) * s, bh = c.EstIcone ? .40f * s : front - .02f * s - haut;
+            RectangleF z = c.Zone;
+            float k = Math.Min(bw / z.Width, bh / z.Height);
+            Rectangle d = Rectangle.Round(new RectangleF((s - z.Width * k) / 2, haut + (bh - z.Height * k) / 2, z.Width * k, z.Height * k));
+            Contour(g, s, c, d);
+            using (var at = new ImageAttributes()) {
+                at.SetWrapMode(WrapMode.TileFlipXY);
+                g.DrawImage(c.Image, d, z.X, z.Y, z.Width, z.Height, GraphicsUnit.Pixel, at);
+            }
+            return;
+        }
+        // Image pleine (photo, video, page) : elle a deja son fond, coins arrondis. Sinon une feuille vide.
+        float x = .12f * s, w = .76f * s, h = .42f * s, r = .032f * s;
+        for (int i = 3; i >= 1; i--) using (GraphicsPath o = Rond(x - i * .004f * s, haut - i * .002f * s, w + i * .008f * s, h, r + i * .004f * s))
+        using (var b = new SolidBrush(Color.FromArgb(16, 0, 0, 0))) g.FillPath(b, o);
+        using (GraphicsPath p = Rond(x, haut, w, h, r)) {
+            using (var o = new LinearGradientBrush(new PointF(0, haut - 1), new PointF(0, haut + h), Color.White, Color.FromArgb(233, 235, 240))) g.FillPath(o, p);
             if (c.Image != null) {
                 Region clip = g.Clip; g.SetClip(p);
                 using (var at = new ImageAttributes()) {
                     at.SetWrapMode(WrapMode.TileFlipXY);
                     RectangleF z = c.Zone;
-                    float vis = front - y;
-                    if (entier) {
-                        float bw = (c.EstIcone ? .46f * s : w * .88f), bh = vis * .86f;
-                        float k = Math.Min(bw / z.Width, bh / z.Height);
-                        var d = new RectangleF(x + (w - z.Width * k) / 2, y + (vis - z.Height * k) / 2, z.Width * k, z.Height * k);
-                        g.DrawImage(c.Image, Rectangle.Round(d), z.X, z.Y, z.Width, z.Height, GraphicsUnit.Pixel, at);
-                    } else {
-                        // image pleine : on remplit la partie visible, centree sur le sujet
-                        vis += .012f * s;
-                        float rap = w / vis, sw = z.Width, sh = sw / rap;
-                        if (sh > z.Height) { sh = z.Height; sw = sh * rap; }
-                        var d = new RectangleF(x, y, w, vis);
-                        g.DrawImage(c.Image, Rectangle.Round(d), z.X + (z.Width - sw) / 2, z.Y + (z.Height - sh) * .42f, sw, sh, GraphicsUnit.Pixel, at);
-                    }
+                    float vis = front - haut + .012f * s, rap = w / vis, sw = z.Width, sh = sw / rap;
+                    if (sh > z.Height) { sh = z.Height; sw = sh * rap; }     // on remplit la partie visible, centree sur le sujet
+                    g.DrawImage(c.Image, Rectangle.Round(new RectangleF(x, haut, w, vis)), z.X + (z.Width - sw) / 2, z.Y + (z.Height - sh) * .42f, sw, sh, GraphicsUnit.Pixel, at);
                 }
                 g.Clip = clip;
             }
             using (var l = new Pen(Color.FromArgb(45, 0, 0, 0), Math.Max(1f, .004f * s))) g.DrawPath(l, p);
+        }
+    }
+
+    // Ombre qui suit la forme : un logo blanc reste lisible sur le dossier, sans rien derriere lui.
+    static void Contour(Graphics g, float s, Contenu c, Rectangle d)
+    {
+        var m = new ColorMatrix(new float[][] { new float[5], new float[5], new float[5],
+            new float[] { 0, 0, 0, c.Clair ? .085f : .022f, 0 }, new float[] { 0, 0, 0, 0, 1 } });
+        using (var at = new ImageAttributes()) {
+            at.SetColorMatrix(m); at.SetWrapMode(WrapMode.TileFlipXY);
+            RectangleF z = c.Zone;
+            foreach (float rayon in new float[] { .006f, .012f })
+                for (int i = 0; i < 8; i++) {
+                    Rectangle o = d;
+                    o.Offset((int)Math.Round(Math.Cos(i * Math.PI / 4) * rayon * s), (int)Math.Round((Math.Sin(i * Math.PI / 4) * rayon + .006f) * s));
+                    g.DrawImage(c.Image, o, z.X, z.Y, z.Width, z.Height, GraphicsUnit.Pixel, at);
+                }
         }
     }
 

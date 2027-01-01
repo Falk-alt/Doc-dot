@@ -1,4 +1,4 @@
-﻿DocDot 6.2 : pastille de couleur, apercu du contenu et poids sur les dossiers Windows
+﻿DocDot 6.3 : pastille de couleur, apercu du contenu et poids sur les dossiers Windows
 
 INSTALLER OU METTRE A JOUR
 1. Avant de decompresser : clic droit sur le zip > Proprietes > cocher "Debloquer" > OK.

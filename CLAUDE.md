@@ -19,7 +19,7 @@
 - Clic droit : `DocDot.exe clic <action>` dépose le `*.ask`. Construction et essai : `.github/workflows/construire.yml` et `tests/windows.ps1`.
 
 ## Tests
-`bash tests/run.sh` (mono) : 28 vérifications. Elles ne couvrent ni l'Explorateur, ni le VBS, ni le registre : essayer aussi sur un vrai Windows.
+`bash tests/run.sh` (mono) : 31 vérifications. Elles ne couvrent ni l'Explorateur, ni le VBS, ni le registre : essayer aussi sur un vrai Windows.
 « deux en parallele » puis « tout retirer » échouent parfois sous mono (environ 1 fois sur 7, déjà avant la 6.2) : le mutex n'y est pas partagé entre processus.
 
 ## À chaque mise à jour

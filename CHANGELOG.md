@@ -1,5 +1,11 @@
 # Historique
 
+## 6.3 bêta
+
+- Icônes et logos agrandis, posés directement sur le dossier, sans feuille de fond.
+- Plus rien ne monte jusqu'au bord supérieur du dossier.
+- Les logos blancs restent lisibles grâce à une ombre qui suit leur forme.
+
 ## 6.2 bêta
 
 - Contenu des dossiers plus grand (aperçus et icônes), vignettes en 512 px.
