@@ -3,6 +3,7 @@
 ## 6.4 bêta
 
 - Dossier aux teintes de Windows 11, avec son fond intérieur crème derrière le contenu.
+- Nouveaux logos (point redessiné) sur la page, l'animation et l'icône du programme.
 - Ombre renforcée autour des logos blancs.
 
 ## 6.3 bêta
