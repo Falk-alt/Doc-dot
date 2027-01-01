@@ -8,7 +8,7 @@ Version actuelle : **6.4 bêta** (Windows 11).
 
 *Animation de présentation. Dans l'Explorateur, DocDot change l'icône du dossier.*
 
-Page animée complète : [Fonctionnement de DocDot](https://claude.ai/artifact/CFRHew4inFdmzxgpuMRgit) (privée).
+Page animée complète : `presentation/index.html`, à ouvrir dans un navigateur depuis une copie de ce dossier.
 
 ## Comment ça marche
 
@@ -62,7 +62,7 @@ Détails et limites : [app/LISEZ-MOI.txt](app/LISEZ-MOI.txt). En cas de souci : 
 
 ## Licence et signature
 
-Code sous licence [MIT](LICENSE). Le nom et les logos restent réservés ([marque/LICENCE.md](marque/LICENCE.md)).
+Code et logos sous licence [MIT](LICENSE). Logos créés par Falkland. Le nom « DocDot » reste réservé ([marque/LICENCE.md](marque/LICENCE.md)).
 
 DocDot n'est pas encore signé : voir [où on en est](docs/signature.md) et la [Code signing policy](CODE_SIGNING_POLICY.md).
 
