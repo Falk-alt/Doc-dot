@@ -4,7 +4,7 @@ Pastilles de couleur, aperçu du contenu et poids sur les dossiers Windows, dire
 
 Version actuelle : **6.4 bêta** (Windows 11).
 
-<img src="presentation/apercu.webp" width="680" alt="Animation de présentation : un dossier s'ouvre et montre ses fichiers">
+<img src="presentation/apercu.webp" width="720" alt="Animation de présentation : un dossier s'ouvre et montre ses fichiers">
 
 *Animation de présentation. Dans l'Explorateur, DocDot change l'icône du dossier.*
 

@@ -26,4 +26,5 @@
 ## À chaque mise à jour
 - Mettre à jour `CHANGELOG.md`, la section « Comment ça marche » du `README.md` et `presentation/index.html` (puis la page animée en ligne).
 - Si le dessin des icônes change : `bash presentation/outils/rendus.sh`.
+- Si la page animée change : `bash presentation/outils/apercu.sh` (aperçu du README).
 - Garder le programme léger (moins de 500 Ko installés aujourd'hui, surtout la police).
