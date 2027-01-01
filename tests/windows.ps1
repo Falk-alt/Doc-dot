@@ -86,7 +86,7 @@ Verifier 'ancienne application lancee' (Attendre { Test-Path "$Base\file" } 30)
 Set-Content -LiteralPath "$Base\file\1.ask" -Value 'couleur', 'Bleu', $essai -Encoding Unicode
 Verifier 'ancienne application : pastille' (Attendre { (Ini $essai) -match '_Bleu_' } 30)
 Start-Sleep -Seconds 20
-Memoire 'version scripts 6.1' $ps
+Memoire 'version scripts' $ps
 Set-Content -LiteralPath "$Base\file\2.ask" -Value 'quitter' -Encoding Unicode
 [void]$ps.WaitForExit(10000)
 

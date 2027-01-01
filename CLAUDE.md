@@ -20,6 +20,7 @@
 
 ## Tests
 `bash tests/run.sh` (mono) : 28 vérifications. Elles ne couvrent ni l'Explorateur, ni le VBS, ni le registre : essayer aussi sur un vrai Windows.
+« deux en parallele » puis « tout retirer » échouent parfois sous mono (environ 1 fois sur 7, déjà avant la 6.2) : le mutex n'y est pas partagé entre processus.
 
 ## À chaque mise à jour
 - Mettre à jour `CHANGELOG.md`, la section « Comment ça marche » du `README.md` et `presentation/index.html` (puis la page animée en ligne).
