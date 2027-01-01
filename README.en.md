@@ -7,6 +7,12 @@
 <h3 align="center">A color dot on your Windows folders, so you can spot what matters right away.</h3>
 
 <p align="center">
+  <a href="https://github.com/Falk-alt/Doc-dot/actions/workflows/construire.yml"><img src="https://github.com/Falk-alt/Doc-dot/actions/workflows/construire.yml/badge.svg" alt="Windows build"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-7976FF" alt="MIT"></a>
+  <img src="https://img.shields.io/badge/Windows-11-151515" alt="Windows 11">
+</p>
+
+<p align="center">
   <a href="#install">How to install it</a> ·
   <a href="#what-its-for">What it's for</a> ·
   <a href="../../issues">A question or a bug</a>
@@ -19,11 +25,26 @@
 <p align="center"><em>Demo animation. In File Explorer, DocDot changes the folder's icon, as below.<br>Open <code>presentation/index.html</code> in a browser to try DocDot without installing it.</em></p>
 
 <p align="center">
-  <img src="presentation/images/Rouge-jaune.png" width="128" alt="Yellow folder with preview, size and red dot">
-  <img src="presentation/images/Orange-jaune.png" width="128" alt="Yellow folder with an orange dot">
-  <img src="presentation/images/Vert-jaune.png" width="128" alt="Yellow folder with a green dot">
-  <img src="presentation/images/Bleu-colore.png" width="128" alt="Folder colored blue all over">
+  <img src="presentation/images/Rouge-jaune.png" width="96" alt="Yellow folder with a red dot">
+  <img src="presentation/images/Orange-jaune.png" width="96" alt="Yellow folder with a orange dot">
+  <img src="presentation/images/Jaune-jaune.png" width="96" alt="Yellow folder with a yellow dot">
+  <img src="presentation/images/Vert-jaune.png" width="96" alt="Yellow folder with a green dot">
+  <img src="presentation/images/Bleu-jaune.png" width="96" alt="Yellow folder with a blue dot">
+  <img src="presentation/images/Violet-jaune.png" width="96" alt="Yellow folder with a purple dot">
+  <img src="presentation/images/Gris-jaune.png" width="96" alt="Yellow folder with a gray dot">
 </p>
+
+<p align="center">
+  <img src="presentation/images/Rouge-colore.png" width="96" alt="Folder colored red all over">
+  <img src="presentation/images/Orange-colore.png" width="96" alt="Folder colored orange all over">
+  <img src="presentation/images/Jaune-colore.png" width="96" alt="Folder colored yellow all over">
+  <img src="presentation/images/Vert-colore.png" width="96" alt="Folder colored green all over">
+  <img src="presentation/images/Bleu-colore.png" width="96" alt="Folder colored blue all over">
+  <img src="presentation/images/Violet-colore.png" width="96" alt="Folder colored purple all over">
+  <img src="presentation/images/Gris-colore.png" width="96" alt="Folder colored gray all over">
+</p>
+
+<p align="center"><em>Seven colors, as a dot or on the whole folder, chosen folder by folder.</em></p>
 
 Windows has no color tags for folders. DocDot adds them to File Explorer, with no new window to learn: right-click, pick a color, done.
 
@@ -102,6 +123,21 @@ It is built and tested on Windows by GitHub, and available as a pre-release on t
 
 </details>
 
+## How it was built
+
+DocDot was born on January 1, 2027. Each version was tried on a real PC or on Windows by GitHub, fixed, then replaced by the next one.
+
+| Version | What it brought |
+|---|---|
+| 6.1 | Dot, preview and size, updated without pressing F5 |
+| 6.2 | Bigger content, visible white logos |
+| 6.3 | Icons and logos placed straight on the folder |
+| 6.4 | Windows 11 folder tones, new logos |
+| 6.5 | English, a page to try it, style chosen folder by folder |
+| 7.0 (pre-release) | A single `.exe` file, less memory |
+
+[Builds](https://github.com/Falk-alt/Doc-dot/actions) · [Detailed history, in French](CHANGELOG.md) · [7.0 pre-release](../../releases) · [Every change](../../commits/main)
+
 ## What's next
 
 - Code signing, to install without extra steps ([current status, in French](docs/signature.md)).
@@ -121,10 +157,8 @@ An idea, a bug? [Open an issue](../../issues). Your message will be public there
 | `app/` | The program and its installer |
 | `app/moteur/` | C# engine (`DocDot.cs`), 7.0 program (`Programme.cs`), Inter font |
 | `marque/v2/` | Current logo |
-| `marque/` (outside `v2/`) | First logo proposal, kept for reference |
 | `presentation/` | Animated page with a demo to try (`index.html`, open it in a browser) and its images |
 | `tests/` | Engine tests (Linux, mono) and full `.exe` test (`windows.ps1`, GitHub) |
-| `historique/v5/` | Code of the old version, kept for reference |
 
 Changes in each version, in French: [CHANGELOG.md](CHANGELOG.md).
 

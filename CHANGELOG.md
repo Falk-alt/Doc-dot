@@ -2,6 +2,8 @@
 
 ## 6.5 bêta
 
+- Page d'accueil GitHub : toutes les couleurs, le chemin parcouru et l'état de la compilation.
+- Retrait de l'ancien logo et du code de la version 5 (ils restent dans l'historique Git).
 - Correction : « Pastille ou dossier coloré » ne change plus que le dossier cliqué. Avant, il changeait tous les dossiers.
 - Correction : la mise à jour pouvait s'arrêter à moitié quand l'ancienne application tenait encore la police.
 - Section « Code signing policy » avec la mention demandée par SignPath (pas encore active).

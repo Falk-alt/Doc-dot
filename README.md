@@ -7,6 +7,12 @@
 <h3 align="center">Une pastille de couleur sur tes dossiers Windows, pour repérer tout de suite ce qui compte.</h3>
 
 <p align="center">
+  <a href="https://github.com/Falk-alt/Doc-dot/actions/workflows/construire.yml"><img src="https://github.com/Falk-alt/Doc-dot/actions/workflows/construire.yml/badge.svg" alt="Construction Windows"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-7976FF" alt="MIT"></a>
+  <img src="https://img.shields.io/badge/Windows-11-151515" alt="Windows 11">
+</p>
+
+<p align="center">
   <a href="#installer">Comment l'installer</a> ·
   <a href="#à-quoi-ça-sert">À quoi ça sert</a> ·
   <a href="../../issues">Une question ou un bug</a>
@@ -19,11 +25,26 @@
 <p align="center"><em>Animation de présentation. Dans l'Explorateur, DocDot change l'icône du dossier, comme ci-dessous.<br>La page <code>presentation/index.html</code> (à ouvrir dans un navigateur) permet d'essayer DocDot sans l'installer.</em></p>
 
 <p align="center">
-  <img src="presentation/images/Rouge-jaune.png" width="128" alt="Dossier jaune avec aperçu, poids et pastille rouge">
-  <img src="presentation/images/Orange-jaune.png" width="128" alt="Dossier jaune avec pastille orange">
-  <img src="presentation/images/Vert-jaune.png" width="128" alt="Dossier jaune avec pastille verte">
-  <img src="presentation/images/Bleu-colore.png" width="128" alt="Dossier entièrement bleu">
+  <img src="presentation/images/Rouge-jaune.png" width="96" alt="Dossier jaune avec pastille rouge">
+  <img src="presentation/images/Orange-jaune.png" width="96" alt="Dossier jaune avec pastille orange">
+  <img src="presentation/images/Jaune-jaune.png" width="96" alt="Dossier jaune avec pastille jaune">
+  <img src="presentation/images/Vert-jaune.png" width="96" alt="Dossier jaune avec pastille verte">
+  <img src="presentation/images/Bleu-jaune.png" width="96" alt="Dossier jaune avec pastille bleue">
+  <img src="presentation/images/Violet-jaune.png" width="96" alt="Dossier jaune avec pastille violette">
+  <img src="presentation/images/Gris-jaune.png" width="96" alt="Dossier jaune avec pastille grise">
 </p>
+
+<p align="center">
+  <img src="presentation/images/Rouge-colore.png" width="96" alt="Dossier entièrement rouge">
+  <img src="presentation/images/Orange-colore.png" width="96" alt="Dossier entièrement orange">
+  <img src="presentation/images/Jaune-colore.png" width="96" alt="Dossier entièrement jaune">
+  <img src="presentation/images/Vert-colore.png" width="96" alt="Dossier entièrement vert">
+  <img src="presentation/images/Bleu-colore.png" width="96" alt="Dossier entièrement bleu">
+  <img src="presentation/images/Violet-colore.png" width="96" alt="Dossier entièrement violet">
+  <img src="presentation/images/Gris-colore.png" width="96" alt="Dossier entièrement gris">
+</p>
+
+<p align="center"><em>Sept couleurs, en pastille ou sur tout le dossier, au choix pour chacun.</em></p>
 
 Windows ne propose pas de pastilles de couleur pour les dossiers. DocDot les ajoute dans l'Explorateur, sans nouvelle fenêtre à apprendre : un clic droit, une couleur, c'est tout.
 
@@ -102,6 +123,21 @@ Elle est compilée et testée sur Windows par GitHub, et disponible en préversi
 
 </details>
 
+## Le chemin parcouru
+
+DocDot est né le 1er janvier 2027. Chaque version a été essayée sur un vrai PC ou sur Windows par GitHub, corrigée, puis remplacée par la suivante.
+
+| Version | Ce qu'elle a apporté |
+|---|---|
+| 6.1 | Pastille, aperçu et poids, mis à jour sans F5 |
+| 6.2 | Contenu plus grand, logos blancs visibles |
+| 6.3 | Icônes et logos posés directement sur le dossier |
+| 6.4 | Teintes des dossiers de Windows 11, nouveaux logos |
+| 6.5 | Anglais, page à essayer, style choisi dossier par dossier |
+| 7.0 (préversion) | Un seul fichier `.exe`, moins de mémoire |
+
+[Les compilations](https://github.com/Falk-alt/Doc-dot/actions) · [L'historique détaillé](CHANGELOG.md) · [La préversion 7.0](../../releases) · [Toutes les modifications](../../commits/main)
+
 ## La suite
 
 - Signature du code, pour installer sans manipulation ([où on en est](docs/signature.md)).
@@ -121,10 +157,8 @@ Une idée, un bug ? [Ouvre une « issue »](../../issues). Ton message y sera pu
 | `app/` | Le programme et son installateur |
 | `app/moteur/` | Moteur C# (`DocDot.cs`), programme 7.0 (`Programme.cs`), police Inter |
 | `marque/v2/` | Logo actuel |
-| `marque/` (hors `v2/`) | Première proposition de logo, gardée pour mémoire |
 | `presentation/` | Page animée avec démo à essayer (`index.html`, à ouvrir dans un navigateur) et ses images |
 | `tests/` | Tests du moteur (Linux, mono) et essai complet du `.exe` (`windows.ps1`, GitHub) |
-| `historique/v5/` | Code de l'ancienne version, pour mémoire |
 
 Changements de chaque version : [CHANGELOG.md](CHANGELOG.md).
 
