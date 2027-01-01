@@ -1,11 +1,11 @@
-﻿DocDot 6.4 : pastille de couleur, apercu du contenu et poids sur les dossiers Windows
+﻿DocDot 6.5 : pastille de couleur, apercu du contenu et poids sur les dossiers Windows
 
 INSTALLER OU METTRE A JOUR
 1. Ne pas ouvrir le zip tout de suite : faire un clic droit dessus > Proprietes.
 2. En bas de l'onglet General, cocher la case "Debloquer", puis OK.
    (Pas de case ? Le fichier n'est pas bloque, passer a la suite.)
 3. Clic droit sur le zip > Extraire tout > Extraire.
-4. Ouvrir le dossier extrait, puis DocDot, et double-cliquer sur "Installer DocDot".
+4. Ouvrir le dossier extrait, puis app, et double-cliquer sur "Installer DocDot".
    Quand la fenetre affiche "DocDot est installe", appuyer sur une touche.
 5. Clic droit sur un dossier > Afficher plus d'options > DocDot > une couleur.
 Si Windows bloque quand meme, ne desactiver aucune protection : supprimer le dossier extrait et reprendre au 1.
@@ -29,3 +29,29 @@ BON A SAVOIR
   ferme "Windows PowerShell" depuis le Gestionnaire des taches ou redemarre.
 - En cas de souci : %LOCALAPPDATA%\DocDot\journal.txt (il note aussi le temps pris par chaque action).
 - Police : Inter (licence SIL OFL, jointe).
+
+LANGUE
+Menus et messages en francais si Windows est en francais, en anglais sinon.
+Si tu changes la langue de Windows, relance "Installer DocDot" pour traduire le menu.
+
+
+------------------------------------------------------------
+ENGLISH
+
+DocDot adds a color dot, a content preview and the size to Windows folders.
+
+INSTALL OR UPDATE
+1. Don't open the zip yet: right-click it > Properties.
+2. At the bottom of the General tab, tick "Unblock", then OK. (No box? It isn't blocked, move on.)
+3. Right-click the zip > Extract All > Extract.
+4. Open the extracted folder, then "app", and double-click "Installer DocDot".
+   When the window says "DocDot is installed", press any key.
+5. Right-click a folder > Show more options > DocDot > a color.
+If Windows still blocks it, don't turn off any protection: delete the extracted folder and start again from 1.
+
+UNINSTALL
+Double-click "Desinstaller".
+
+LANGUAGE
+Menus and messages are in French when Windows is in French, and in English otherwise.
+If you change the Windows language, run "Installer DocDot" again to translate the menu.
