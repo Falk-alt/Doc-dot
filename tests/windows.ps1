@@ -72,7 +72,10 @@ Verifier 'clic Rouge' (Attendre { (Ini $essai) -match '_Rouge_' })
 
 # --- Reinstallation en francais par-dessus
 $env:DOCDOT_LANGUE = 'fr'
+# La police reste tenue comme par une ancienne application qui n'a pas fini de se fermer.
+$tenue = [IO.File]::Open((Join-Path $Base 'Inter-SemiBold.ttf'), 'Open', 'Read', 'Read')
 Verifier 'reinstallation' ((Lancer (Resolve-Path $Programme) 'installer').ExitCode -eq 0)
+$tenue.Close()
 Verifier 'menu en francais' ((Libelle '01') -eq 'Rouge' -and (Libelle '11') -eq 'Retirer la pastille')
 Verifier 'poids en francais' (Attendre { @(Get-ChildItem "$Base\apercus\*.sig" | Where-Object { (Get-Content -Raw $_) -match '\|49 Mo\|' }).Count -eq 1 })
 
@@ -108,6 +111,12 @@ foreach ($l in @('en', 'Red', 'Remove dot'), @('fr', 'Rouge', 'Retirer la pastil
     Verifier "scripts ($($l[0])) : application lancee" (Attendre { Test-Path "$Base\agent.lock" } 30)
     & wscript.exe "$Base\Lanceur.vbs" couleur Vert $essai
     Verifier "scripts ($($l[0])) : pastille" (Attendre { (Ini $essai) -match '_Vert_' } 30)
+    # Mise a jour par-dessus, police encore tenue. Installer.ps1 affiche ses erreurs sans code de sortie.
+    $tenue = [IO.File]::Open((Join-Path $Base 'Inter-SemiBold.ttf'), 'Open', 'Read', 'Read')
+    $sortie = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File app\Installer.ps1 -Action Installer *>&1 | Out-String
+    $tenue.Close()
+    Write-Host $sortie
+    Verifier "scripts ($($l[0])) : mise a jour" ($sortie -notmatch 'ERREUR :|ERROR:')
     Scripts 'Desinstaller'
     Verifier "scripts ($($l[0])) : desinstallation" (-not (Test-Path -LiteralPath $Base) -and -not (Test-Path -LiteralPath $menu))
     Verifier "scripts ($($l[0])) : dossier rendu" (-not (Test-Path -LiteralPath (Join-Path $essai 'desktop.ini')))
