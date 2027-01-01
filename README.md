@@ -50,6 +50,12 @@ Détails et limites : [app/LISEZ-MOI.txt](app/LISEZ-MOI.txt). En cas de souci : 
 | `tests/` | Tests du moteur (Linux, mono) |
 | `historique/v5/` | Code de l'ancienne version, pour mémoire |
 
+## Licence et signature
+
+Code sous licence [MIT](LICENSE). Le nom et les logos restent réservés ([marque/LICENCE.md](marque/LICENCE.md)).
+
+DocDot n'est pas encore signé : voir [où on en est](docs/signature.md) et la [Code signing policy](CODE_SIGNING_POLICY.md).
+
 ## Pas encore fait
 
 - Pastille de poids sur les fichiers (aujourd'hui : dossiers seulement).

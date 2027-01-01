@@ -1,5 +1,10 @@
 # Historique
 
+## 1er janvier 2027 : préparation open source
+
+- Licence MIT, règles de signature, état d'avancement (`docs/signature.md`).
+- Le programme ne change pas.
+
 ## 1er janvier 2027 : présentation
 
 - Nouveau logo (`marque/v2/`).
