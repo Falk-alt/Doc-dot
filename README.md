@@ -56,4 +56,4 @@ Détails et limites : [app/LISEZ-MOI.txt](app/LISEZ-MOI.txt). En cas de souci : 
 - Choix de l'image de couverture d'un dossier.
 - Note sur les limites imposées par Windows.
 - Signature du code, pour que quelqu'un d'autre installe sans manipulation.
-- Mesure de la mémoire utilisée par l'application en fond.
+- Alléger l'application en fond (environ 100 Mo de mémoire aujourd'hui).
