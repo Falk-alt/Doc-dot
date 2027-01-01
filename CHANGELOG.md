@@ -2,6 +2,7 @@
 
 ## 6.5 bêta
 
+- Démo en ligne : https://falk-alt.github.io/Doc-dot/ (GitHub Pages, mise à jour à chaque envoi).
 - Page animée : fond noir uni, lueurs plus douces qui passent derrière, et la lumière du logo ne se promène plus sur toute la page.
 - Page d'accueil GitHub : toutes les couleurs, le chemin parcouru et l'état de la compilation.
 - Retrait de l'ancien logo et du code de la version 5 (ils restent dans l'historique Git).

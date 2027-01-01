@@ -13,6 +13,7 @@
 </p>
 
 <p align="center">
+  <a href="https://falk-alt.github.io/Doc-dot/"><strong>Essayer la démo</strong></a> ·
   <a href="#installer">Comment l'installer</a> ·
   <a href="#à-quoi-ça-sert">À quoi ça sert</a> ·
   <a href="../../issues">Une question ou un bug</a>
@@ -22,7 +23,7 @@
   <img src="presentation/apercu.webp" width="720" alt="Animation : un dossier client s'ouvre et montre ses fichiers, son poids et sa pastille de couleur">
 </p>
 
-<p align="center"><em>Animation de présentation. Dans l'Explorateur, DocDot change l'icône du dossier, comme ci-dessous.<br>La page <code>presentation/index.html</code> (à ouvrir dans un navigateur) permet d'essayer DocDot sans l'installer.</em></p>
+<p align="center"><em>Animation de présentation. Dans l'Explorateur, DocDot change l'icône du dossier, comme ci-dessous.<br><a href="https://falk-alt.github.io/Doc-dot/">La démo en ligne</a> permet d'essayer DocDot sans l'installer.</em></p>
 
 <p align="center">
   <img src="presentation/images/Rouge-jaune.png" width="96" alt="Dossier jaune avec pastille rouge">

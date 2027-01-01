@@ -13,6 +13,7 @@
 </p>
 
 <p align="center">
+  <a href="https://falk-alt.github.io/Doc-dot/"><strong>Try the demo</strong></a> ·
   <a href="#install">How to install it</a> ·
   <a href="#what-its-for">What it's for</a> ·
   <a href="../../issues">A question or a bug</a>
@@ -22,7 +23,7 @@
   <img src="presentation/apercu-en.webp" width="720" alt="Animation: a client folder opens and shows its files, its size and its color dot">
 </p>
 
-<p align="center"><em>Demo animation. In File Explorer, DocDot changes the folder's icon, as below.<br>Open <code>presentation/index.html</code> in a browser to try DocDot without installing it.</em></p>
+<p align="center"><em>Demo animation. In File Explorer, DocDot changes the folder's icon, as below.<br><a href="https://falk-alt.github.io/Doc-dot/">The online demo</a> lets you try DocDot without installing it.</em></p>
 
 <p align="center">
   <img src="presentation/images/Rouge-jaune.png" width="96" alt="Yellow folder with a red dot">
