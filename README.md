@@ -53,7 +53,7 @@ L'aperçu et le poids se mettent à jour tout seuls. « Retirer la pastille » r
 
 ## Installer
 
-Version actuelle : **6.4 bêta**, pour Windows 11, sans droits administrateur.
+Version actuelle : **6.5 bêta**, pour Windows 11, sans droits administrateur. Menus en français ou en anglais, selon la langue de Windows.
 
 > [!IMPORTANT]
 > DocDot n'est pas encore signé, donc Windows se méfie du fichier téléchargé. Les étapes 2 et 3 sont nécessaires. Si Windows bloque quand même, ne désactive aucune protection : [signale-le ici](../../issues).
@@ -99,7 +99,7 @@ Elle est compilée et testée sur Windows par GitHub, et disponible en préversi
 
 Windows has no color tags for folders. **DocDot adds them to File Explorer**: right-click a folder, pick a color, done. The folder icon then shows a color dot, a preview of the latest visual file, and the folder size. Handy when you handle many client folders and need to spot the urgent ones.
 
-Free, open source, no ads, and nothing is sent over the Internet. Windows 11, no administrator rights needed. The menus are in French for now.
+Free, open source, no ads, and nothing is sent over the Internet. Windows 11, no administrator rights needed. The menus follow your Windows language: French on a French Windows, English everywhere else.
 
 **Install:** [download the zip](https://github.com/Falk-alt/Doc-dot/archive/refs/heads/main.zip), right-click it > **Properties** > tick **Unblock** > **OK**, extract it, then open `app` and double-click **Installer DocDot**. DocDot is not code-signed yet, so the Unblock step matters. Please don't turn off any Windows protection.
 
