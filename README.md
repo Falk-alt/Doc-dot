@@ -1,75 +1,144 @@
-# DocDot
+<p align="center">
+  <img src="marque/v2/docdot-banniere.svg" width="720" alt="Logo DocDot">
+</p>
 
-Pastilles de couleur, aperçu du contenu et poids sur les dossiers Windows, directement dans l'Explorateur.
+<h3 align="center">Une pastille de couleur sur tes dossiers Windows, pour repérer tout de suite ce qui compte.</h3>
 
-Version actuelle : **6.4 bêta** (Windows 11).
+<p align="center">
+  <a href="#installer">Installer</a> ·
+  <a href="#à-quoi-ça-sert">À quoi ça sert</a> ·
+  <a href="#in-english">In English</a> ·
+  <a href="../../issues">Une question ou un bug</a>
+</p>
 
-<img src="presentation/apercu.webp" width="720" alt="Animation de présentation : un dossier s'ouvre et montre ses fichiers">
+<p align="center">
+  <img src="presentation/apercu.webp" width="720" alt="Animation : un dossier client s'ouvre et montre ses fichiers, son poids et sa pastille de couleur">
+</p>
 
-*Animation de présentation. Dans l'Explorateur, DocDot change l'icône du dossier.*
+<p align="center"><em>Animation de présentation. Dans l'Explorateur, DocDot change l'icône du dossier, comme ci-dessous.</em></p>
 
-Page animée complète : `presentation/index.html`, à ouvrir dans un navigateur depuis une copie de ce dossier.
+<p align="center">
+  <img src="presentation/images/Rouge-jaune.png" width="128" alt="Dossier jaune avec aperçu, poids et pastille rouge">
+  <img src="presentation/images/Orange-jaune.png" width="128" alt="Dossier jaune avec pastille orange">
+  <img src="presentation/images/Vert-jaune.png" width="128" alt="Dossier jaune avec pastille verte">
+  <img src="presentation/images/Bleu-colore.png" width="128" alt="Dossier entièrement bleu">
+</p>
 
-## Comment ça marche
+Windows ne propose pas de pastilles de couleur pour les dossiers. DocDot les ajoute dans l'Explorateur, sans nouvelle fenêtre à apprendre : un clic droit, une couleur, c'est tout.
 
-1. **Clic droit** sur un dossier > Afficher plus d'options > DocDot > une couleur.
-2. **Sans fenêtre** : une petite application lancée avec Windows exécute la demande (0,13 à 0,23 s).
-3. **Aperçu** : le fichier visuel le plus récent (image, vidéo, PDF, PSD, AI…) si Windows sait en faire une vignette, sinon l'icône du dernier fichier. Les icônes et les logos sont posés directement sur l'intérieur du dossier, aux teintes de Windows, sans feuille blanche ni noire. Un dossier vide reste fermé.
-4. **Poids** : sous-dossiers compris. Sur un gros dossier, la couleur apparaît d'abord, le poids ensuite.
-5. **Icône** : dix tailles de 16 à 256 px, affichées sans F5. Le poids se lit à partir de 64 px.
-6. **Suivi** : après 1,5 s de calme, l'aperçu et le poids se mettent à jour. « Retirer la pastille » rend l'icône d'origine.
+**Gratuit, open source, sans publicité. Rien n'est envoyé sur Internet.**
 
-<img src="presentation/images/Bleu-jaune.png" width="128" alt="Rendu du moteur : dossier jaune, aperçu, poids et pastille bleue"> <img src="presentation/images/Vert-colore.png" width="128" alt="Rendu du moteur : dossier coloré en vert">
+## À quoi ça sert
 
-Temps mesurés le 1er janvier 2027 sur un PC Windows 11.
+Quand tous les dossiers sont jaunes, il faut lire chaque nom pour trouver le bon. Avec une couleur, on le voit d'un coup d'œil.
+
+Un exemple, pour quelqu'un qui gère beaucoup de dossiers clients :
+
+| Pastille | Exemple |
+|---|---|
+| 🔴 Rouge | Client urgent, à traiter aujourd'hui |
+| 🟠 Orange | En attente d'une réponse |
+| 🔵 Bleu | En cours |
+| 🟢 Vert | Livré, terminé |
+
+Tu choisis le sens de chaque couleur. Il y en a sept (rouge, orange, jaune, vert, bleu, violet, gris), plus « Autre couleur… » pour prendre la tienne.
+
+## Ce que DocDot affiche
+
+- **La pastille** de la couleur choisie. Si tu préfères, le dossier entier peut être coloré.
+- **Un aperçu** du fichier visuel le plus récent : image, vidéo, PDF, PSD, AI… si Windows sait en faire une vignette.
+- **Le poids** du dossier, sous-dossiers compris. Il se lit à partir des grandes icônes.
+
+L'aperçu et le poids se mettent à jour tout seuls. « Retirer la pastille » rend l'icône d'origine.
 
 ## Installer
 
-Depuis ce dossier (copié par `git clone`) : double-clic sur `app\Installer DocDot.cmd`.
+Version actuelle : **6.4 bêta**, pour Windows 11, sans droits administrateur.
 
-Depuis un zip téléchargé (Windows 11, sans droits administrateur) :
+> [!IMPORTANT]
+> DocDot n'est pas encore signé, donc Windows se méfie du fichier téléchargé. Les étapes 2 et 3 sont nécessaires. Si Windows bloque quand même, ne désactive aucune protection : [signale-le ici](../../issues).
 
-1. **Avant de décompresser**, clic droit sur le zip > **Propriétés**.
-2. En bas de l'onglet Général, cocher **Débloquer**, puis **OK**. Sans cette case cochée, Smart App Control bloque l'installation.
-3. Clic droit sur le zip > **Extraire tout** > **Extraire**.
-4. Double-clic sur **Installer DocDot** (dossier `app` ou `DocDot`), puis une touche quand la fenêtre affiche « DocDot est installe ».
-5. Clic droit sur un dossier > Afficher plus d'options > DocDot > une couleur.
+1. [Télécharge le zip](https://github.com/Falk-alt/Doc-dot/archive/refs/heads/main.zip), sans l'ouvrir.
+2. Clic droit sur le zip > **Propriétés**.
+3. En bas de l'onglet Général, coche **Débloquer**, puis **OK**.
+4. Clic droit sur le zip > **Extraire tout** > **Extraire**.
+5. Dans le dossier `app`, double-clique sur **Installer DocDot**. Quand la fenêtre affiche « DocDot est installe », appuie sur une touche.
 
-Désinstaller : `app\Desinstaller.cmd`.
+Ensuite : clic droit sur un dossier > **Afficher plus d'options** > **DocDot** > une couleur.
 
-### Version 7.0 en préparation : un seul `DocDot.exe`
+**Désinstaller :** double-clic sur `app\Desinstaller.cmd`.
 
-Sans PowerShell ni VBScript. Construite et essayée sur Windows par GitHub (à télécharger sur la page [Releases](../../releases), préversion remplacée à chaque mise à jour). **Pas encore signée** : Smart App Control la bloque. Mémoire utilisée par l'application en fond : 43 Mo, contre 108 Mo pour la version en scripts, sur la même machine de test.
+<details>
+<summary><strong>Ce que l'installation change sur ton PC</strong></summary>
 
-## Utiliser
+<br>
 
-Clic droit sur un dossier > Afficher plus d'options > DocDot > une couleur.
+Seulement pour ton compte Windows :
 
-Détails et limites : [app/LISEZ-MOI.txt](app/LISEZ-MOI.txt). En cas de souci : `%LOCALAPPDATA%\DocDot\journal.txt`.
+- un menu « DocDot » au clic droit sur les dossiers ;
+- une petite application lancée avec Windows, qui tient les aperçus et les poids à jour ;
+- un dossier `%LOCALAPPDATA%\DocDot` ;
+- un fichier caché `desktop.ini` dans chaque dossier coloré.
 
-## Contenu
+Détails et limites : [app/LISEZ-MOI.txt](app/LISEZ-MOI.txt). En cas de souci, le journal est dans `%LOCALAPPDATA%\DocDot\journal.txt`.
+
+</details>
+
+<details>
+<summary><strong>La version 7.0, en préparation</strong></summary>
+
+<br>
+
+Un seul fichier `DocDot.exe`, sans PowerShell ni VBScript. L'application en fond utilise 43 Mo de mémoire, contre 108 Mo pour la version actuelle, sur la même machine de test.
+
+Elle est compilée et testée sur Windows par GitHub, et disponible en préversion sur la page [Releases](../../releases). **Elle n'est pas encore signée : Smart App Control la bloque.**
+
+</details>
+
+## In English
+
+Windows has no color tags for folders. **DocDot adds them to File Explorer**: right-click a folder, pick a color, done. The folder icon then shows a color dot, a preview of the latest visual file, and the folder size. Handy when you handle many client folders and need to spot the urgent ones.
+
+Free, open source, no ads, and nothing is sent over the Internet. Windows 11, no administrator rights needed. The menus are in French for now.
+
+**Install:** [download the zip](https://github.com/Falk-alt/Doc-dot/archive/refs/heads/main.zip), right-click it > **Properties** > tick **Unblock** > **OK**, extract it, then open `app` and double-click **Installer DocDot**. DocDot is not code-signed yet, so the Unblock step matters. Please don't turn off any Windows protection.
+
+**Uninstall:** double-click `app\Desinstaller.cmd`.
+
+## La suite
+
+- Signature du code, pour installer sans manipulation ([où on en est](docs/signature.md)).
+- Version 7.0 signée, plus légère en mémoire.
+- Poids sur les fichiers, et pas seulement sur les dossiers.
+- Choix de l'image de couverture d'un dossier.
+
+Une idée, un bug ? [Ouvre une « issue »](../../issues). Ton message y sera public.
+
+<details>
+<summary><strong>Pour les développeurs : contenu du dépôt</strong></summary>
+
+<br>
 
 | Dossier | Rôle |
 |---|---|
 | `app/` | Le programme et son installateur |
-| `app/moteur/` | Moteur C# (`DocDot.cs`), programme 7.0 (`Programme.cs`), lanceur 6.1, police Inter |
-| `marque/v2/` | Logo actuel : le D avec son point, et le mot DocDot |
-| `marque/` (hors `v2/`) | Première proposition (verre), gardée pour mémoire |
-| `presentation/` | Page animée et ses images (`outils/rendus.sh` les redessine) |
-| `CHANGELOG.md` | Ce qui change à chaque mise à jour |
-| `tests/` | Tests du moteur (Linux, mono) et essai complet du .exe (`windows.ps1`, GitHub) |
+| `app/moteur/` | Moteur C# (`DocDot.cs`), programme 7.0 (`Programme.cs`), police Inter |
+| `marque/v2/` | Logo actuel |
+| `marque/` (hors `v2/`) | Première proposition de logo, gardée pour mémoire |
+| `presentation/` | Page animée (`index.html`, à ouvrir dans un navigateur) et ses images |
+| `tests/` | Tests du moteur (Linux, mono) et essai complet du `.exe` (`windows.ps1`, GitHub) |
 | `historique/v5/` | Code de l'ancienne version, pour mémoire |
 
-## Licence et signature
+Changements de chaque version : [CHANGELOG.md](CHANGELOG.md).
 
-Code et logos sous licence [MIT](LICENSE). Logos créés par Falkland. Le nom « DocDot » reste réservé ([marque/LICENCE.md](marque/LICENCE.md)).
+Clic exécuté en 0,13 à 0,23 s, mesuré le 1er janvier 2027 sur un PC Windows 11.
 
-DocDot n'est pas encore signé : voir [où on en est](docs/signature.md) et la [Code signing policy](CODE_SIGNING_POLICY.md).
+</details>
 
-## Pas encore fait
+## Crédits et licence
 
-- Pastille de poids sur les fichiers (aujourd'hui : dossiers seulement).
-- Choix de l'image de couverture d'un dossier.
-- Note sur les limites imposées par Windows.
-- Signature du code, pour que quelqu'un d'autre installe sans manipulation.
-- Publier la 7.0 signée (elle réduit aussi la mémoire).
+Idée et logo : **Falkland**. Code développé avec l'aide de [Claude](https://claude.ai), une IA.
+
+Code et logos sous licence [MIT](LICENSE) : utilise-les, modifie-les, partage-les, en gardant la mention « Copyright (c) 2027 Falkland ». Le nom « DocDot » reste réservé ([détails](marque/LICENCE.md)). Police Inter sous licence [SIL OFL](app/moteur/Inter-LICENCE.txt).
+
+[Code signing policy](CODE_SIGNING_POLICY.md)
