@@ -64,12 +64,9 @@ ol p a{color:var(--text)}
 .hero .actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
 .hero .actions .pill:first-child{background:#fff;color:#000;border-color:#fff}
 
-/* Logo vivant : la lumiere suit la souris, dans les lettres et derriere elles. */
+/* Logo du haut : net sur le noir, sans lueur. */
 .logo-vivant{position:relative;width:min(560px,100%);margin:0 auto 52px}
 .logo-vivant svg{position:relative;display:block;width:100%;height:auto;overflow:visible}
-.logo-lueur{position:absolute;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;pointer-events:none;opacity:.5;transition:opacity .35s;will-change:transform;
-  background:radial-gradient(closest-side,rgba(121,118,255,.4),rgba(121,118,255,.12) 42%,transparent 70%)}
-.logo-vivant.suivi .logo-lueur{opacity:1}
 /* Lumiere d'ambiance qui accompagne la souris sur toute la page. */
 .curseur{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;pointer-events:none;z-index:0;opacity:0;transition:opacity .5s;will-change:transform;
   background:radial-gradient(closest-side,rgba(121,118,255,.08),rgba(121,118,255,.025) 48%,transparent)}
@@ -226,14 +223,8 @@ footer p{margin:28px auto 0;color:var(--muted);font-size:14px}
 <main>
 <div class="hero" id="hero">
   <div class="logo-vivant" id="logoVivant">
-    <div class="logo-lueur" id="logoLueur" aria-hidden="true"></div>
     <svg viewBox="0 -2 750.5 107" role="img" aria-label="DocDot">
-      <defs>
-        <radialGradient id="eclat" gradientUnits="userSpaceOnUse" cx="375" cy="50" r="160"><stop offset="0" stop-color="#7976ff"/><stop offset=".4" stop-color="#8f8dff" stop-opacity=".7"/><stop offset="1" stop-color="#7976ff" stop-opacity="0"/></radialGradient>
-        <mask id="forme" maskUnits="userSpaceOnUse" x="0" y="-2" width="751" height="107"><use href="#dd-lettres" fill="#fff"/></mask>
-      </defs>
       <use href="#dd-logo"/>
-      <rect x="0" y="-2" width="751" height="107" fill="url(#eclat)" mask="url(#forme)"/>
     </svg>
   </div>
   <h1>Tes dossiers, d'un coup d'œil.</h1>
@@ -773,32 +764,24 @@ footer p{margin:28px auto 0;color:var(--muted);font-size:14px}
 
   /* ---------- lumière qui suit la souris ---------- */
   var calme=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var curseur=$("curseur"), vivant=$("logoVivant"), lueurLogo=$("logoLueur"), eclat=$("eclat");
-  var souris={x:-999,y:-999}, amb={x:0,y:0,pose:false}, lum={x:375,y:50}, surHero=false;
+  var curseur=$("curseur"), vivant=$("logoVivant");
+  var souris={x:-999,y:-999}, amb={x:0,y:0,pose:false};
   document.addEventListener("pointermove",function(e){
     souris.x=e.clientX; souris.y=e.clientY;
     if(!amb.pose){amb.x=e.clientX; amb.y=e.clientY; amb.pose=true}
-    curseur.classList.add("visible");
     var c=e.target.closest&&e.target.closest(".eclaire");
     for(;c;c=c.parentElement&&c.parentElement.closest(".eclaire")){
       var r=c.getBoundingClientRect(); c.style.setProperty("--mx",(e.clientX-r.left)+"px"); c.style.setProperty("--my",(e.clientY-r.top)+"px");
     }
   },{passive:true});
-  function eteindre(){curseur.classList.remove("visible"); amb.pose=false}
+  function eteindre(){amb.pose=false}
   document.documentElement.addEventListener("pointerleave",eteindre);
   document.addEventListener("pointercancel",eteindre);
   document.addEventListener("pointerup",function(e){if(e.pointerType==="touch") eteindre()});
-  function lumiere(now){
-    var v=vivant.getBoundingClientRect(), k=calme?1:.12, but;
-    // suit la souris seulement près du logo (recalculé à chaque image : un défilement ne déplace pas la souris)
-    surHero=amb.pose && souris.y>v.top-120 && souris.y<v.bottom+180;
-    if(surHero) but={x:Math.max(0,Math.min(750.5,(souris.x-v.left)/v.width*750.5)), y:Math.max(0,Math.min(107,(souris.y-v.top)/v.height*107-2))};
-    else if(calme) but={x:641,y:50};                               // au repos : sur le point
-    else but={x:375+330*Math.sin(now/1800), y:50+30*Math.cos(now/1300)};   // sans souris, la lumière se promène seule
-    lum.x+=(but.x-lum.x)*k; lum.y+=(but.y-lum.y)*k;
-    eclat.setAttribute("cx",lum.x.toFixed(1)); eclat.setAttribute("cy",lum.y.toFixed(1));
-    lueurLogo.style.transform="translate3d("+(lum.x/750.5*v.width)+"px,"+((lum.y+2)/107*v.height)+"px,0)";
-    vivant.classList.toggle("suivi",surHero);
+  function lumiere(){
+    var k=calme?1:.12;
+    // pas de lueur en haut de page : elle n'apparaît que bien en dessous du logo
+    curseur.classList.toggle("visible", amb.pose && souris.y>vivant.getBoundingClientRect().bottom+200);
     if(amb.pose){amb.x+=(souris.x-amb.x)*k; amb.y+=(souris.y-amb.y)*k; curseur.style.transform="translate3d("+amb.x+"px,"+amb.y+"px,0)"}
     requestAnimationFrame(lumiere);
   }
