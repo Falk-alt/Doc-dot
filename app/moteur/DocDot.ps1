@@ -8,6 +8,6 @@ try {
 } catch {
     $m = $_.Exception.Message
     try { Add-Content -LiteralPath (Join-Path $PSScriptRoot 'journal.txt') -Value "ERREUR demarrage : $m" -Encoding UTF8 } catch { }
-    if ($env:DOCDOT_MUET -ne '1') { $titre = if ((Get-UICulture).TwoLetterISOLanguageName -eq 'fr') { "DocDot n'a pas pu demarrer." } else { "DocDot couldn't start." }; (New-Object -ComObject WScript.Shell).Popup("$titre`n`n$m", 0, 'DocDot', 48) | Out-Null }
+    if ($env:DOCDOT_MUET -ne '1') { $titre = if ((Get-UICulture).TwoLetterISOLanguageName -eq 'fr') { "DocDot n'a pas pu démarrer." } else { "DocDot couldn't start." }; (New-Object -ComObject WScript.Shell).Popup("$titre`n`n$m", 0, 'DocDot', 48) | Out-Null }
     exit 99
 }

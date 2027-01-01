@@ -85,7 +85,7 @@ Version actuelle : **6.5 bêta**, pour Windows 11, sans droits administrateur. M
 2. Clic droit sur le zip > **Propriétés**.
 3. En bas de l'onglet Général, coche **Débloquer**, puis **OK**.
 4. Clic droit sur le zip > **Extraire tout** > **Extraire**.
-5. Dans le dossier `app`, double-clique sur **Installer DocDot**. Quand la fenêtre affiche « DocDot est installe », appuie sur une touche.
+5. Dans le dossier `app`, double-clique sur **Installer DocDot**. Quand la fenêtre affiche « DocDot est installé », appuie sur une touche.
 
 Ensuite : clic droit sur un dossier > **Afficher plus d'options** > **DocDot** > une couleur.
 

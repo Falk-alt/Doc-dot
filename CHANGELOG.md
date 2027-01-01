@@ -2,6 +2,7 @@
 
 ## 6.5 bêta
 
+- Accents remis dans le menu et les messages de la version en scripts (« Actualiser l'aperçu », « Pastille ou dossier coloré »).
 - Démo en ligne : https://falk-alt.github.io/Doc-dot/ (GitHub Pages, mise à jour à chaque envoi).
 - Page animée : fond noir uni, lueurs plus douces qui passent derrière, et la lumière du logo ne se promène plus sur toute la page.
 - Page d'accueil GitHub : toutes les couleurs, le chemin parcouru et l'état de la compilation.

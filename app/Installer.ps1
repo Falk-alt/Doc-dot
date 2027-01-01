@@ -23,7 +23,7 @@ function Arreter {
         try { Remove-Item -LiteralPath $verrou -Force; break } catch { Start-Sleep -Milliseconds 250 }
     }
     Remove-Item -LiteralPath "$Base\file\0000-quitter.ask" -Force -ErrorAction SilentlyContinue
-    if (Test-Path -LiteralPath $verrou) { throw (T 'DocDot est encore ouvert. Redemarre le PC puis recommence.' 'DocDot is still open. Restart your PC and try again.') }
+    if (Test-Path -LiteralPath $verrou) { throw (T 'DocDot est encore ouvert. Redémarre le PC puis recommence.' 'DocDot is still open. Restart your PC and try again.') }
 }
 
 # Reessaie pendant 10 s : l'ancienne application peut tenir un fichier un instant apres avoir rendu son verrou.
@@ -67,9 +67,9 @@ try {
             [void][IO.Directory]::CreateDirectory("$Base\icones")
             Arreter
             foreach ($f in 'Inter-SemiBold.ttf', 'Inter-LICENCE.txt', 'DocDot.cs', 'DocDot.ps1', 'Lanceur.vbs') { Copier $f }
-            Write-Host (T 'Preparation du moteur...' 'Preparing the engine...')
+            Write-Host (T 'Préparation du moteur...' 'Preparing the engine...')
             # Premier test : si le moteur ne demarre pas, on s'arrete ici et l'ancienne version reste intacte.
-            if ((Moteur 'icones', "$Base\icones") -ne 0) { throw (T "Le moteur ne demarre pas. Rien n'a ete retire. Voir $Base\journal.txt" "The engine doesn't start. Nothing was removed. See $Base\journal.txt") }
+            if ((Moteur 'icones', "$Base\icones") -ne 0) { throw (T "Le moteur ne démarre pas. Rien n'a été retiré. Voir $Base\journal.txt" "The engine doesn't start. Nothing was removed. See $Base\journal.txt") }
 
             $HKCU.DeleteSubKeyTree($Cle, $false)
             $r = $HKCU.CreateSubKey($Cle)
@@ -80,48 +80,48 @@ try {
             $i = 1
             foreach ($c in 'Rouge', 'Orange', 'Jaune', 'Vert', 'Bleu', 'Violet', 'Gris') { Entree ('{0:00}' -f $i) (T $c $noms[$c]) "couleur $c" $c $false; $i++ }
             Entree '08' (T 'Autre couleur...' 'Other color...') 'choisir' '' $false
-            Entree '09' (T "Actualiser l'apercu" 'Refresh preview') 'actualiser' '' $true
-            Entree '10' (T 'Pastille ou dossier colore' 'Dot or colored folder') 'style' '' $false
+            Entree '09' (T "Actualiser l'aperçu" 'Refresh preview') 'actualiser' '' $true
+            Entree '10' (T 'Pastille ou dossier coloré' 'Dot or colored folder') 'style' '' $false
             Entree '11' (T 'Retirer la pastille' 'Remove dot') 'retirer' '' $true
             $HKCU.DeleteSubKeyTree($CleAncien, $false)
-            Write-Host (T 'Nouveau menu installe.' 'New menu installed.') -ForegroundColor Green
+            Write-Host (T 'Nouveau menu installé.' 'New menu installed.') -ForegroundColor Green
 
             if (Test-Path -LiteralPath $Ancien) {
-                Write-Host (T 'Reprise des dossiers deja colores...' 'Bringing over folders you already colored...')
+                Write-Host (T 'Reprise des dossiers déjà colorés...' 'Bringing over folders you already colored...')
                 # L'ancienne version n'est supprimee que si tous ses dossiers ont bien ete repris.
                 if ((Moteur 'migrer') -eq 0) {
                     Remove-Item -LiteralPath $Ancien -Recurse -Force
-                    Write-Host (T 'Ancienne version supprimee.' 'Old version removed.') -ForegroundColor Green
+                    Write-Host (T 'Ancienne version supprimée.' 'Old version removed.') -ForegroundColor Green
                 } else {
-                    Write-Host (T "Certains dossiers n'ont pas pu etre repris (disque debranche ?). L'ancienne version est gardee : relance l'installation plus tard." "Some folders couldn't be brought over (drive unplugged?). The old version is kept: run the installation again later.") -ForegroundColor Yellow
+                    Write-Host (T "Certains dossiers n'ont pas pu être repris (disque débranché ?). L'ancienne version est gardée : relance l'installation plus tard." "Some folders couldn't be brought over (drive unplugged?). The old version is kept: run the installation again later.") -ForegroundColor Yellow
                 }
             }
             [void](Moteur 'tout')
             $run = $HKCU.CreateSubKey($Demarrage)
             $run.SetValue('DocDot', "wscript.exe `"$Base\Lanceur.vbs`""); $run.Close()
             & wscript.exe "$Base\Lanceur.vbs"
-            Write-Host (T 'Application DocDot lancee (elle demarrera avec Windows).' 'DocDot app started (it will start with Windows).') -ForegroundColor Green
+            Write-Host (T 'Application DocDot lancée (elle démarrera avec Windows).' 'DocDot app started (it will start with Windows).') -ForegroundColor Green
             Write-Host ''
-            Write-Host (T 'DocDot est installe. Clic droit sur un dossier > DocDot.' 'DocDot is installed. Right-click a folder > DocDot.') -ForegroundColor Green
+            Write-Host (T 'DocDot est installé. Clic droit sur un dossier > DocDot.' 'DocDot is installed. Right-click a folder > DocDot.') -ForegroundColor Green
         }
         'Desinstaller' {
             Arreter
             if (Test-Path -LiteralPath "$Base\DocDot.ps1") {
-                if ((Moteur 'toutretirer') -ne 0) { throw (T "Certaines pastilles n'ont pas pu etre retirees (disque debranche ?). Rien n'a ete supprime." "Some dots couldn't be removed (drive unplugged?). Nothing was deleted.") }
+                if ((Moteur 'toutretirer') -ne 0) { throw (T "Certaines pastilles n'ont pas pu être retirées (disque débranché ?). Rien n'a été supprimé." "Some dots couldn't be removed (drive unplugged?). Nothing was deleted.") }
             }
             $HKCU.DeleteSubKeyTree($Cle, $false)
             $run = $HKCU.OpenSubKey($Demarrage, $true)
             if ($run) { $run.DeleteValue('DocDot', $false); $run.Close() }
             if (Test-Path -LiteralPath $Base) { Reessayer { Remove-Item -LiteralPath $Base -Recurse -Force } }
-            Write-Host (T 'DocDot est desinstalle.' 'DocDot is uninstalled.') -ForegroundColor Green
+            Write-Host (T 'DocDot est désinstallé.' 'DocDot is uninstalled.') -ForegroundColor Green
         }
         'MenuDirect' {
             if ($HKCU.OpenSubKey($Menu11)) {
-                $HKCU.DeleteSubKeyTree($Menu11, $false); Write-Host (T 'Menu Windows 11 retabli.' 'Windows 11 menu restored.')
+                $HKCU.DeleteSubKeyTree($Menu11, $false); Write-Host (T 'Menu Windows 11 rétabli.' 'Windows 11 menu restored.')
             } else {
-                $k = $HKCU.CreateSubKey("$Menu11\InprocServer32"); $k.SetValue('', ''); $k.Close(); Write-Host (T 'Menu complet des le premier clic droit.' 'Full menu on the first right-click.')
+                $k = $HKCU.CreateSubKey("$Menu11\InprocServer32"); $k.SetValue('', ''); $k.Close(); Write-Host (T 'Menu complet dès le premier clic droit.' 'Full menu on the first right-click.')
             }
-            Write-Host (T "L'Explorateur redemarre..." 'File Explorer is restarting...')
+            Write-Host (T "L'Explorateur redémarre..." 'File Explorer is restarting...')
             Stop-Process -Name explorer -Force
             Start-Sleep -Seconds 3
             if (-not (Get-Process -Name explorer -ErrorAction SilentlyContinue)) { Start-Process explorer.exe }

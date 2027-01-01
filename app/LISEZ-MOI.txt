@@ -1,37 +1,37 @@
-﻿DocDot 6.5 : pastille de couleur, apercu du contenu et poids sur les dossiers Windows
+﻿DocDot 6.5 : pastille de couleur, aperçu du contenu et poids sur les dossiers Windows
 
-INSTALLER OU METTRE A JOUR
-1. Ne pas ouvrir le zip tout de suite : faire un clic droit dessus > Proprietes.
-2. En bas de l'onglet General, cocher la case "Debloquer", puis OK.
-   (Pas de case ? Le fichier n'est pas bloque, passer a la suite.)
+INSTALLER OU METTRE À JOUR
+1. Ne pas ouvrir le zip tout de suite : faire un clic droit dessus > Propriétés.
+2. En bas de l'onglet Général, cocher la case "Débloquer", puis OK.
+   (Pas de case ? Le fichier n'est pas bloqué, passer à la suite.)
 3. Clic droit sur le zip > Extraire tout > Extraire.
 4. Ouvrir le dossier extrait, puis app, et double-cliquer sur "Installer DocDot".
-   Quand la fenetre affiche "DocDot est installe", appuyer sur une touche.
+   Quand la fenêtre affiche "DocDot est installé", appuyer sur une touche.
 5. Clic droit sur un dossier > Afficher plus d'options > DocDot > une couleur.
-Si Windows bloque quand meme, ne desactiver aucune protection : supprimer le dossier extrait et reprendre au 1.
+Si Windows bloque quand même, ne désactiver aucune protection : supprimer le dossier extrait et reprendre au 1.
 
 CE QUE L'INSTALLATION CHANGE (compte actuel seulement, sans droits administrateur)
-- Registre : le menu clic droit "DocDot" et un demarrage avec Windows
-  (HKCU\Software\Microsoft\Windows\CurrentVersion\Run, visible dans Gestionnaire des taches > Applications de demarrage).
+- Registre : le menu clic droit "DocDot" et un démarrage avec Windows
+  (HKCU\Software\Microsoft\Windows\CurrentVersion\Run, visible dans Gestionnaire des tâches > Applications de démarrage).
 - Fichiers : %LOCALAPPDATA%\DocDot
-- Dossiers colores : un fichier cache desktop.ini et l'attribut "lecture seule" (il ne bloque rien).
-- Application residente : un PowerShell invisible qui execute tes clics et tient les poids a jour.
+- Dossiers colorés : un fichier caché desktop.ini et l'attribut "lecture seule" (il ne bloque rien).
+- Application résidente : un PowerShell invisible qui exécute tes clics et tient les poids à jour.
 
 UTILISER
 Clic droit sur un dossier > DocDot
 - une couleur, ou Autre couleur...
-- Actualiser l'apercu (normalement inutile : DocDot suit les changements)
-- Pastille ou dossier colore (ne change que le dossier clique)
+- Actualiser l'aperçu (normalement inutile : DocDot suit les changements)
+- Pastille ou dossier coloré (ne change que le dossier cliqué)
 - Retirer la pastille
 
-BON A SAVOIR
-- Pour ejecter une cle ou un disque externe qui contient des dossiers colores, DocDot peut le retenir :
-  ferme "Windows PowerShell" depuis le Gestionnaire des taches ou redemarre.
+BON À SAVOIR
+- Pour éjecter une clé ou un disque externe qui contient des dossiers colorés, DocDot peut le retenir :
+  ferme "Windows PowerShell" depuis le Gestionnaire des tâches ou redémarre.
 - En cas de souci : %LOCALAPPDATA%\DocDot\journal.txt (il note aussi le temps pris par chaque action).
 - Police : Inter (licence SIL OFL, jointe).
 
 LANGUE
-Menus et messages en francais si Windows est en francais, en anglais sinon.
+Menus et messages en français si Windows est en français, en anglais sinon.
 Si tu changes la langue de Windows, relance "Installer DocDot" pour traduire le menu.
 
 

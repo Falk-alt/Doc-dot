@@ -87,6 +87,9 @@ $tenue = [IO.File]::Open((Join-Path $Base 'Inter-SemiBold.ttf'), 'Open', 'Read',
 Verifier 'reinstallation' ((Lancer (Resolve-Path $Programme) 'installer').ExitCode -eq 0)
 $tenue.Close()
 Verifier 'menu en francais' ((Libelle '01') -eq 'Rouge' -and (Libelle '11') -eq 'Retirer la pastille')
+# [char] : l'attendu reste juste quel que soit l'encodage de ce fichier.
+$accents = @("Actualiser l'aper$([char]0xE7)u", "Pastille ou dossier color$([char]0xE9)")
+Verifier 'menu en francais : accents' ((Libelle '09') -eq $accents[0] -and (Libelle '10') -eq $accents[1])
 Verifier 'poids en francais' (Attendre { @(Get-ChildItem "$Base\apercus\*.sig" | Where-Object { (Get-Content -Raw $_) -match '\|49 Mo\|' }).Count -eq 1 })
 
 # --- Desinstallation, lancee comme depuis la liste des applications
@@ -118,6 +121,7 @@ foreach ($l in @('en', 'Red', 'Remove dot'), @('fr', 'Rouge', 'Retirer la pastil
     $env:DOCDOT_LANGUE = $l[0]
     Scripts 'Installer'
     Verifier "scripts ($($l[0])) : menu" ((Libelle '01') -eq $l[1] -and (Libelle '11') -eq $l[2])
+    if ($l[0] -eq 'fr') { Verifier 'scripts (fr) : accents du menu' ((Libelle '09') -eq $accents[0] -and (Libelle '10') -eq $accents[1]) }
     Verifier "scripts ($($l[0])) : application lancee" (Attendre { Test-Path "$Base\agent.lock" } 30)
     & wscript.exe "$Base\Lanceur.vbs" couleur Vert $essai
     Verifier "scripts ($($l[0])) : pastille" (Attendre { (Ini $essai) -match '_Vert_' } 30)
