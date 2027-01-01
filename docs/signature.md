@@ -17,12 +17,12 @@ Après acceptation seulement, ajouter au README : « Free code signing provided 
 
 ## Étapes
 
-- [x] Licence MIT, logos réservés
+- [x] Licence MIT, logos compris (le nom reste réservé)
 - [x] Règles de signature (`CODE_SIGNING_POLICY.md`)
 - [x] Aucun appel réseau dans le code, aucune donnée personnelle dans l'historique
 - [x] Programme `.exe` (7.0) et construction automatique (GitHub Actions), essai complet sur Windows
 - [ ] Essai à l'œil sur un vrai PC : fenêtres d'installation et rendu dans l'Explorateur
-- [ ] Dépôt public, retirer du README le lien vers la page privée
+- [x] Dépôt public, lien vers la page privée retiré du README
 - [ ] Première version publiée
 - [ ] Candidature sur https://signpath.org (par Falk-alt)
 
