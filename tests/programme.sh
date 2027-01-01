@@ -10,4 +10,5 @@ mono $W/DocDot.exe agent & AG=$!; sleep 2
 mono $W/DocDot.exe clic couleur Rouge "$W/TP/Été 2"; sleep 2; ok "clic couleur" 'ini "Été 2" | grep -q _Rouge_'
 mono $W/DocDot.exe clic retirer "$W/TP/Été 2"; sleep 2; ok "clic retirer" '[ ! -e "Été 2/desktop.ini" ]'
 mono $W/DocDot.exe clic quitter; sleep 2; ok "quitter" '! kill -0 $AG 2>/dev/null'
-kill $AG 2>/dev/null; grep ERREUR $A/journal.txt
+# Sous mono, le verrou ne se voit pas toujours d'un processus a l'autre : on ferme une seconde application eventuelle.
+kill $AG 2>/dev/null; pkill -f "$W/DocDot.exe"; grep ERREUR $A/journal.txt; true

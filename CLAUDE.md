@@ -19,7 +19,7 @@
 - Clic droit : `DocDot.exe clic <action>` dépose le `*.ask`. Construction et essai : `.github/workflows/construire.yml` et `tests/windows.ps1`.
 
 ## Tests
-`bash tests/run.sh` (mono) : 23 vérifications. Elles ne couvrent ni l'Explorateur, ni le VBS, ni le registre : essayer aussi sur un vrai Windows.
+`bash tests/run.sh` (mono) : 28 vérifications. Elles ne couvrent ni l'Explorateur, ni le VBS, ni le registre : essayer aussi sur un vrai Windows.
 
 ## À chaque mise à jour
 - Mettre à jour `CHANGELOG.md`, la section « Comment ça marche » du `README.md` et `presentation/index.html` (puis la page animée en ligne).

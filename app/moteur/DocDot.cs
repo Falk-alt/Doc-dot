@@ -1,4 +1,4 @@
-﻿// DocDot 6.1 : pastille de couleur, apercu du contenu et poids sur les dossiers Windows.
+﻿// DocDot 6.2 : pastille de couleur, apercu du contenu et poids sur les dossiers Windows.
 // Une application residente (le "guetteur") execute les clics sans rien recharger et tient les poids a jour.
 // Contrainte : C# 5 (compilateur fourni avec Windows). Pas de $"", pas de ?. ni de nameof.
 using System;
@@ -507,6 +507,7 @@ class Poids
 class Contenu : IDisposable
 {
     public Bitmap Image; public bool EstIcone; public RectangleF Zone; public string Source = "";
+    public bool Detoure, Clair;        // detoure : beaucoup de transparence (logo) ; clair : a poser sur une feuille sombre
     static string Empreinte(FileInfo x) { return x.FullName + "@" + x.LastWriteTimeUtc.Ticks; }
     public void Dispose() { if (Image != null) Image.Dispose(); }
 
@@ -529,11 +530,13 @@ class Contenu : IDisposable
             if (!Dans(Visuels, x.Name)) continue;
             if (++essais > 5) break;
             Bitmap b = null;
-            try { b = Natif.Vignette(x.FullName, 256, true); } catch { }
+            // PNG et GIF lus directement : la transparence est gardee.
+            if (Dans("|.png|.gif|", x.Name) && x.Length < 15000000) try { b = Lire(x.FullName); } catch { }
+            if (b == null) try { b = Natif.Vignette(x.FullName, 512, true); } catch { }
             if (b == null && Dans(Simples, x.Name) && x.Length < 80000000) try { b = Lire(x.FullName); } catch { }
             if (b != null) return new Contenu { Image = b, Source = Empreinte(x) };
         }
-        foreach (FileInfo x in f) { try { Bitmap b = Natif.Vignette(x.FullName, 128, false); if (b != null) return new Contenu { Image = b, EstIcone = true, Source = Empreinte(x) }; } catch { } break; }
+        foreach (FileInfo x in f) { try { Bitmap b = Natif.Vignette(x.FullName, 256, false); if (b != null) return new Contenu { Image = b, EstIcone = true, Source = Empreinte(x) }; } catch { } break; }
         return f.Count > 0 ? new Contenu() : null;            // null = dossier vide, dessine ferme
     }
 
@@ -644,7 +647,7 @@ static class Dessin
         Color haut = Mix(corps, Color.White, .38f);
         float x = .035f * s, w = .93f * s, y = .125f * s, bas = .885f * s, r = .05f * s;
         bool ouvert = c != null;
-        float front = (ouvert ? .50f : .275f) * s;
+        float front = (ouvert ? .555f : .275f) * s;
 
         if (t >= 32) for (int i = 4; i >= 1; i--)               // ombre portee douce
             using (GraphicsPath p = Rond(x - i * .004f * s, y + .09f * s, w + i * .008f * s, bas - y - .09f * s + i * .009f * s, r + i * .004f * s))
@@ -653,7 +656,7 @@ static class Dessin
         using (GraphicsPath p = Arriere(x, y, w, bas - y, r, s))
         using (var o = new LinearGradientBrush(new PointF(0, y - 1), new PointF(0, bas), Mix(fond, Color.White, .08f), fond)) g.FillPath(o, p);
 
-        if (ouvert) Feuille(g, s, c, .095f * s, .245f * s, .81f * s, .45f * s);
+        if (ouvert) Feuille(g, s, c, .085f * s, .19f * s, .83f * s, .48f * s, front);
 
         using (GraphicsPath p = Rond(x, front, w, bas - front, r)) {
             if (ouvert) using (GraphicsPath q = Rond(x, front - .012f * s, w, .1f * s, r)) using (var o = new SolidBrush(Color.FromArgb(38, 0, 0, 0))) {
@@ -666,7 +669,7 @@ static class Dessin
         }
 
         bool petit = t < 48;
-        float py = (petit ? .67f : .70f) * s, rp = (t <= 24 ? .19f : petit ? .15f : .083f) * s, px = (petit ? .755f : .835f) * s;
+        float py = (petit ? .70f : .72f) * s, rp = (t <= 24 ? .19f : petit ? .15f : .083f) * s, px = (petit ? .755f : .835f) * s;
         if (!ouvert && !petit) py = .745f * s;
         if (!teinter) Pastille(g, px, py, rp, teinte, t >= 32);      // dossier teinte : la couleur suffit
 
@@ -709,23 +712,30 @@ static class Dessin
         return police ?? (police = new FontFamily(GenericFontFamilies.SansSerif));
     }
 
-    static void Feuille(Graphics g, float s, Contenu c, float x, float y, float w, float h)
+    // La feuille qui depasse du dossier. "front" : haut du panneau avant, donc fin de la partie visible.
+    static void Feuille(Graphics g, float s, Contenu c, float x, float y, float w, float h, float front)
     {
-        using (GraphicsPath p = Rond(x, y, w, h, .028f * s)) {
-            using (var o = new LinearGradientBrush(new PointF(0, y - 1), new PointF(0, y + h), Color.White, Color.FromArgb(233, 235, 240))) g.FillPath(o, p);
+        if (c.Image != null && c.Zone.IsEmpty) Analyser(c);      // calcule une seule fois pour les 10 tailles
+        bool entier = c.EstIcone || c.Detoure;                   // icone ou logo : montre en entier
+        bool sombre = c.Image != null && entier && c.Clair;      // blanc sur blanc ne se voit pas
+        using (GraphicsPath p = Rond(x, y, w, h, .032f * s)) {
+            Color haut = sombre ? Color.FromArgb(70, 72, 82) : Color.White, bas = sombre ? Color.FromArgb(38, 39, 46) : Color.FromArgb(233, 235, 240);
+            using (var o = new LinearGradientBrush(new PointF(0, y - 1), new PointF(0, y + h), haut, bas)) g.FillPath(o, p);
             if (c.Image != null) {
                 Region clip = g.Clip; g.SetClip(p);
                 using (var at = new ImageAttributes()) {
                     at.SetWrapMode(WrapMode.TileFlipXY);
-                    if (c.Zone.IsEmpty) c.Zone = Utile(c.Image);        // calcule une seule fois pour les 10 tailles
                     RectangleF z = c.Zone;
-                    if (c.EstIcone) {
-                        float v = .23f * s, k = Math.Min(v / z.Width, v / z.Height);
-                        var d = new RectangleF(x + (w - z.Width * k) / 2, y + .018f * s, z.Width * k, z.Height * k);
+                    float vis = front - y;
+                    if (entier) {
+                        float bw = (c.EstIcone ? .46f * s : w * .88f), bh = vis * .86f;
+                        float k = Math.Min(bw / z.Width, bh / z.Height);
+                        var d = new RectangleF(x + (w - z.Width * k) / 2, y + (vis - z.Height * k) / 2, z.Width * k, z.Height * k);
                         g.DrawImage(c.Image, Rectangle.Round(d), z.X, z.Y, z.Width, z.Height, GraphicsUnit.Pixel, at);
                     } else {
-                        // on remplit la partie visible (au-dessus du panneau avant), centree sur le sujet
-                        float vis = .285f * s, rap = w / vis, sw = z.Width, sh = sw / rap;
+                        // image pleine : on remplit la partie visible, centree sur le sujet
+                        vis += .012f * s;
+                        float rap = w / vis, sw = z.Width, sh = sw / rap;
                         if (sh > z.Height) { sh = z.Height; sw = sh * rap; }
                         var d = new RectangleF(x, y, w, vis);
                         g.DrawImage(c.Image, Rectangle.Round(d), z.X + (z.Width - sw) / 2, z.Y + (z.Height - sh) * .42f, sw, sh, GraphicsUnit.Pixel, at);
@@ -737,13 +747,26 @@ static class Dessin
         }
     }
 
-    // Retire les marges transparentes d'une vignette.
-    static RectangleF Utile(Bitmap b)
+    // Cadre sans les marges transparentes, part de transparence a l'interieur et clarte moyenne.
+    static void Analyser(Contenu c)
     {
-        int x0 = b.Width, y0 = b.Height, x1 = -1, y1 = -1;
-        for (int y = 0; y < b.Height; y++) for (int x = 0; x < b.Width; x++)
-            if (b.GetPixel(x, y).A > 20) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
-        return x1 < 0 ? new RectangleF(0, 0, b.Width, b.Height) : new RectangleF(x0, y0, x1 - x0 + 1, y1 - y0 + 1);
+        Bitmap b = c.Image; int w = b.Width, h = b.Height;
+        int x0 = w, y0 = h, x1 = -1, y1 = -1; long pleins = 0; double clarte = 0;
+        BitmapData v = b.LockBits(new Rectangle(0, 0, w, h), ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);
+        var ligne = new byte[w * 4];
+        for (int y = 0; y < h; y++) {
+            Marshal.Copy(new IntPtr(v.Scan0.ToInt64() + (long)y * v.Stride), ligne, 0, ligne.Length);
+            for (int x = 0; x < w; x++) {
+                if (ligne[x * 4 + 3] <= 20) continue;
+                if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+                pleins++; clarte += .0722 * ligne[x * 4] + .7152 * ligne[x * 4 + 1] + .2126 * ligne[x * 4 + 2];
+            }
+        }
+        b.UnlockBits(v);
+        c.Zone = x1 < 0 ? new RectangleF(0, 0, w, h) : new RectangleF(x0, y0, x1 - x0 + 1, y1 - y0 + 1);
+        double aire = c.Zone.Width * c.Zone.Height;
+        c.Detoure = pleins > 0 && aire - pleins > aire * .15;
+        c.Clair = pleins > 0 && clarte / pleins > 205;
     }
 }
 

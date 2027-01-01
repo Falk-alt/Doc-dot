@@ -1,5 +1,11 @@
 # Historique
 
+## 6.2 bêta
+
+- Contenu des dossiers plus grand (aperçus et icônes), vignettes en 512 px.
+- Logos et icônes blancs visibles : feuille sombre.
+- Les logos transparents sont montrés en entier au lieu d'être recadrés.
+
 ## 7.0 (en préparation)
 
 - Un seul `DocDot.exe` : installation, clic droit, application en fond et désinstallation. Plus de PowerShell ni de VBScript.
