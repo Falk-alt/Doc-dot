@@ -10,7 +10,7 @@
 /* Mise en page : une scène animée centrée, puis une colonne alignée à gauche. Fond #151515, aplats, une seule lumière : la couleur du point, qui respire. */
 :root{
   color-scheme:dark;
-  --bg:#151515; --surface:#1c1c1f; --line:rgba(255,255,255,.11);
+  --bg:#151515; --surface:#1d1d1d; --line:rgba(255,255,255,.11);
   --text:#f5f5f7; --muted:#98989f; --dot:#7976ff;
   --folder:#7976ff;
   --font:"Archivo",system-ui,"Segoe UI",sans-serif;
@@ -34,8 +34,8 @@ button:focus-visible{outline:2px solid var(--dot);outline-offset:3px}
 
 /* Lueur : la couleur du point du logo, en dégradé doux. Seuls transform et opacity bougent, pour rester fluide. */
 .lueur{position:absolute;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;opacity:0;will-change:transform,opacity;
-  background:radial-gradient(closest-side,rgba(121,118,255,.86),rgba(121,118,255,.5) 30%,rgba(121,118,255,.19) 56%,rgba(121,118,255,.05) 78%,transparent)}
-.lueur.claire{width:340px;height:340px;margin:-170px 0 0 -170px;background:radial-gradient(closest-side,rgba(200,198,255,.66),rgba(150,147,255,.3) 38%,rgba(121,118,255,.08) 68%,transparent)}
+  background:radial-gradient(closest-side,rgba(121,118,255,.66),rgba(121,118,255,.32) 30%,rgba(121,118,255,.1) 54%,transparent 76%)}
+.lueur.claire{width:340px;height:340px;margin:-170px 0 0 -170px;background:radial-gradient(closest-side,rgba(200,198,255,.44),rgba(150,147,255,.17) 36%,transparent 68%)}
 .halo{position:relative;display:block;width:max-content;margin:0 auto}
 .halo>img{position:relative}
 .halo::before,footer .mark::before{content:"";position:absolute;border-radius:50%;pointer-events:none;
@@ -68,11 +68,11 @@ ol p a{color:var(--text)}
 .logo-vivant{position:relative;width:min(560px,100%);margin:0 auto 52px}
 .logo-vivant svg{position:relative;display:block;width:100%;height:auto;overflow:visible}
 .logo-lueur{position:absolute;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;pointer-events:none;opacity:.5;transition:opacity .35s;will-change:transform;
-  background:radial-gradient(closest-side,rgba(121,118,255,.55),rgba(121,118,255,.2) 45%,rgba(121,118,255,.05) 72%,transparent)}
+  background:radial-gradient(closest-side,rgba(121,118,255,.4),rgba(121,118,255,.12) 42%,transparent 70%)}
 .logo-vivant.suivi .logo-lueur{opacity:1}
 /* Lumiere d'ambiance qui accompagne la souris sur toute la page. */
-.curseur{position:fixed;left:0;top:0;width:640px;height:640px;margin:-320px 0 0 -320px;border-radius:50%;pointer-events:none;z-index:0;opacity:0;transition:opacity .5s;will-change:transform;
-  background:radial-gradient(closest-side,rgba(121,118,255,.17),rgba(121,118,255,.06) 50%,transparent)}
+.curseur{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;pointer-events:none;z-index:0;opacity:0;transition:opacity .5s;will-change:transform;
+  background:radial-gradient(closest-side,rgba(121,118,255,.08),rgba(121,118,255,.025) 48%,transparent)}
 .curseur.visible{opacity:1}
 .wrap{position:relative;z-index:1}
 .eclaire{position:relative}
@@ -82,7 +82,7 @@ ol p a{color:var(--text)}
 
 /* Demo : une fenetre d'Explorateur a essayer. */
 #demo{scroll-margin-top:16px}
-.explorateur{margin-top:24px;border:1px solid var(--line);border-radius:18px;background:#1a1a1d}
+.explorateur{margin-top:24px;border:1px solid var(--line);border-radius:18px;background:#1a1a1a}
 .barre{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);font-size:14px}
 .barre b{font-weight:600}
 .barre span{color:var(--muted)}
@@ -95,7 +95,7 @@ ol p a{color:var(--text)}
 .tuile.pop svg{animation:pop .45s cubic-bezier(.2,.8,.2,1)}
 .tuile .nom{font-size:14px;line-height:1.35;text-align:center;overflow-wrap:anywhere}
 @keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.08)}100%{transform:none}}
-.ctx{position:absolute;z-index:20;width:224px;text-align:left;background:rgba(38,38,44,.94);box-shadow:0 18px 50px rgba(0,0,0,.55);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.ctx{position:absolute;z-index:20;width:224px;text-align:left;background:rgba(38,38,38,.94);box-shadow:0 18px 50px rgba(0,0,0,.55);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
 .ctx[hidden]{display:none}
 .ctx .titre{padding:6px 10px 8px;color:var(--muted);font-size:12px}
 .ctx button{display:flex;align-items:center;gap:10px;width:100%;min-height:31px;padding:5px 10px;border-radius:7px;text-align:left}
@@ -124,7 +124,7 @@ ol p a{color:var(--text)}
 .back svg{width:100%;height:100%;display:block}
 .back path{fill:var(--folder)}
 .cover{position:absolute;left:0;top:30px;width:240px;height:262px;border-radius:20px;transform-origin:0 50%;will-change:transform;z-index:3;
-  background:rgba(32,32,40,.62);border:1px solid rgba(255,255,255,.14);
+  background:rgba(32,32,32,.62);border:1px solid rgba(255,255,255,.14);
   -webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4)}
 .cover .mark{position:absolute;right:20px;top:22px;width:58px}
 .bubble{position:absolute;left:18px;bottom:20px;height:38px;padding:0 16px;border-radius:19px;display:flex;align-items:center;
@@ -135,7 +135,7 @@ ol p a{color:var(--text)}
 
 .column{position:absolute;left:0;top:0;width:680px;height:440px;z-index:2;overflow:hidden;pointer-events:none;
   -webkit-mask-image:linear-gradient(transparent 0,#000 84px,#000 356px,transparent 440px);mask-image:linear-gradient(transparent 0,#000 84px,#000 356px,transparent 440px)}
-.file{position:absolute;left:0;top:0;width:224px;height:150px;border-radius:14px;overflow:hidden;background:#202024;border:1px solid var(--line);will-change:transform,opacity}
+.file{position:absolute;left:0;top:0;width:224px;height:150px;border-radius:14px;overflow:hidden;background:#202020;border:1px solid var(--line);will-change:transform,opacity}
 .file img{display:block;width:100%;height:102px;object-fit:cover}
 .file div{display:flex;justify-content:space-between;gap:8px;padding:12px 14px;font-size:13px;line-height:1.4}
 .file div b{font-weight:600}
@@ -773,26 +773,26 @@ footer p{margin:28px auto 0;color:var(--muted);font-size:14px}
 
   /* ---------- lumière qui suit la souris ---------- */
   var calme=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var curseur=$("curseur"), vivant=$("logoVivant"), lueurLogo=$("logoLueur"), eclat=$("eclat"), hero=$("hero");
+  var curseur=$("curseur"), vivant=$("logoVivant"), lueurLogo=$("logoLueur"), eclat=$("eclat");
   var souris={x:-999,y:-999}, amb={x:0,y:0,pose:false}, lum={x:375,y:50}, surHero=false;
   document.addEventListener("pointermove",function(e){
     souris.x=e.clientX; souris.y=e.clientY;
     if(!amb.pose){amb.x=e.clientX; amb.y=e.clientY; amb.pose=true}
     curseur.classList.add("visible");
-    var h=hero.getBoundingClientRect(), v=vivant.getBoundingClientRect();
-    surHero=e.clientY<v.bottom+180 && e.clientY>h.top-80;
     var c=e.target.closest&&e.target.closest(".eclaire");
     for(;c;c=c.parentElement&&c.parentElement.closest(".eclaire")){
       var r=c.getBoundingClientRect(); c.style.setProperty("--mx",(e.clientX-r.left)+"px"); c.style.setProperty("--my",(e.clientY-r.top)+"px");
     }
   },{passive:true});
-  function eteindre(){curseur.classList.remove("visible"); surHero=false; amb.pose=false}
+  function eteindre(){curseur.classList.remove("visible"); amb.pose=false}
   document.documentElement.addEventListener("pointerleave",eteindre);
   document.addEventListener("pointercancel",eteindre);
   document.addEventListener("pointerup",function(e){if(e.pointerType==="touch") eteindre()});
   function lumiere(now){
     var v=vivant.getBoundingClientRect(), k=calme?1:.12, but;
-    if(surHero) but={x:(souris.x-v.left)/v.width*750.5, y:(souris.y-v.top)/v.height*107-2};
+    // suit la souris seulement près du logo (recalculé à chaque image : un défilement ne déplace pas la souris)
+    surHero=amb.pose && souris.y>v.top-120 && souris.y<v.bottom+180;
+    if(surHero) but={x:Math.max(0,Math.min(750.5,(souris.x-v.left)/v.width*750.5)), y:Math.max(0,Math.min(107,(souris.y-v.top)/v.height*107-2))};
     else if(calme) but={x:641,y:50};                               // au repos : sur le point
     else but={x:375+330*Math.sin(now/1800), y:50+30*Math.cos(now/1300)};   // sans souris, la lumière se promène seule
     lum.x+=(but.x-lum.x)*k; lum.y+=(but.y-lum.y)*k;
