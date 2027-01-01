@@ -40,7 +40,7 @@ public static class DocDot
 
     // Reconnait nos icones, et celles de l'ancienne version (CouleursDossiers).
     static readonly Regex Notre = new Regex(
-        @"^\s*Icon(?:Resource|File)\s*=.*(?:[\\/]DocDot[\\/]apercus[\\/][0-9a-f]+|[\\/]CouleursDossiers[\\/](?:icones[\\/](?:Pastille|Perso)|apercus[\\/][0-9a-f]+))_([A-Za-z0-9]+?)(?:_v?\d+)?\.ico",
+        @"^\s*Icon(?:Resource|File)\s*=.*(?:[\\/]DocDot[\\/]apercus[\\/][0-9a-f]+|[\\/]CouleursDossiers[\\/](?:icones[\\/](?:Pastille|Perso)|apercus[\\/][0-9a-f]+))_([A-Za-z0-9]+?)(_plein|_pastille)?(?:_v?\d+)?\.ico",
         RegexOptions.IgnoreCase);
     static readonly Regex LigneIcone = new Regex(@"^\s*Icon(?:Resource|File|Index)\s*=", RegexOptions.IgnoreCase);
     const string Garde = "DocDotOrigine:";
@@ -65,7 +65,7 @@ public static class DocDot
                     else if (action == "actualiser" && a.Length == 2) Actualiser(Verifier(a[1]));
                     else if (action == "retirer" && a.Length == 2) Retirer(Verifier(a[1]));
                     else if (action == "tout") return ToutActualiser(Liste);
-                    else if (action == "style") { ChangerStyle(); return ToutActualiser(Liste); }
+                    else if (action == "style" && a.Length == 2) Basculer(Verifier(a[1]));
                     else if (action == "migrer") return ToutActualiser(AncienneListe);
                     else if (action == "toutretirer") return ToutRetirer();
                     else if (action == "icones" && a.Length == 2) IconesMenu(a[1]);
@@ -108,28 +108,42 @@ public static class DocDot
 
     // ---------------------------------------------------------------- Actions
 
-    static void Marquer(string d, string couleur)
+    static void Marquer(string d, string couleur) { Marquer(d, couleur, Plein(d)); }
+
+    static void Marquer(string d, string couleur, bool plein)
     {
         Couleur(couleur);
         var poids = new Poids(d);
         // Gros dossier : on affiche la pastille tout de suite, le poids des qu'il est connu.
-        if (!poids.Attendre(1500)) Mettre(d, couleur, null, true);
+        if (!poids.Attendre(1500)) Mettre(d, couleur, null, true, plein);
         if (!poids.Attendre(180000)) { Noter("Poids non calcule (trop long) " + d); return; }
-        Mettre(d, couleur, FormatPoids(poids.Total), true);
+        Mettre(d, couleur, FormatPoids(poids.Total), true, plein);
         Inscrire(d);
     }
 
+    // Passe ce dossier, et lui seul, de la pastille au dossier colore (et inversement).
+    static void Basculer(string d) { Marquer(d, Marque(d), !Plein(d)); }
+
+    // Couleur du dossier ; message clair s'il n'en a pas encore.
+    internal static string Marque(string d)
+    {
+        string c = CouleurDe(d);
+        if (c == null) throw new Avis(T("Ce dossier n'a pas encore de pastille.\nChoisis d'abord une couleur.", "This folder has no dot yet.\nPick a color first."));
+        return c;
+    }
+
     // Redessine l'icone. forcer = false : ne touche a rien si le poids, l'apercu, la couleur et le style sont les memes.
-    internal static void Mettre(string d, string couleur, string poids, bool forcer)
+    internal static void Mettre(string d, string couleur, string poids, bool forcer) { Mettre(d, couleur, poids, forcer, Plein(d)); }
+
+    internal static void Mettre(string d, string couleur, string poids, bool forcer, bool teinter)
     {
         var chrono = System.Diagnostics.Stopwatch.StartNew();
         Color teinte = Couleur(couleur);
-        bool teinter = Teinte();
         using (Contenu c = Contenu.Chercher(d)) {
             string signature = couleur + "|" + teinter + "|" + poids + "|" + (c == null ? "vide" : c.Source);
             string cle = Cle(d), sig = Path.Combine(Apercus, cle + ".sig");
             if (!forcer && File.Exists(sig) && File.ReadAllText(sig) == signature) return;
-            string ico = Path.Combine(Apercus, cle + "_" + couleur + "_" + DateTime.UtcNow.Ticks + ".ico");
+            string ico = Path.Combine(Apercus, cle + "_" + couleur + (teinter ? "_plein_" : "_pastille_") + DateTime.UtcNow.Ticks + ".ico");
             Ico.Ecrire(ico, Ico.Tailles, delegate(int t) { return Dessin.Dossier(t, teinte, teinter, c, poids); });
             EcrireIcone(d, ico);
             File.WriteAllText(sig, signature);
@@ -140,12 +154,7 @@ public static class DocDot
         Noter("OK " + couleur + " " + d + " (" + chrono.ElapsedMilliseconds + " ms)");
     }
 
-    internal static void Actualiser(string d)
-    {
-        string c = CouleurDe(d);
-        if (c == null) throw new Avis(T("Ce dossier n'a pas encore de pastille.\nChoisis d'abord une couleur.", "This folder has no dot yet.\nPick a color first."));
-        Marquer(d, c);
-    }
+    internal static void Actualiser(string d) { Marquer(d, Marque(d)); }
 
     internal static void Retirer(string d)
     {
@@ -182,8 +191,18 @@ public static class DocDot
         return echecs;
     }
 
-    static bool Teinte() { try { return File.ReadAllText(FichierStyle).Trim() == "teinte"; } catch { return false; } }
-    internal static void ChangerStyle() { File.WriteAllText(FichierStyle, Teinte() ? "jaune" : "teinte"); }
+    // Le style de chaque dossier est note dans le nom de son icone : il le suit s'il est renomme ou deplace.
+    // Les icones des versions precedentes n'en disent rien : elles gardent l'ancien reglage commun (style.txt).
+    internal static bool Plein(string d)
+    {
+        foreach (string l in Lire(Path.Combine(d, "desktop.ini"))) {
+            Match m = Notre.Match(l);
+            if (!m.Success) continue;
+            if (m.Groups[2].Success) return m.Groups[2].Value.Equals("_plein", StringComparison.OrdinalIgnoreCase);
+            try { return File.ReadAllText(FichierStyle).Trim() == "teinte"; } catch { return false; }
+        }
+        return false;
+    }
 
     static string Palette()
     {
@@ -369,10 +388,10 @@ static class Agent
             if (action == "quitter") return false;
             try {
                 Verrouiller(delegate {
-                    if (action == "couleur" && a.Length == 3) Colorer(DocDot.Verifier(a[2]), a[1]);
-                    else if (action == "actualiser" && a.Length == 2) { string d = DocDot.Verifier(a[1]); if (DocDot.CouleurDe(d) == null) DocDot.Actualiser(d); else Colorer(d, DocDot.CouleurDe(d)); }
+                    if (action == "couleur" && a.Length == 3) { string d = DocDot.Verifier(a[2]); Colorer(d, a[1], DocDot.Plein(d)); }
+                    else if (action == "actualiser" && a.Length == 2) { string d = DocDot.Verifier(a[1]); Colorer(d, DocDot.Marque(d), DocDot.Plein(d)); }
                     else if (action == "retirer" && a.Length == 2) DocDot.Retirer(DocDot.Verifier(a[1]));
-                    else if (action == "style") { DocDot.ChangerStyle(); foreach (string d in DocDot.Inscrits(DocDot.Liste)) Salir(d); }
+                    else if (action == "style" && a.Length == 2) { string d = DocDot.Verifier(a[1]); Colorer(d, DocDot.Marque(d), !DocDot.Plein(d)); }
                 });
             } catch (Exception e) {
                 DocDot.Noter("ERREUR " + string.Join(" | ", a) + " : " + e.Message);
@@ -383,11 +402,11 @@ static class Agent
     }
 
     // Clic sur une couleur : on dessine tout de suite, le poids d'un gros dossier suit.
-    static void Colorer(string d, string couleur)
+    static void Colorer(string d, string couleur, bool plein)
     {
         var poids = new Poids(d);
         bool connu = poids.Attendre(300);
-        DocDot.Mettre(d, couleur, connu ? DocDot.FormatPoids(poids.Total) : null, true);
+        DocDot.Mettre(d, couleur, connu ? DocDot.FormatPoids(poids.Total) : null, true, plein);
         DocDot.Inscrire(d);
         Suivre();
         if (!connu) Salir(d);

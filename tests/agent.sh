@@ -11,7 +11,7 @@ i2=$(ini P|grep Icon); touch P/vide.tmp; sleep 4; ok "pas de redessin inutile" '
 mv P Q; sleep 5; ok "dossier renomme suivi" 'grep -q "TA/Q" $A/dossiers.txt && ! grep -q "TA/P" $A/dossiers.txt'
 rm -r Q/sous; sleep 5; ok "suppression suivie apres renommage" 'grep -q "|2,9 Mo|" $A/apercus/*.sig || cat $A/apercus/*.sig | grep -q "|2,9 Mo|"'
 ask couleur Bleu $W/TA/Q; sleep 2; ok "changer de couleur" 'ini Q | grep -q _Bleu_'
-ask style; sleep 4; ok "style applique" 'grep -q "|True|" $A/apercus/*.sig'
+ask style $W/TA/Q; sleep 4; ok "style applique au dossier clique" 'ini Q | grep -q _Bleu_plein_ && grep -q "|True|" $A/apercus/*.sig'
 ask retirer $W/TA/Q; sleep 2; ok "retirer" '[ ! -e Q/desktop.ini ]'
 
 ask quitter; sleep 2; ok "quitter" '! kill -0 $AG 2>/dev/null'

@@ -65,6 +65,16 @@ Verifier 'poids mis a jour tout seul' (Attendre { @(Get-ChildItem "$Base\apercus
 Start-Sleep -Seconds 20
 $agent = Get-Process DocDot | Select-Object -First 1
 Memoire 'version .exe' $agent
+$autre = Join-Path $env:RUNNER_TEMP 'Dossier voisin'
+New-Item -ItemType Directory -Force $autre | Out-Null
+Cliquer '04' $autre
+Verifier 'clic Vert sur un autre dossier' (Attendre { (Ini $autre) -match '_Vert_pastille_' })
+Cliquer '10' $essai
+Verifier 'style : le dossier clique passe en couleur' (Attendre { (Ini $essai) -match '_Bleu_plein_' })
+Start-Sleep -Seconds 3
+Verifier 'style : le voisin ne bouge pas' ((Ini $autre) -match '_Vert_pastille_')
+Cliquer '11' $autre
+Verifier 'clic Retirer sur le voisin' (Attendre { -not (Test-Path -LiteralPath (Join-Path $autre 'desktop.ini')) })
 Cliquer '11' $essai
 Verifier 'clic Retirer' (Attendre { -not (Test-Path -LiteralPath (Join-Path $essai 'desktop.ini')) })
 Cliquer '01' $essai
@@ -111,6 +121,8 @@ foreach ($l in @('en', 'Red', 'Remove dot'), @('fr', 'Rouge', 'Retirer la pastil
     Verifier "scripts ($($l[0])) : application lancee" (Attendre { Test-Path "$Base\agent.lock" } 30)
     & wscript.exe "$Base\Lanceur.vbs" couleur Vert $essai
     Verifier "scripts ($($l[0])) : pastille" (Attendre { (Ini $essai) -match '_Vert_' } 30)
+    & wscript.exe "$Base\Lanceur.vbs" style $essai
+    Verifier "scripts ($($l[0])) : style de ce dossier" (Attendre { (Ini $essai) -match '_Vert_plein_' } 30)
     # Mise a jour par-dessus, police encore tenue. Installer.ps1 affiche ses erreurs sans code de sortie.
     $tenue = [IO.File]::Open((Join-Path $Base 'Inter-SemiBold.ttf'), 'Open', 'Read', 'Read')
     $sortie = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File app\Installer.ps1 -Action Installer *>&1 | Out-String

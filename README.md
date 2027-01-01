@@ -46,7 +46,7 @@ Tu choisis le sens de chaque couleur. Il y en a sept (rouge, orange, jaune, vert
 
 ## Ce que DocDot affiche
 
-- **La pastille** de la couleur choisie. Si tu préfères, le dossier entier peut être coloré.
+- **La pastille** de la couleur choisie. Si tu préfères, « Pastille ou dossier coloré » colore entièrement le dossier cliqué, et lui seul.
 - **Un aperçu** du fichier visuel le plus récent : image, vidéo, PDF, PSD, AI… si Windows sait en faire une vignette.
 - **Le poids** du dossier, sous-dossiers compris. Il se lit à partir des grandes icônes.
 

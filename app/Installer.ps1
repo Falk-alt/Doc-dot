@@ -81,7 +81,7 @@ try {
             foreach ($c in 'Rouge', 'Orange', 'Jaune', 'Vert', 'Bleu', 'Violet', 'Gris') { Entree ('{0:00}' -f $i) (T $c $noms[$c]) "couleur $c" $c $false; $i++ }
             Entree '08' (T 'Autre couleur...' 'Other color...') 'choisir' '' $false
             Entree '09' (T "Actualiser l'apercu" 'Refresh preview') 'actualiser' '' $true
-            Entree '10' (T 'Style : jaune ou colore (tous les dossiers)' 'Style: yellow or colored (all folders)') 'style' '' $false
+            Entree '10' (T 'Pastille ou dossier colore' 'Dot or colored folder') 'style' '' $false
             Entree '11' (T 'Retirer la pastille' 'Remove dot') 'retirer' '' $true
             $HKCU.DeleteSubKeyTree($CleAncien, $false)
             Write-Host (T 'Nouveau menu installe.' 'New menu installed.') -ForegroundColor Green

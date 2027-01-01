@@ -21,7 +21,7 @@ UTILISER
 Clic droit sur un dossier > DocDot
 - une couleur, ou Autre couleur...
 - Actualiser l'apercu (normalement inutile : DocDot suit les changements)
-- Style : dossier jaune + pastille, ou dossier colore
+- Pastille ou dossier colore (ne change que le dossier clique)
 - Retirer la pastille
 
 BON A SAVOIR

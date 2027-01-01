@@ -98,7 +98,7 @@ static class Programme
             Entree(i++, NomCouleur(c), "couleur " + c, Path.Combine(icones, c + ".ico"), false);
         Entree(8, DocDot.T("Autre couleur...", "Other color..."), "choisir", null, false);
         Entree(9, DocDot.T("Actualiser l'aper\u00e7u", "Refresh preview"), "actualiser", null, true);
-        Entree(10, DocDot.T("Style : jaune ou color\u00e9 (tous les dossiers)", "Style: yellow or colored (all folders)"), "style", null, false);
+        Entree(10, DocDot.T("Pastille ou dossier color\u00e9", "Dot or colored folder"), "style", null, false);
         Entree(11, DocDot.T("Retirer la pastille", "Remove dot"), "retirer", null, true);
 
         using (RegistryKey r = u.CreateSubKey(Demarrage)) r.SetValue("DocDot", "\"" + Installe + "\" agent");

@@ -148,6 +148,7 @@ ol p a{color:var(--text)}
 .swatch[aria-pressed="true"]{box-shadow:inset 0 0 0 1.5px #fff}
 .pill{border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:14px}
 .pill[aria-pressed="true"]{background:#fff;color:#000;border-color:#fff}
+.pill:disabled{opacity:.4;cursor:default}
 .note{margin:14px auto 0;font-size:13px;color:var(--muted);text-align:center}
 
 section{padding-top:112px}
@@ -339,7 +340,7 @@ footer p{margin:28px auto 0;color:var(--muted);font-size:14px}
     <li>
       <div><h3>Tu fais un clic droit sur un dossier</h3><p>Afficher plus d'options, puis DocDot, puis une couleur. Un réglage facultatif affiche le menu complet dès le premier clic droit.</p></div>
       <div class="aside menu eclaire" aria-label="Aperçu du menu DocDot">
-        <span style="--c:#ff453a"><i></i>Rouge</span><span style="--c:#ff7a00"><i></i>Orange</span><span style="--c:#ffd60a"><i></i>Jaune</span><span style="--c:#30d158"><i></i>Vert</span><span class="on" style="--c:#0a84ff"><i></i>Bleu</span><span style="--c:#af52de"><i></i>Violet</span><span style="--c:#8e8e93"><i></i>Gris</span><span><i></i>Autre couleur…</span><hr><span><i></i>Actualiser l'aperçu</span><span><i></i>Style : jaune ou coloré</span><hr><span><i></i>Retirer la pastille</span>
+        <span style="--c:#ff453a"><i></i>Rouge</span><span style="--c:#ff7a00"><i></i>Orange</span><span style="--c:#ffd60a"><i></i>Jaune</span><span style="--c:#30d158"><i></i>Vert</span><span class="on" style="--c:#0a84ff"><i></i>Bleu</span><span style="--c:#af52de"><i></i>Violet</span><span style="--c:#8e8e93"><i></i>Gris</span><span><i></i>Autre couleur…</span><hr><span><i></i>Actualiser l'aperçu</span><span><i></i>Pastille ou dossier coloré</span><hr><span><i></i>Retirer la pastille</span>
       </div>
     </li>
     <li>
@@ -449,7 +450,7 @@ footer p{margin:28px auto 0;color:var(--muted);font-size:14px}
     "Afficher plus d'options, puis DocDot, puis une couleur. Un réglage facultatif affiche le menu complet dès le premier clic droit.":"Show more options, then DocDot, then a color. An optional setting shows the full menu on the first right-click.",
     "Aperçu du menu DocDot":"Preview of the DocDot menu",
     "<i></i>Rouge":"<i></i>Red","<i></i>Jaune":"<i></i>Yellow","<i></i>Vert":"<i></i>Green","<i></i>Bleu":"<i></i>Blue","<i></i>Violet":"<i></i>Purple","<i></i>Gris":"<i></i>Gray",
-    "<i></i>Autre couleur…":"<i></i>Other color…","<i></i>Actualiser l'aperçu":"<i></i>Refresh preview","<i></i>Style : jaune ou coloré":"<i></i>Style: yellow or colored","<i></i>Retirer la pastille":"<i></i>Remove dot",
+    "<i></i>Autre couleur…":"<i></i>Other color…","<i></i>Actualiser l'aperçu":"<i></i>Refresh preview","<i></i>Pastille ou dossier coloré":"<i></i>Dot or colored folder","<i></i>Retirer la pastille":"<i></i>Remove dot",
     "DocDot reçoit ton clic sans ouvrir de fenêtre":"DocDot gets your click without opening a window",
     "Une petite application tourne en fond depuis le démarrage de Windows. Elle exécute la demande tout de suite : rien à recharger, rien à fermer.":"A small app runs in the background from the moment Windows starts. It acts right away: nothing to reload, nothing to close.",
     "0,13 à 0,23 s":"0.13 to 0.23 s",
@@ -602,7 +603,7 @@ footer p{margin:28px auto 0;color:var(--muted);font-size:14px}
     {fr:"Factures 2027",en:"2027 Invoices",vue:"brief",mo:48,c:null},
     {fr:"Campagne été",en:"Summer campaign",vue:"logo",mo:612,c:"#30d158"},
     {fr:"Archives",en:"Archive",vue:null,mo:0,c:null}]}
-  var dossiers=depart(), choisi=1, colore=false, minuteur=null, message=null;
+  var dossiers=depart(), choisi=1, minuteur=null, message=null;
   function T(fr,en){return L==="en"?en:fr}
   function src(n){return "images/"+n+".png"}
   function poids(mo){
@@ -622,7 +623,7 @@ footer p{margin:28px auto 0;color:var(--muted);font-size:14px}
   function rond(x,y,w,h,r,plus){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" '+plus+'/>'}
   function icone(d,i){
     /* DocDot ne dessine aperçu et poids que sur les dossiers qui ont une couleur */
-    var teinter=colore&&!!d.c, ouvert=!!(d.c&&d.vue), u="t"+i;
+    var teinter=!!d.p&&!!d.c, ouvert=!!(d.c&&d.vue), u="t"+i;
     var corps=teinter?mix(d.c,"#ffffff",.22):"#ffcc44", fond=teinter?mix(d.c,"#000000",.16):"#ecab1c", haut=teinter?mix(corps,"#ffffff",.38):"#ffe599";
     var front=ouvert?575:(d.c?275:290), arriere="M35 175A50 50 0 0 1 85 125H335C381.75 125 373.25 195 420 195H915A50 50 0 0 1 965 245V835A50 50 0 0 1 915 885H85A50 50 0 0 1 35 835Z";
     var s='<svg viewBox="0 0 1000 1000" aria-hidden="true"><defs>'+degrade(u+"a",0,124,0,885,teinter?mix(fond,"#ffffff",.08):"#fcbd1a",fond)+degrade(u+"f",34,front-1,966,886,haut,corps)+'<clipPath id="'+u+'d"><path d="'+arriere+'"/></clipPath></defs>';
@@ -678,8 +679,10 @@ footer p{margin:28px auto 0;color:var(--muted);font-size:14px}
   function libelles(){
     var n=nom(dossiers[choisi]);
     $("ajout").textContent=T("Ajouter un fichier dans « "+n+" »","Add a file to “"+n+"”");
-    $("bascule").textContent=T(colore?"Style : dossier coloré":"Style : jaune et pastille",colore?"Style: colored folder":"Style: yellow with dot");
-    $("bascule").setAttribute("aria-pressed",String(colore));
+    var choix=dossiers[choisi];
+    $("bascule").textContent=T(choix.p?"Ce dossier : coloré":"Ce dossier : pastille",choix.p?"This folder: colored":"This folder: dot");
+    $("bascule").setAttribute("aria-pressed",String(!!choix.p));
+    $("bascule").disabled=!choix.c;
     $("raz").textContent=T("Recommencer","Start over");
     $("chemin").textContent=T("Projets clients","Client projects");
     $("compte").textContent=T(dossiers.length+" dossiers",dossiers.length+" folders");
@@ -700,7 +703,7 @@ footer p{margin:28px auto 0;color:var(--muted);font-size:14px}
     if(retour) grille.children[choisi].focus();
   }
   function colorer(c){
-    var d=dossiers[choisi]; d.c=c; tuile(choisi); pop(choisi);
+    var d=dossiers[choisi]; d.c=c; if(!c) d.p=false; tuile(choisi); pop(choisi); libelles();
     if(c) etat("Couleur appliquée : l'aperçu et le poids apparaissent.","Color applied: the preview and size show up.");
     else etat("Pastille retirée : le dossier reprend son icône d'origine.","Dot removed: the folder gets its original icon back.");
   }
@@ -723,7 +726,7 @@ footer p{margin:28px auto 0;color:var(--muted);font-size:14px}
     ctx.appendChild(pipette);
     ctx.appendChild(document.createElement("hr"));
     article(T("Actualiser l'aperçu","Refresh preview"),function(){fermer(true); tuile(choisi); pop(choisi); etat("Aperçu actualisé.","Preview refreshed.")});
-    article(T("Style : jaune ou coloré","Style: yellow or colored"),function(){fermer(true); basculer()});
+    article(T("Pastille ou dossier coloré","Dot or colored folder"),function(){fermer(true); basculer()},function(b){b.disabled=!d.c});
     ctx.appendChild(document.createElement("hr"));
     article(T("Retirer la pastille","Remove dot"),function(){fermer(true); colorer(null)},function(b){b.disabled=!d.c});
     ctx.hidden=false;
@@ -734,7 +737,7 @@ footer p{margin:28px auto 0;color:var(--muted);font-size:14px}
     ctx.querySelector("button").focus({preventScroll:true});
   }
   function basculer(){
-    colore=!colore; dossiers.forEach(function(_,i){tuile(i)}); pop(choisi); libelles();
+    var d=dossiers[choisi]; if(!d.c) return; d.p=!d.p; tuile(choisi); pop(choisi); libelles();
   }
   dossiers.forEach(function(_,i){
     var b=document.createElement("button"); b.type="button"; b.className="tuile eclaire"; b.setAttribute("aria-haspopup","menu");
@@ -765,7 +768,7 @@ footer p{margin:28px auto 0;color:var(--muted);font-size:14px}
     },1500);
   };
   $("bascule").onclick=basculer;
-  $("raz").onclick=function(){clearTimeout(minuteur); dossiers=depart(); choisi=1; colore=false; message=null; demo()};
+  $("raz").onclick=function(){clearTimeout(minuteur); dossiers=depart(); choisi=1; message=null; demo()};
   if(document.fonts) document.fonts.ready.then(function(){ajuster(grille)});
 
   /* ---------- lumière qui suit la souris ---------- */

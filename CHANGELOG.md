@@ -2,6 +2,7 @@
 
 ## 6.5 bêta
 
+- Correction : « Pastille ou dossier coloré » ne change plus que le dossier cliqué. Avant, il changeait tous les dossiers.
 - Correction : la mise à jour pouvait s'arrêter à moitié quand l'ancienne application tenait encore la police.
 - Section « Code signing policy » avec la mention demandée par SignPath (pas encore active).
 - Logo horizontal (le D, un trait, DocDot), avec une lumière qui le traverse sur GitHub et suit la souris sur la page.

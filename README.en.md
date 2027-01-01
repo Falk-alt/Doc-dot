@@ -46,7 +46,7 @@ You decide what each color means. There are seven (red, orange, yellow, green, b
 
 ## What DocDot shows
 
-- **The dot** in the color you chose. If you prefer, the whole folder can be colored.
+- **The dot** in the color you chose. If you prefer, “Dot or colored folder” colors the whole folder you clicked, and only that one.
 - **A preview** of the latest visual file: image, video, PDF, PSD, AI… if Windows can make a thumbnail of it.
 - **The size** of the folder, subfolders included. You can read it from large icons up.
 
