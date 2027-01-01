@@ -1,4 +1,4 @@
-﻿// DocDot 6.3 : pastille de couleur, apercu du contenu et poids sur les dossiers Windows.
+﻿// DocDot 6.4 : pastille de couleur, apercu du contenu et poids sur les dossiers Windows.
 // Une application residente (le "guetteur") execute les clics sans rien recharger et tient les poids a jour.
 // Contrainte : C# 5 (compilateur fourni avec Windows). Pas de $"", pas de ?. ni de nameof.
 using System;
@@ -642,9 +642,9 @@ static class Dessin
 
     static void Tracer(Graphics g, float s, int t, Color teinte, bool teinter, Contenu c, string poids)
     {
-        Color corps = teinter ? Mix(teinte, Color.White, .22f) : Color.FromArgb(255, 207, 74);
-        Color fond = teinter ? Mix(teinte, Color.Black, .16f) : Color.FromArgb(240, 168, 24);
-        Color haut = Mix(corps, Color.White, .38f);
+        Color corps = teinter ? Mix(teinte, Color.White, .22f) : Color.FromArgb(255, 204, 68);      // teintes du dossier Windows 11
+        Color fond = teinter ? Mix(teinte, Color.Black, .16f) : Color.FromArgb(236, 171, 28);
+        Color haut = teinter ? Mix(corps, Color.White, .38f) : Color.FromArgb(255, 229, 153);
         float x = .035f * s, w = .93f * s, y = .125f * s, bas = .885f * s, r = .05f * s;
         bool ouvert = c != null;
         float front = (ouvert ? .575f : .275f) * s;
@@ -654,15 +654,21 @@ static class Dessin
             using (var o = new SolidBrush(Color.FromArgb(13, 0, 0, 0))) g.FillPath(o, p);
 
         using (GraphicsPath p = Arriere(x, y, w, bas - y, r, s))
-        using (var o = new LinearGradientBrush(new PointF(0, y - 1), new PointF(0, bas), Mix(fond, Color.White, .08f), fond)) g.FillPath(o, p);
+        using (var o = new LinearGradientBrush(new PointF(0, y - 1), new PointF(0, bas), teinter ? Mix(fond, Color.White, .08f) : Color.FromArgb(252, 189, 26), fond)) g.FillPath(o, p);
 
-        if (ouvert) Apercu(g, s, c, front);
+        if (ouvert) {
+            // Fond clair a l'interieur, comme Windows : le contenu se pose dessus.
+            using (GraphicsPath p = Rond(.068f * s, .222f * s, .864f * s, .5f * s, .03f * s))
+            using (var o = new LinearGradientBrush(new PointF(.068f * s - 1, .222f * s - 1), new PointF(.932f * s + 1, front),
+                teinter ? Mix(teinte, Color.White, .66f) : Color.FromArgb(253, 228, 163), teinter ? Mix(teinte, Color.White, .52f) : Color.FromArgb(243, 210, 133))) g.FillPath(o, p);
+            Apercu(g, s, c, front);
+        }
 
         using (GraphicsPath p = Rond(x, front, w, bas - front, r)) {
             if (ouvert) using (GraphicsPath q = Rond(x, front - .012f * s, w, .1f * s, r)) using (var o = new SolidBrush(Color.FromArgb(38, 0, 0, 0))) {
                 Region clip = g.Clip; using (GraphicsPath a = Arriere(x, y, w, bas - y, r, s)) g.SetClip(a); g.FillPath(o, q); g.Clip = clip;
             }
-            using (var o = new LinearGradientBrush(new PointF(0, front - 1), new PointF(0, bas + 1), haut, corps)) g.FillPath(o, p);
+            using (var o = new LinearGradientBrush(new PointF(x - 1, front - 1), new PointF(x + w + 1, bas + 1), haut, corps)) g.FillPath(o, p);
             using (var l = new Pen(Color.FromArgb(150, 255, 255, 255), Math.Max(1f, .006f * s))) {     // filet de lumiere en haut
                 Region clip = g.Clip; g.SetClip(new RectangleF(0, front, s, r)); g.DrawPath(l, p); g.Clip = clip;
             }
@@ -712,13 +718,13 @@ static class Dessin
         return police ?? (police = new FontFamily(GenericFontFamilies.SansSerif));
     }
 
-    // Ce qui depasse du dossier, pose directement sur le panneau arriere, sans feuille de fond.
+    // Ce qui depasse du dossier, pose directement sur le fond interieur, sans feuille blanche ni noire.
     // Rien ne monte au-dessus de "haut" : le bord superieur du dossier reste toujours degage.
     // "front" : haut du panneau avant, donc fin de la partie visible.
     static void Apercu(Graphics g, float s, Contenu c, float front)
     {
         if (c.Image != null && c.Zone.IsEmpty) Analyser(c);      // calcule une seule fois pour les 10 tailles
-        float haut = .235f * s;
+        float haut = .25f * s;
         if (c.Image != null && (c.EstIcone || c.Detoure)) {      // pictogramme ou logo : jamais recadre
             // Une icone peut passer un peu derriere le rabat, un logo reste entier au-dessus.
             float bw = (c.EstIcone ? .56f : .80f) * s, bh = c.EstIcone ? .40f * s : front - .02f * s - haut;
@@ -757,7 +763,7 @@ static class Dessin
     static void Contour(Graphics g, float s, Contenu c, Rectangle d)
     {
         var m = new ColorMatrix(new float[][] { new float[5], new float[5], new float[5],
-            new float[] { 0, 0, 0, c.Clair ? .085f : .022f, 0 }, new float[] { 0, 0, 0, 0, 1 } });
+            new float[] { 0, 0, 0, c.Clair ? .15f : .022f, 0 }, new float[] { 0, 0, 0, 0, 1 } });
         using (var at = new ImageAttributes()) {
             at.SetColorMatrix(m); at.SetWrapMode(WrapMode.TileFlipXY);
             RectangleF z = c.Zone;

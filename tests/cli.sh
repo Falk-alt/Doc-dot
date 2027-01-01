@@ -16,10 +16,11 @@ mkdir -p $W/h/.local/share/CouleursDossiers; printf '[.ShellClassInfo]\r\nIconRe
 echo $W/T/ancien > $W/h/.local/share/CouleursDossiers/dossiers.txt; $M migrer; ok "migration ancienne version" 'ini ancien | grep -q "DocDot/apercus.*_Violet_"'
 $M couleur Rouge vide & $M couleur Jaune docs & wait; ok "deux en parallele" '[ $(grep -c . $A/dossiers.txt) = 3 ]'
 $M style; ok "style" 'grep -q teinte $A/style.txt'; $M toutretirer; ok "tout retirer" '[ -z "$(find . -name desktop.ini | grep -v perso)" ]'
-mkdir blanc; convert -size 400x300 xc:none -fill white -draw "circle 200,150 200,60" png32:blanc/logo.png
+rm -f $A/style.txt; mkdir blanc; convert -size 400x300 xc:none -fill white -draw "circle 200,150 200,60" png32:blanc/logo.png
 $M couleur Bleu blanc; ico=$(ini blanc | sed -n 's/^IconResource=\(.*\),0.*/\1/p' | tr -d '\r')
 px(){ convert "$ico[9]" -format "%[pixel:p{$1}]" info: 2>/dev/null; }     # image 256 px de l'icone
-ok "logo blanc sans feuille derriere" '[ -n "$(px 35,60)" ] && [ "$(px 35,60)" = "$(px 14,60)" ]'
+v(){ convert "$ico[9]" -format "%[fx:int(255*p{35,70}.$1)]" info:; }
+ok "fond interieur aux teintes Windows ($(v r),$(v g),$(v b))" '[ $(v r) -gt 240 ] && [ $(v g) -gt 205 ] && [ $(v b) -gt 130 ] && [ $(v b) -lt 185 ]'
 ok "logo blanc visible" '[ $(convert "$ico[9]" -format "%[fx:int(255*p{128,101}.intensity)]" info:) -gt 240 ]'
 ok "logo : le haut du dossier reste degage" '[ "$(px 128,53)" = "$(px 14,53)" ]'; $M retirer blanc
 mkdir photo; convert -size 400x300 xc:red png24:photo/p.png

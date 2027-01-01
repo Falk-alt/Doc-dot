@@ -2,7 +2,7 @@
 
 Pastilles de couleur, aperçu du contenu et poids sur les dossiers Windows, directement dans l'Explorateur.
 
-Version actuelle : **6.3 bêta** (Windows 11).
+Version actuelle : **6.4 bêta** (Windows 11).
 
 <img src="presentation/apercu.webp" width="680" alt="Animation de présentation : un dossier s'ouvre et montre ses fichiers">
 
@@ -14,7 +14,7 @@ Page animée complète : [Fonctionnement de DocDot](https://claude.ai/artifact/C
 
 1. **Clic droit** sur un dossier > Afficher plus d'options > DocDot > une couleur.
 2. **Sans fenêtre** : une petite application lancée avec Windows exécute la demande (0,13 à 0,23 s).
-3. **Aperçu** : le fichier visuel le plus récent (image, vidéo, PDF, PSD, AI…) si Windows sait en faire une vignette, sinon l'icône du dernier fichier. Les icônes et les logos sont posés directement sur le dossier, sans fond. Un dossier vide reste fermé.
+3. **Aperçu** : le fichier visuel le plus récent (image, vidéo, PDF, PSD, AI…) si Windows sait en faire une vignette, sinon l'icône du dernier fichier. Les icônes et les logos sont posés directement sur l'intérieur du dossier, aux teintes de Windows, sans feuille blanche ni noire. Un dossier vide reste fermé.
 4. **Poids** : sous-dossiers compris. Sur un gros dossier, la couleur apparaît d'abord, le poids ensuite.
 5. **Icône** : dix tailles de 16 à 256 px, affichées sans F5. Le poids se lit à partir de 64 px.
 6. **Suivi** : après 1,5 s de calme, l'aperçu et le poids se mettent à jour. « Retirer la pastille » rend l'icône d'origine.

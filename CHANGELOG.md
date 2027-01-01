@@ -1,5 +1,10 @@
 # Historique
 
+## 6.4 bêta
+
+- Dossier aux teintes de Windows 11, avec son fond intérieur crème derrière le contenu.
+- Ombre renforcée autour des logos blancs.
+
 ## 6.3 bêta
 
 - Icônes et logos agrandis, posés directement sur le dossier, sans feuille de fond.
