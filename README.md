@@ -4,6 +4,25 @@ Pastilles de couleur, aperçu du contenu et poids sur les dossiers Windows, dire
 
 Version actuelle : **6.1** (Windows 11).
 
+<img src="presentation/apercu.webp" width="680" alt="Animation de présentation : un dossier s'ouvre et montre ses fichiers">
+
+*Animation de présentation. Dans l'Explorateur, DocDot change l'icône du dossier.*
+
+Page animée complète : [Fonctionnement de DocDot](https://claude.ai/artifact/CFRHew4inFdmzxgpuMRgit) (privée).
+
+## Comment ça marche
+
+1. **Clic droit** sur un dossier > Afficher plus d'options > DocDot > une couleur.
+2. **Sans fenêtre** : une petite application lancée avec Windows exécute la demande (0,13 à 0,23 s).
+3. **Aperçu** : le fichier visuel le plus récent (image, vidéo, PDF, PSD, AI…) si Windows sait en faire une vignette, sinon l'icône du dernier fichier. Un dossier vide reste fermé.
+4. **Poids** : sous-dossiers compris. Sur un gros dossier, la couleur apparaît d'abord, le poids ensuite.
+5. **Icône** : dix tailles de 16 à 256 px, affichées sans F5. Le poids se lit à partir de 64 px.
+6. **Suivi** : après 1,5 s de calme, l'aperçu et le poids se mettent à jour. « Retirer la pastille » rend l'icône d'origine.
+
+<img src="presentation/images/Bleu-jaune.png" width="128" alt="Rendu du moteur : dossier jaune, aperçu, poids et pastille bleue"> <img src="presentation/images/Vert-colore.png" width="128" alt="Rendu du moteur : dossier coloré en vert">
+
+Temps mesurés le 1er janvier 2027 sur un PC Windows 11.
+
 ## Installer
 
 Depuis ce dossier (copié par `git clone`) : double-clic sur `app\Installer.cmd`.
@@ -24,7 +43,10 @@ Détails et limites : [app/LISEZ-MOI.txt](app/LISEZ-MOI.txt). En cas de souci : 
 |---|---|
 | `app/` | Le programme et son installateur |
 | `app/moteur/` | Moteur C# (`DocDot.cs`), lanceur, police Inter |
-| `marque/` | Logo, bannières, icône : SVG, PNG, ICO (V1, à retravailler) |
+| `marque/v2/` | Logo actuel : le D avec son point, et le mot DocDot |
+| `marque/` (hors `v2/`) | Première proposition (verre), gardée pour mémoire |
+| `presentation/` | Page animée et ses images (`outils/rendus.sh` les redessine) |
+| `CHANGELOG.md` | Ce qui change à chaque mise à jour |
 | `tests/` | Tests du moteur (Linux, mono) |
 | `historique/v5/` | Code de l'ancienne version, pour mémoire |
 
@@ -34,3 +56,4 @@ Détails et limites : [app/LISEZ-MOI.txt](app/LISEZ-MOI.txt). En cas de souci : 
 - Choix de l'image de couverture d'un dossier.
 - Note sur les limites imposées par Windows.
 - Signature du code, pour que quelqu'un d'autre installe sans manipulation.
+- Mesure de la mémoire utilisée par l'application en fond.

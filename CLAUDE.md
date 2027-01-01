@@ -16,3 +16,8 @@
 
 ## Tests
 `bash tests/run.sh` (mono) : 23 vérifications. Elles ne couvrent ni l'Explorateur, ni le VBS, ni le registre : essayer aussi sur un vrai Windows.
+
+## À chaque mise à jour
+- Mettre à jour `CHANGELOG.md`, la section « Comment ça marche » du `README.md` et `presentation/index.html` (puis la page animée en ligne).
+- Si le dessin des icônes change : `bash presentation/outils/rendus.sh`.
+- Garder le programme léger (moins de 500 Ko installés aujourd'hui, surtout la police).

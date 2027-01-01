@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Fonctionnement de DocDot</title>
+<meta name="claude:search" content="Présentation animée de DocDot, un outil qui ajoute une pastille de couleur, un aperçu du contenu et le poids sur les dossiers Windows. Un dossier plat sur fond noir s'ouvre et montre ses fichiers, puis le fonctionnement est expliqué étape par étape.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Inter:wght@600&display=swap">
+<style>
+/* Mise en page : une scène animée centrée, puis une colonne alignée à gauche. Fond noir, aplats, un seul accent (le point). */
+:root{
+  color-scheme:dark;
+  --bg:#000000; --surface:#0f0f12; --line:rgba(255,255,255,.11);
+  --text:#f5f5f7; --muted:#98989f; --dot:#7976ff;
+  --folder:#7976ff;
+  --font:"Archivo",system-ui,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-stretch:125%;text-wrap:balance;line-height:1.1}
+h1{font-size:clamp(32px,6vw,58px);font-weight:750;letter-spacing:-.015em}
+h2{font-size:clamp(24px,3.4vw,32px);font-weight:700;letter-spacing:-.01em}
+h3{font-size:18px;font-weight:650;line-height:1.3}
+p{max-width:62ch}
+.muted{color:var(--muted)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:2px solid var(--dot);outline-offset:3px}
+
+/* Logos fournis : lettres en vectoriel, le point recréé en dégradé pour rester net à toute taille. */
+.mark{position:relative;display:inline-block;line-height:0}
+.mark svg{width:100%;height:auto;fill:#fff}
+.mark i{position:absolute;aspect-ratio:1;border-radius:50%;
+  background:conic-gradient(from 0deg at 34% 35%,#e4e3ff 0deg,#a5a3ff 40deg,#7976ff 90deg,#7976ff 190deg,#9c9aff 240deg,#f8f8ff 295deg,#ffffff 325deg,#e4e3ff 360deg)}
+.mark.d i{left:80.01%;top:61.65%;width:19.99%}
+.mark.word i{left:54.83%;top:53.73%;width:18.7%}
+
+header{display:flex;justify-content:space-between;align-items:center;padding-top:28px}
+header .mark{width:64px}
+header span{color:var(--muted);font-size:14px}
+
+.hero{text-align:center;padding-top:64px}
+.hero p{margin:18px auto 0;color:var(--muted);max-width:46ch}
+
+/* Scène : dessinée en 680 x 440, mise à l'échelle de l'écran. */
+.scene-box{position:relative;width:100%;max-width:680px;margin:28px auto 0;aspect-ratio:680/440}
+.scene{position:absolute;left:0;top:0;width:680px;height:440px;transform-origin:0 0;text-align:left}
+.folder{position:absolute;left:0;top:74px;width:240px;height:292px;will-change:transform}
+#front{z-index:3}
+.back{position:absolute;inset:0}
+.back svg{width:100%;height:100%;display:block}
+.back path{fill:var(--folder)}
+.cover{position:absolute;left:0;top:30px;width:240px;height:262px;border-radius:20px;transform-origin:0 50%;will-change:transform;z-index:3;
+  background:rgba(27,27,32,.74);border:1px solid rgba(255,255,255,.14);
+  -webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4)}
+.cover .mark{position:absolute;right:20px;top:22px;width:58px}
+.bubble{position:absolute;left:18px;bottom:20px;height:38px;padding:0 16px;border-radius:19px;display:flex;align-items:center;
+  font:600 17px/1 Inter,var(--font);font-variant-numeric:tabular-nums;background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.28)}
+.pastille{position:absolute;right:20px;bottom:23px;width:32px;height:32px;border-radius:50%;background:var(--folder);box-shadow:0 0 0 2px rgba(0,0,0,.25)}
+.name{position:absolute;top:388px;left:0;width:240px;text-align:center;font-size:15px;font-weight:600;font-stretch:112%}
+.name small{display:block;font-size:13px;font-weight:400;font-stretch:100%;color:var(--muted)}
+
+.column{position:absolute;left:0;top:0;width:680px;height:440px;z-index:2;overflow:hidden;pointer-events:none;
+  -webkit-mask-image:linear-gradient(transparent 0,#000 84px,#000 356px,transparent 440px);mask-image:linear-gradient(transparent 0,#000 84px,#000 356px,transparent 440px)}
+.file{position:absolute;left:0;top:0;width:224px;height:150px;border-radius:14px;overflow:hidden;background:#17171b;border:1px solid var(--line);will-change:transform,opacity}
+.file img{display:block;width:100%;height:102px;object-fit:cover}
+.file div{display:flex;justify-content:space-between;gap:8px;padding:12px 14px;font-size:13px;line-height:1.4}
+.file div b{font-weight:600}
+.file div span{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.controls{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 18px;margin-top:8px}
+.swatches{display:flex;gap:4px}
+.swatch{width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
+.swatch::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--c)}
+.swatch[aria-pressed="true"]{box-shadow:inset 0 0 0 1.5px #fff}
+.pill{border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:14px}
+.pill[aria-pressed="true"]{background:#fff;color:#000;border-color:#fff}
+.note{margin:14px auto 0;font-size:13px;color:var(--muted);text-align:center}
+
+section{padding-top:112px}
+section>h2{margin-bottom:12px}
+
+.real{display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:center;margin-top:28px}
+.real img{width:256px;height:256px;display:block;margin:0 auto}
+.real .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.sizes{display:flex;gap:28px;align-items:flex-end;flex-wrap:wrap;margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.sizes figure{text-align:center}
+.sizes img{display:block;margin:0 auto 6px}
+.sizes figcaption{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+ol{list-style:none;counter-reset:e;margin-top:20px}
+ol>li{counter-increment:e;display:grid;grid-template-columns:44px 1fr 240px;gap:0 24px;padding:30px 0;border-top:1px solid var(--line);align-items:start}
+ol>li::before{content:counter(e);font-stretch:125%;font-weight:700;font-size:22px;color:var(--dot);line-height:1.2}
+ol h3{margin-bottom:6px}
+ol p{color:var(--muted)}
+.aside{justify-self:end;width:240px}
+.menu{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px;font-size:13px;line-height:1.2}
+.menu span{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:7px}
+.menu span i{width:11px;height:11px;border-radius:50%;background:var(--c,transparent)}
+.menu span.on{background:rgba(121,118,255,.22)}
+.menu hr{border:0;border-top:1px solid var(--line);margin:4px 6px}
+.aside img{display:block;margin:0 auto;width:128px;height:128px}
+.time{font-stretch:125%;font-weight:700;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
+.aside small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+
+dl{margin-top:20px}
+dl div{display:grid;grid-template-columns:220px 1fr;gap:4px 24px;padding:16px 0;border-top:1px solid var(--line)}
+dt{font-weight:650}
+dd{color:var(--muted);max-width:62ch}
+
+footer{padding:128px 0 72px;text-align:center}
+footer .mark{width:min(360px,70vw)}
+footer p{margin:28px auto 0;color:var(--muted);font-size:14px}
+
+@media (max-width:760px){
+  .hero{padding-top:44px}
+  .real{grid-template-columns:1fr;gap:20px}
+  ol>li{grid-template-columns:32px 1fr}
+  .aside{grid-column:2;justify-self:start;margin-top:16px}
+  dl div{grid-template-columns:1fr}
+  section{padding-top:80px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="mark d" role="img" aria-label="DocDot"><svg viewBox="376.6 262.24 107.96 56.27"><path d="M459.48,276.01q-3.49-6.36-9.5-10.07t-13.59-3.7h-59.79v25.33h17.17v-12.82h37.93q6.24,0,10.15,4.36,3.92,4.35,3.92,11.26,0,6.91-3.92,11.29-3.91,4.37-10.15,4.37h-20.32v-18.13h-17.17v30.61h42.18q7.58,0,13.59-3.69,6-3.68,9.5-10.04,3.5-6.37,3.5-14.41Q462.98,282.38,459.48,276.01Z"/></svg><i></i></span>
+  <span>Version 6.1 pour Windows 11</span>
+</header>
+
+<main>
+<div class="hero">
+  <h1>Tes dossiers, d'un coup d'œil.</h1>
+  <p>Une couleur, un aperçu du contenu et le poids, directement dans l'Explorateur Windows.</p>
+
+  <div class="scene-box" id="box">
+    <div class="scene" id="scene" aria-hidden="true">
+      <div class="folder" id="folder">
+        <div class="back"><svg viewBox="0 0 240 292"><path d="M20 0H80C96 0 94 20 112 20H220a20 20 0 0 1 20 20V272a20 20 0 0 1-20 20H20A20 20 0 0 1 0 272V20A20 20 0 0 1 20 0Z"/></svg></div>
+      </div>
+      <div class="column" id="column"></div>
+      <div class="folder" id="front">
+        <div class="cover" id="cover">
+          <span class="mark d"><svg viewBox="376.6 262.24 107.96 56.27"><path d="M459.48,276.01q-3.49-6.36-9.5-10.07t-13.59-3.7h-59.79v25.33h17.17v-12.82h37.93q6.24,0,10.15,4.36,3.92,4.35,3.92,11.26,0,6.91-3.92,11.29-3.91,4.37-10.15,4.37h-20.32v-18.13h-17.17v30.61h42.18q7.58,0,13.59-3.69,6-3.68,9.5-10.04,3.5-6.37,3.5-14.41Q462.98,282.38,459.48,276.01Z"/></svg><i></i></span>
+          <span class="bubble">216 Mo</span>
+          <span class="pastille"></span>
+        </div>
+      </div>
+      <div class="name" id="name">Projet client<small>4 fichiers</small></div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="swatches" role="group" aria-label="Couleur du dossier animé" id="heroSwatches"></div>
+    <button class="pill" id="play" type="button">Pause</button>
+  </div>
+  <p class="note">Animation de présentation. Dans l'Explorateur, DocDot change l'icône du dossier.</p>
+</div>
+
+<section>
+  <h2>Ce que tu vois dans l'Explorateur</h2>
+  <p class="muted">Ces icônes sont dessinées par le moteur de DocDot lui-même. Le rendu sous Windows peut différer très légèrement.</p>
+  <div class="real">
+    <img id="icon" src="images/Bleu-jaune.png" width="256" height="256" alt="Dossier jaune avec un aperçu, le poids 216 Mo et une pastille bleue">
+    <div>
+      <p>Le fichier le plus récent dépasse du dossier, le poids est écrit dans une bulle sombre et la couleur est une pastille à part.</p>
+      <div class="row"><div class="swatches" role="group" aria-label="Couleur de la pastille" id="realSwatches"></div></div>
+      <div class="row" role="group" aria-label="Style des dossiers">
+        <button class="pill" type="button" data-style="jaune" aria-pressed="true">Dossier jaune et pastille</button>
+        <button class="pill" type="button" data-style="colore" aria-pressed="false">Dossier coloré</button>
+      </div>
+      <p class="muted" style="margin-top:14px;font-size:14px">Le menu propose aussi « Autre couleur » pour choisir n'importe quelle teinte.</p>
+    </div>
+  </div>
+  <div class="sizes">
+    <figure><img src="images/taille-16.png" width="16" height="16" alt="Icône en 16 pixels"><figcaption>16 px</figcaption></figure>
+    <figure><img src="images/taille-32.png" width="32" height="32" alt="Icône en 32 pixels"><figcaption>32 px</figcaption></figure>
+    <figure><img src="images/taille-64.png" width="64" height="64" alt="Icône en 64 pixels avec le poids"><figcaption>64 px</figcaption></figure>
+    <figure><img src="images/taille-128.png" width="128" height="128" alt="Icône en 128 pixels avec le poids"><figcaption>128 px</figcaption></figure>
+    <p class="muted" style="font-size:14px;max-width:32ch;align-self:center">Le poids s'affiche à partir de 64 px. En dessous, la pastille grossit pour rester visible.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Comment ça marche</h2>
+  <ol>
+    <li>
+      <div><h3>Tu fais un clic droit sur un dossier</h3><p>Afficher plus d'options, puis DocDot, puis une couleur. Un réglage facultatif affiche le menu complet dès le premier clic droit.</p></div>
+      <div class="aside menu" aria-label="Aperçu du menu DocDot">
+        <span style="--c:#ff453a"><i></i>Rouge</span><span style="--c:#ff7a00"><i></i>Orange</span><span style="--c:#ffd60a"><i></i>Jaune</span><span style="--c:#30d158"><i></i>Vert</span><span class="on" style="--c:#0a84ff"><i></i>Bleu</span><span style="--c:#af52de"><i></i>Violet</span><span style="--c:#8e8e93"><i></i>Gris</span><span><i></i>Autre couleur…</span><hr><span><i></i>Actualiser l'aperçu</span><span><i></i>Style : jaune ou coloré</span><hr><span><i></i>Retirer la pastille</span>
+      </div>
+    </li>
+    <li>
+      <div><h3>DocDot reçoit ton clic sans ouvrir de fenêtre</h3><p>Une petite application tourne en fond depuis le démarrage de Windows. Elle exécute la demande tout de suite : rien à recharger, rien à fermer.</p></div>
+      <div class="aside"><div class="time">0,13 à 0,23 s</div><small>pour appliquer une couleur, mesuré sur un PC Windows 11</small></div>
+    </li>
+    <li>
+      <div><h3>Il choisit quoi montrer</h3><p>Le fichier visuel le plus récent : image, vidéo, PDF, PSD, AI et d'autres, si Windows sait en faire une vignette. Sinon, l'icône du dernier fichier. Un dossier vide reste fermé, et les fichiers restés dans le cloud ne sont pas téléchargés.</p></div>
+      <div class="aside"><img src="images/vide.png" alt="Dossier vide, dessiné fermé"><small style="text-align:center">Dossier vide</small></div>
+    </li>
+    <li>
+      <div><h3>Il additionne le poids</h3><p>Sous-dossiers compris. Sur un gros dossier, la couleur apparaît d'abord et le poids arrive dès que le calcul est fini.</p></div>
+    </li>
+    <li>
+      <div><h3>Il dessine la nouvelle icône</h3><p>Dix tailles, de 16 à 256 pixels, enregistrées dans un fichier d'icône. Windows est prévenu et l'affiche sans que tu appuies sur F5.</p></div>
+      <div class="aside"><img src="images/Bleu-jaune.png" alt="Icône terminée"></div>
+    </li>
+    <li>
+      <div><h3>Il continue de surveiller</h3><p>Tu ajoutes ou supprimes un fichier : après 1,5 s de calme, l'aperçu et le poids se mettent à jour. Un dossier renommé ou déplacé sur le même disque reste suivi. « Retirer la pastille » rend au dossier son icône d'origine.</p></div>
+      <div class="aside"><div class="time">1,7 s</div><small>entre l'ajout d'un fichier et le nouveau poids, mesuré sur le même PC</small></div>
+    </li>
+  </ol>
+</section>
+
+<section>
+  <h2>Léger et sans surprise</h2>
+  <dl>
+    <div><dt>Moins de 500 Ko</dt><dd>C'est le poids du programme installé, dont 420 Ko pour la police Inter. Les icônes de tes dossiers s'ajoutent ensuite.</dd></div>
+    <div><dt>Aucun .exe ni .dll</dt><dd>Le moteur est compilé en mémoire par Windows. Aucun droit administrateur n'est demandé.</dd></div>
+    <div><dt>Ce qui est ajouté</dt><dd>Un menu clic droit, un lancement au démarrage pour ton compte, un dossier DocDot dans tes données locales et un fichier caché desktop.ini dans chaque dossier coloré.</dd></div>
+    <div><dt>À savoir</dt><dd>L'application en fond peut retenir l'éjection d'un disque externe qui contient des dossiers colorés.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2>Ce qui vient ensuite</h2>
+  <dl>
+    <div><dt>Installer en un geste</dt><dd>Aujourd'hui, un zip téléchargé doit d'abord être débloqué, sinon Windows bloque l'installation. C'est le principal frein pour le partager.</dd></div>
+    <div><dt>Mesurer la mémoire</dt><dd>La place prise sur le disque est connue. La mémoire utilisée par l'application en fond ne l'est pas encore.</dd></div>
+    <div><dt>Poids sur les fichiers</dt><dd>Aujourd'hui, seuls les dossiers l'affichent.</dd></div>
+    <div><dt>Image de couverture</dt><dd>Choisir soi-même ce qui dépasse du dossier.</dd></div>
+  </dl>
+</section>
+</main>
+
+<footer>
+  <span class="mark word" role="img" aria-label="Doc Dot"><svg viewBox="340.32 319.44 161.25 65.18"><path d="M367.48,348.93h-27.16v-28.76h27.16q3.87,0,6.94,1.89t4.86,5.15,1.79,7.34-1.79,7.36-4.86,5.14T367.48,348.93ZM365.08,342.55q3.19,0,5.19-2.23,2-2.24,2-5.77,0-3.53-2-5.76-2-2.22-5.19-2.22h-15.98v15.98H365.08Z"/><path d="M424.55,335.34q0,7-5.02,10.64t-15.22,3.63-15.24-3.63-5.01-10.64v-1.58q0-7.02,5.01-10.66,5.01-3.64,15.24-3.64,10.2,0,15.22,3.64,5.02,3.64,5.02,10.66V335.34ZM392.79,334.93q0,2.51.91,4.08.91,1.57,2.33,2.46,1.41.89,2.99,1.27,1.59.39,3.01.46,1.42.08,2.28.08.85,0,2.27-.08,1.41-.07,3-.46,1.6-.38,3.01-1.27,1.41-.89,2.32-2.46.91-1.57.91-4.08v-.79q0-2.5-.91-4.07-.91-1.58-2.32-2.46-1.41-.87-3.01-1.26-1.59-.38-3-.46-1.42-.07-2.27-.07-.86,0-2.28.07-1.42.08-3.01.46-1.58.39-2.99,1.26-1.42.88-2.33,2.46-.91,1.57-.91,4.07V334.93Z"/><path d="M447.79,343.26q.94,0,2.54-.1t3.32-.6,3.17-1.66,2.1-3.23h8.96q-.79,5.89-5.77,8.92-4.99,3.02-14.32,3.02-10.21,0-15.23-3.63-5.01-3.64-5.01-10.66v-1.58q0-7.02,5.01-10.66,5.02-3.64,15.23-3.64,9.33,0,14.32,3.03,4.98,3.03,5.77,8.89h-8.96q-.67-2.05-2.1-3.21-1.43-1.16-3.17-1.66-1.73-.5-3.32-.6-1.6-.09-2.54-.09-.86,0-2.28.07-1.42.08-3.01.46-1.58.39-2.99,1.26-1.41.88-2.32,2.45-.91,1.58-.91,4.08v.79q0,2.51.91,4.08.91,1.57,2.32,2.46,1.41.89,2.99,1.27,1.59.39,3.01.46Q446.93,343.26,447.79,343.26Z"/><path d="M411.22,383.93h-27.16v-28.76h27.16q3.87,0,6.94,1.89t4.86,5.15,1.79,7.34-1.79,7.36-4.86,5.13T411.22,383.93ZM408.82,377.55q3.19,0,5.19-2.24,2-2.23,2-5.76,0-3.53-2-5.76-2-2.23-5.19-2.23h-15.98v15.99H408.82Z"/><path d="M486.39,383.93h-8.79v-22.37h-15.17v-6.39h39.14v6.39h-15.18V383.93Z"/></svg><i></i></span>
+  <p>Mis à jour le 1er janvier 2027</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var COLORS=[["Violet DocDot","#7976ff"],["Bleu","#0a84ff"],["Vert","#30d158"],["Orange","#ff7a00"],["Rouge","#ff453a"]];
+  var FILES=[["affiche.psd","124 Mo","affiche"],["teaser.mp4","86 Mo","video"],["logo.ai","4,2 Mo","logo"],["brief.pdf","1,8 Mo","brief"]];
+  var LOOP=10, START=4.2;
+  var $=function(id){return document.getElementById(id)};
+  var root=document.documentElement;
+  var folder=$("folder"),front=$("front"),cover=$("cover"),column=$("column"),nameEl=$("name"),box=$("box"),scene=$("scene");
+
+  var cards=FILES.map(function(f){
+    var d=document.createElement("div"); d.className="file";
+    d.innerHTML='<img src="images/'+f[2]+'.png" alt=""><div><b>'+f[0]+'</b><span>'+f[1]+'</span></div>';
+    column.appendChild(d); return d;
+  });
+
+  function fit(){scene.style.transform="scale("+(box.clientWidth/680)+")"}
+  new ResizeObserver(fit).observe(box); fit();
+
+  function clamp(x){return x<0?0:x>1?1:x}
+  function lerp(a,b,k){return a+(b-a)*k}
+  /* courbes proches de celles d'Apple : départ vif, arrivée très douce */
+  function out(x){x=clamp(x);return 1-Math.pow(1-x,4)}
+  function inout(x){x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+  function phase(t,a,b){return clamp((t-a)/(b-a))}
+
+  /* une image de la boucle, au temps t (en secondes) */
+  function draw(t){
+    var open=t<6.9? out(phase(t,1.5,2.9)) : 1-inout(phase(t,6.9,8.1));
+    var peek=t<6.9? out(phase(t,.7,1.5)) : 1-inout(phase(t,7.4,8.2));
+    var scroll=inout(phase(t,3.4,6.6));
+    var fx=lerp(220,72,open);
+    var tf="translate3d("+fx+"px,0,0)";
+    folder.style.transform=tf; front.style.transform=tf;
+    cover.style.transform="perspective(1300px) rotateY("+(-34*open)+"deg)";
+    nameEl.style.transform="translate3d("+fx+"px,0,0)";
+
+    cards.forEach(function(c,i){
+      var k=t<6.9? out(phase(t,1.7+i*.12,3.1+i*.12)) : 1-inout(phase(t,6.8+(3-i)*.07,7.9+(3-i)*.07));
+      /* rangé : dans le dossier, un coin dépasse à droite */
+      var x0=fx+10+peek*(16+i*7), y0=138+i*4, r0=peek*(3+i*2.4), s0=.94;
+      /* sorti : en colonne à droite, qui défile */
+      var x1=392, y1=20+i*164-scroll*232, r1=0;
+      var x=lerp(x0,x1,k), y=lerp(y0,y1,k), r=lerp(r0,r1,k), s=lerp(s0,1,k);
+      c.style.transform="translate3d("+x+"px,"+y+"px,0) rotate("+r+"deg) scale("+s+")";
+      c.style.zIndex=10-i;
+    });
+  }
+
+  var color=0, userColor=false, playing=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var clock=START, last=null, changed=false;
+
+  function setColor(i){
+    color=i; root.style.setProperty("--folder",COLORS[i][1]);
+    [].forEach.call($("heroSwatches").children,function(b,j){b.setAttribute("aria-pressed",String(i===j))});
+  }
+  function frame(now){
+    if(last!==null && playing){
+      clock+=Math.min(.05,(now-last)/1000);
+      if(clock>=LOOP){clock-=LOOP; changed=false}
+      if(clock>=8.6 && !changed && !userColor){changed=true; setColor((color+1)%4)}
+      draw(clock);
+    }
+    last=now; requestAnimationFrame(frame);
+  }
+  function label(){$("play").textContent=playing?"Pause":"Lecture"}
+
+  COLORS.forEach(function(c,i){
+    var b=document.createElement("button"); b.type="button"; b.className="swatch"; b.style.setProperty("--c",c[1]);
+    b.setAttribute("aria-label",c[0]); b.onclick=function(){userColor=true; setColor(i)};
+    $("heroSwatches").appendChild(b);
+  });
+  $("play").onclick=function(){playing=!playing; label()};
+  setColor(0); label(); draw(clock); requestAnimationFrame(frame);
+
+  /* pour l'aperçu animé du README */
+  window.docdot={seek:function(t,i){playing=false; if(i!==undefined) setColor(i); draw(t)}};
+
+  /* icônes réelles */
+  var REAL=[["Rouge","#ff453a"],["Orange","#ff7a00"],["Jaune","#ffd60a"],["Vert","#30d158"],["Bleu","#0a84ff"],["Violet","#af52de"],["Gris","#8e8e93"]];
+  var teinte="Bleu", style="jaune";
+  function show(){
+    var img=$("icon");
+    img.src="images/"+teinte+"-"+style+".png";
+    img.alt=(style==="jaune"?"Dossier jaune avec une pastille ":"Dossier coloré en ")+teinte.toLowerCase()+", aperçu et poids 216 Mo";
+    [].forEach.call($("realSwatches").children,function(b){b.setAttribute("aria-pressed",String(b.getAttribute("aria-label")===teinte))});
+    [].forEach.call(document.querySelectorAll("[data-style]"),function(b){b.setAttribute("aria-pressed",String(b.dataset.style===style))});
+  }
+  REAL.forEach(function(c){
+    var b=document.createElement("button"); b.type="button"; b.className="swatch"; b.style.setProperty("--c",c[1]);
+    b.setAttribute("aria-label",c[0]); b.onclick=function(){teinte=c[0]; show()};
+    $("realSwatches").appendChild(b);
+  });
+  [].forEach.call(document.querySelectorAll("[data-style]"),function(b){b.onclick=function(){style=b.dataset.style; show()}});
+  show();
+})();
+</script>
+</body>
+</html>
