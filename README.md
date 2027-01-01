@@ -85,6 +85,12 @@ Détails et limites : [app/LISEZ-MOI.txt](app/LISEZ-MOI.txt). En cas de souci, l
 
 </details>
 
+> [!WARNING]
+> **La bêta 7.0 (`DocDot.exe`, page [Releases](../../releases)) n'est pas encore signée.**
+> - Windows affiche en général « Windows a protégé votre ordinateur » : clique sur **Informations complémentaires**, puis **Exécuter quand même**.
+> - Si **Smart App Control** (Contrôle intelligent des applications) est activé, Windows la bloque et ne permet aucune exception pour un seul fichier. Ne le désactive pas pour DocDot : attends la version signée.
+> - Sur un PC géré par une entreprise, « Exécuter quand même » peut être interdit.
+
 <details>
 <summary><strong>La version 7.0, en préparation</strong></summary>
 
@@ -92,7 +98,7 @@ Détails et limites : [app/LISEZ-MOI.txt](app/LISEZ-MOI.txt). En cas de souci, l
 
 Un seul fichier `DocDot.exe`, sans PowerShell ni VBScript. L'application en fond utilise 43 Mo de mémoire, contre 108 Mo pour la version actuelle, sur la même machine de test.
 
-Elle est compilée et testée sur Windows par GitHub, et disponible en préversion sur la page [Releases](../../releases). **Elle n'est pas encore signée : Smart App Control la bloque.**
+Elle est compilée et testée sur Windows par GitHub, et disponible en préversion sur la page [Releases](../../releases).
 
 </details>
 

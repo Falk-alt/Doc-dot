@@ -37,6 +37,21 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete preversion --yes --cleanup-tag || true
+          cat > notes.md <<'NOTES'
+          **Bêta 7.0, non signée / unsigned 7.0 beta**
+
+          **Français**
+          - Windows affiche en général « Windows a protégé votre ordinateur » : **Informations complémentaires**, puis **Exécuter quand même**.
+          - Si Smart App Control (Contrôle intelligent des applications) est activé, le fichier est bloqué, sans exception possible pour un seul fichier. Ne le désactive pas pour DocDot : attends la version signée.
+          - Sur un PC d'entreprise, « Exécuter quand même » peut être interdit.
+
+          **English**
+          - Windows usually shows "Windows protected your PC": **More info**, then **Run anyway**.
+          - If Smart App Control is on, the file is blocked, with no exception possible for a single file. Don't turn it off for DocDot: wait for the signed version.
+          - On a company-managed PC, "Run anyway" may not be allowed.
+
+          Construit et essayé automatiquement par GitHub à partir du code de ce dépôt. / Built and tested automatically by GitHub from this repository.
+          NOTES
           gh release create preversion sortie/DocDot.exe --target "$GITHUB_SHA" --prerelease \
-            --title "DocDot, préversion non signée" \
-            --notes "Construit et essayé automatiquement par GitHub à partir du code de ce dépôt. Non signé : Smart App Control le bloque tant que la signature n'est pas faite. Pour utiliser DocDot aujourd'hui, voir app/LISEZ-MOI.txt."
+            --title "DocDot, bêta 7.0 non signée" \
+            --notes-file notes.md

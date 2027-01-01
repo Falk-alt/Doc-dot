@@ -57,6 +57,8 @@ header span{color:var(--muted);font-size:14px}
 .langues button:hover{color:var(--text)}
 .langues button[aria-pressed="true"]{background:#fff;color:#000}
 ol p a{color:var(--text)}
+.alerte{margin-top:16px;padding:14px 18px;border:1px solid rgba(255,214,10,.45);border-radius:14px;background:rgba(255,214,10,.07);font-size:14px;max-width:72ch}
+.alerte a{color:var(--text)}
 
 .hero{text-align:center;padding-top:56px}
 .hero .actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
@@ -304,6 +306,7 @@ footer p{margin:28px auto 0;color:var(--muted);font-size:14px}
     </li>
   </ol>
   <p class="muted" style="font-size:14px;margin-top:8px">Pourquoi « Débloquer » ? DocDot n'a pas encore de signature, et Windows bloque les scripts venus d'Internet. Si Windows bloque quand même, ne désactive aucune protection : supprime le dossier extrait et reprends à l'étape 1. Pour l'enlever : double-clic sur <b>Desinstaller</b>.</p>
+  <p class="alerte">La bêta 7.0 (<code>DocDot.exe</code>, <a href="https://github.com/Falk-alt/Doc-dot/releases">page Releases</a>) n'est pas encore signée. Windows affiche en général « Windows a protégé votre ordinateur » : <b>Informations complémentaires</b>, puis <b>Exécuter quand même</b>. Si <b>Smart App Control</b> est activé, elle est bloquée, sans exception possible pour un seul fichier. Ne le désactive pas pour DocDot : attends la version signée.</p>
 </section>
 
 <section>
@@ -430,6 +433,7 @@ footer p{margin:28px auto 0;color:var(--muted);font-size:14px}
     "Dossier avec une pastille verte":"Folder with a green dot",
     "Pourquoi « Débloquer » ? DocDot n'a pas encore de signature, et Windows bloque les scripts venus d'Internet. Si Windows bloque quand même, ne désactive aucune protection : supprime le dossier extrait et reprends à l'étape 1. Pour l'enlever : double-clic sur <b>Desinstaller</b>.":"Why “Unblock”? DocDot isn't signed yet, and Windows blocks scripts that come from the Internet. If Windows still blocks it, don't turn off any protection: delete the extracted folder and start again from step 1. To remove DocDot, double-click <b>Desinstaller</b>.",
 
+    "La bêta 7.0 (<code>DocDot.exe</code>, <a href=\"https://github.com/Falk-alt/Doc-dot/releases\">page Releases</a>) n'est pas encore signée. Windows affiche en général « Windows a protégé votre ordinateur » : <b>Informations complémentaires</b>, puis <b>Exécuter quand même</b>. Si <b>Smart App Control</b> est activé, elle est bloquée, sans exception possible pour un seul fichier. Ne le désactive pas pour DocDot : attends la version signée.":"The 7.0 beta (<code>DocDot.exe</code>, <a href=\"https://github.com/Falk-alt/Doc-dot/releases\">Releases page</a>) isn't code-signed yet. Windows usually shows “Windows protected your PC”: <b>More info</b>, then <b>Run anyway</b>. If <b>Smart App Control</b> is on, it's blocked, with no exception possible for a single file. Don't turn it off for DocDot: wait for the signed version.",
     "Ce que tu vois dans l'Explorateur":"What you see in File Explorer",
     "Ces icônes sont dessinées par le moteur de DocDot lui-même. Le rendu sous Windows peut différer très légèrement.":"These icons are drawn by DocDot's own engine, with sizes in French units (Mo = MB). They may look very slightly different in Windows.",
     "Le fichier le plus récent dépasse du dossier, le poids est écrit dans une bulle sombre et la couleur est une pastille à part.":"The latest file peeks out of the folder, the size sits in a dark bubble, and the color is a separate dot.",

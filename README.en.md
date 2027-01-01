@@ -85,6 +85,12 @@ Details and limits: [app/LISEZ-MOI.txt](app/LISEZ-MOI.txt). If something goes wr
 
 </details>
 
+> [!WARNING]
+> **The 7.0 beta (`DocDot.exe`, on the [Releases](../../releases) page) isn't code-signed yet.**
+> - Windows usually shows “Windows protected your PC”: click **More info**, then **Run anyway**.
+> - If **Smart App Control** is on, Windows blocks it and allows no exception for a single file. Don't turn it off for DocDot: wait for the signed version.
+> - On a company-managed PC, “Run anyway” may not be allowed.
+
 <details>
 <summary><strong>Version 7.0, in the works</strong></summary>
 
@@ -92,7 +98,7 @@ Details and limits: [app/LISEZ-MOI.txt](app/LISEZ-MOI.txt). If something goes wr
 
 A single `DocDot.exe` file, with no PowerShell or VBScript. The background app uses 43 MB of memory, against 108 MB for the current version, on the same test machine.
 
-It is built and tested on Windows by GitHub, and available as a pre-release on the [Releases](../../releases) page. **It isn't signed yet: Smart App Control blocks it.**
+It is built and tested on Windows by GitHub, and available as a pre-release on the [Releases](../../releases) page.
 
 </details>
 
