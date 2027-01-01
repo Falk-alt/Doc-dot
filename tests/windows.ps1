@@ -4,6 +4,7 @@ param([Parameter(Mandatory)][string]$Programme)
 $ErrorActionPreference = 'Stop'
 if (-not $env:GITHUB_ACTIONS) { throw 'Reserve a GitHub Actions : ce script installe puis desinstalle DocDot.' }
 $env:DOCDOT_MUET = '1'
+$env:DOCDOT_LANGUE = 'en'
 $Base = Join-Path $env:LOCALAPPDATA 'DocDot'
 $exe  = Join-Path $Base 'DocDot.exe'
 $menu = 'HKCU:\Software\Classes\Directory\shell\DocDot'
@@ -28,6 +29,7 @@ function Cliquer([string]$numero, [string]$dossier) {
     if ($ligne -notmatch '^"([^"]+)"\s+(.*)$') { throw "Commande illisible : $ligne" }
     [void](Lancer $Matches[1] ($Matches[2].Replace('%1', $dossier)))
 }
+function Libelle([string]$numero) { (Get-ItemProperty -LiteralPath "$menu\shell\$numero").MUIVerb }
 function Ini([string]$d) { $f = Join-Path $d 'desktop.ini'; if (Test-Path -LiteralPath $f) { Get-Content -Raw -Force -LiteralPath $f } else { '' } }
 function Memoire([string]$nom, $p) {
     $p.Refresh()
@@ -47,6 +49,7 @@ Verifier 'programme copie' (Test-Path -LiteralPath $exe)
 Verifier 'police et licence' ((Test-Path "$Base\Inter-SemiBold.ttf") -and (Test-Path "$Base\Inter-LICENCE.txt"))
 Verifier 'icones du menu' (@(Get-ChildItem "$Base\icones\*.ico").Count -eq 7)
 Verifier '11 entrees au clic droit' (@(Get-ChildItem -LiteralPath "$menu\shell").Count -eq 11)
+Verifier 'menu en anglais' ((Libelle '01') -eq 'Red' -and (Libelle '11') -eq 'Remove dot')
 Verifier 'demarrage avec Windows' ((Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run').DocDot -eq "`"$exe`" agent")
 Verifier 'applications installees' ((Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\DocDot').DisplayVersion -eq '7.0.0')
 Verifier 'application en fond lancee' (Attendre { Get-Process DocDot -ErrorAction SilentlyContinue })
@@ -58,7 +61,7 @@ Verifier 'clic Bleu : pastille posee' (Attendre { (Ini $essai) -match '_Bleu_' }
 Write-Host ("::notice::Couleur posee en {0} ms apres le clic" -f $chrono.ElapsedMilliseconds)
 Verifier 'icone creee' (((Ini $essai) -match 'IconResource=(.+\.ico),0') -and (Test-Path -LiteralPath $Matches[1]))
 [IO.File]::WriteAllBytes((Join-Path $essai 'ajout.bin'), (New-Object byte[] 48000000))
-Verifier 'poids mis a jour tout seul' (Attendre { @(Get-ChildItem "$Base\apercus\*.sig" | Where-Object { (Get-Content -Raw $_) -match '\|49 Mo\|' }).Count -eq 1 })
+Verifier 'poids mis a jour tout seul' (Attendre { @(Get-ChildItem "$Base\apercus\*.sig" | Where-Object { (Get-Content -Raw $_) -match '\|49 MB\|' }).Count -eq 1 })
 Start-Sleep -Seconds 20
 $agent = Get-Process DocDot | Select-Object -First 1
 Memoire 'version .exe' $agent
@@ -66,6 +69,12 @@ Cliquer '11' $essai
 Verifier 'clic Retirer' (Attendre { -not (Test-Path -LiteralPath (Join-Path $essai 'desktop.ini')) })
 Cliquer '01' $essai
 Verifier 'clic Rouge' (Attendre { (Ini $essai) -match '_Rouge_' })
+
+# --- Reinstallation en francais par-dessus
+$env:DOCDOT_LANGUE = 'fr'
+Verifier 'reinstallation' ((Lancer (Resolve-Path $Programme) 'installer').ExitCode -eq 0)
+Verifier 'menu en francais' ((Libelle '01') -eq 'Rouge' -and (Libelle '11') -eq 'Retirer la pastille')
+Verifier 'poids en francais' (Attendre { @(Get-ChildItem "$Base\apercus\*.sig" | Where-Object { (Get-Content -Raw $_) -match '\|49 Mo\|' }).Count -eq 1 })
 
 # --- Desinstallation, lancee comme depuis la liste des applications
 [void](Lancer $exe 'desinstaller')
@@ -89,6 +98,20 @@ Start-Sleep -Seconds 20
 Memoire 'version scripts' $ps
 Set-Content -LiteralPath "$Base\file\2.ask" -Value 'quitter' -Encoding Unicode
 [void]$ps.WaitForExit(10000)
+
+# --- Version en scripts : celle que les gens telechargent aujourd'hui
+function Scripts([string]$action) { & powershell.exe -NoProfile -ExecutionPolicy Bypass -File app\Installer.ps1 -Action $action | Out-Host }
+foreach ($l in @('en', 'Red', 'Remove dot'), @('fr', 'Rouge', 'Retirer la pastille')) {
+    $env:DOCDOT_LANGUE = $l[0]
+    Scripts 'Installer'
+    Verifier "scripts ($($l[0])) : menu" ((Libelle '01') -eq $l[1] -and (Libelle '11') -eq $l[2])
+    Verifier "scripts ($($l[0])) : application lancee" (Attendre { Test-Path "$Base\agent.lock" } 30)
+    & wscript.exe "$Base\Lanceur.vbs" couleur Vert $essai
+    Verifier "scripts ($($l[0])) : pastille" (Attendre { (Ini $essai) -match '_Vert_' } 30)
+    Scripts 'Desinstaller'
+    Verifier "scripts ($($l[0])) : desinstallation" (-not (Test-Path -LiteralPath $Base) -and -not (Test-Path -LiteralPath $menu))
+    Verifier "scripts ($($l[0])) : dossier rendu" (-not (Test-Path -LiteralPath (Join-Path $essai 'desktop.ini')))
+}
 
 if ($script:echecs) { Write-Host "$($script:echecs) echec(s)"; exit 1 }
 Write-Host '::notice::Installation, clic droit et desinstallation reussis sur Windows'

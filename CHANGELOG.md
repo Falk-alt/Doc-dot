@@ -1,5 +1,11 @@
 # Historique
 
+## 6.5 bêta
+
+- Menus, messages et unités de poids en anglais quand Windows n'est pas en français (6.5 et 7.0).
+- Page de présentation en français et en anglais, avec un bouton pour changer.
+- L'installateur en scripts est maintenant essayé sur Windows par GitHub, dans les deux langues.
+
 ## 6.4 bêta
 
 - Dossier aux teintes de Windows 11, avec son fond intérieur crème derrière le contenu.
