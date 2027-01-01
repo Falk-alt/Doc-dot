@@ -22,7 +22,7 @@ for nom, donnees in images.items():
     page = page.replace('src="images/%s"' % nom, 'src="%s"' % donnees)
 assert 'src="images/' not in page
 
-FICHIERS = ['Desinstaller.cmd', 'Installer.cmd', 'Installer.ps1', 'LISEZ-MOI.txt', 'Menu direct (activer ou annuler).cmd',
+FICHIERS = ['Desinstaller.cmd', 'Installer DocDot.cmd', 'Installer.ps1', 'LISEZ-MOI.txt', 'Menu direct (activer ou annuler).cmd',
             'moteur/DocDot.cs', 'moteur/DocDot.ps1', 'moteur/Inter-LICENCE.txt', 'moteur/Inter-SemiBold.ttf', 'moteur/Lanceur.vbs']
 with zipfile.ZipFile(sys.argv[1], 'w', zipfile.ZIP_DEFLATED) as z:
     for f in FICHIERS:

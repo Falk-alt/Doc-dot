@@ -1,8 +1,14 @@
 ﻿DocDot 6.4 : pastille de couleur, apercu du contenu et poids sur les dossiers Windows
 
 INSTALLER OU METTRE A JOUR
-1. Avant de decompresser : clic droit sur le zip > Proprietes > cocher "Debloquer" > OK.
-2. Decompresser, puis double-cliquer sur Installer.cmd
+1. Ne pas ouvrir le zip tout de suite : faire un clic droit dessus > Proprietes.
+2. En bas de l'onglet General, cocher la case "Debloquer", puis OK.
+   (Pas de case ? Le fichier n'est pas bloque, passer a la suite.)
+3. Clic droit sur le zip > Extraire tout > Extraire.
+4. Ouvrir le dossier extrait, puis DocDot, et double-cliquer sur "Installer DocDot".
+   Quand la fenetre affiche "DocDot est installe", appuyer sur une touche.
+5. Clic droit sur un dossier > Afficher plus d'options > DocDot > une couleur.
+Si Windows bloque quand meme, ne desactiver aucune protection : supprimer le dossier extrait et reprendre au 1.
 
 CE QUE L'INSTALLATION CHANGE (compte actuel seulement, sans droits administrateur)
 - Registre : le menu clic droit "DocDot" et un demarrage avec Windows

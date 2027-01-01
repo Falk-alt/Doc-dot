@@ -25,9 +25,15 @@ Temps mesurés le 1er janvier 2027 sur un PC Windows 11.
 
 ## Installer
 
-Depuis ce dossier (copié par `git clone`) : double-clic sur `app\Installer.cmd`.
+Depuis ce dossier (copié par `git clone`) : double-clic sur `app\Installer DocDot.cmd`.
 
-Depuis un zip téléchargé : **avant de décompresser**, clic droit sur le zip > Propriétés > cocher « Débloquer ». Sinon Smart App Control bloque l'installation.
+Depuis un zip téléchargé (Windows 11, sans droits administrateur) :
+
+1. **Avant de décompresser**, clic droit sur le zip > **Propriétés**.
+2. En bas de l'onglet Général, cocher **Débloquer**, puis **OK**. Sans cette case cochée, Smart App Control bloque l'installation.
+3. Clic droit sur le zip > **Extraire tout** > **Extraire**.
+4. Double-clic sur **Installer DocDot** (dossier `app` ou `DocDot`), puis une touche quand la fenêtre affiche « DocDot est installe ».
+5. Clic droit sur un dossier > Afficher plus d'options > DocDot > une couleur.
 
 Désinstaller : `app\Desinstaller.cmd`.
 

@@ -93,6 +93,14 @@ header span{color:var(--muted);font-size:14px}
 .note{margin:14px auto 0;font-size:13px;color:var(--muted);text-align:center}
 
 section{padding-top:112px}
+.lien{display:inline-block;color:var(--text);text-decoration:none}
+.lien:focus-visible{outline:2px solid var(--dot);outline-offset:3px}
+ol p b{color:var(--text);font-weight:600}
+.fenetre em{width:13px;height:13px;border-radius:3px;background:var(--dot);color:#fff;font:700 11px/13px var(--font);text-align:center}
+.fenetre .boutons{justify-content:flex-end}
+.fenetre u,.fenetre s{text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:4px 14px}
+.fenetre u{background:var(--dot);border-color:var(--dot);color:#fff}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 section>h2{margin-bottom:12px}
 
 .real{display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:center;margin-top:28px}
@@ -148,6 +156,7 @@ footer p{margin:28px auto 0;color:var(--muted);font-size:14px}
 <div class="hero">
   <h1>Tes dossiers, d'un coup d'œil.</h1>
   <p>Une couleur, un aperçu du contenu et le poids, directement dans l'Explorateur Windows.</p>
+  <p><a class="pill lien" href="#installer">Comment l'installer</a></p>
 
   <div class="scene-box" id="box">
     <div class="scene" id="scene" aria-hidden="true">
@@ -173,6 +182,34 @@ footer p{margin:28px auto 0;color:var(--muted);font-size:14px}
   </div>
   <p class="note">Animation de présentation. Dans l'Explorateur, DocDot change l'icône du dossier.</p>
 </div>
+
+<section id="installer">
+  <h2>Installer DocDot, étape par étape</h2>
+  <p class="muted">Pour Windows 11. Pas besoin de droits administrateur, et rien à désactiver dans Windows.</p>
+  <ol>
+    <li>
+      <div><h3>Clic droit sur le zip, puis Propriétés</h3><p>Ne l'ouvre pas encore. Sur le fichier <b>DocDot-6.4.zip</b>, fais un clic droit et choisis <b>Propriétés</b>.</p></div>
+      <div class="aside menu" aria-label="Menu du clic droit, Propriétés sélectionné"><span><i></i>Ouvrir</span><span><i></i>Extraire tout…</span><hr><span class="on"><i></i>Propriétés</span></div>
+    </li>
+    <li>
+      <div><h3>Coche « Débloquer », puis OK</h3><p>En bas de l'onglet <b>Général</b>, à la ligne Sécurité, clique dans la case <b>Débloquer</b> pour la cocher, puis clique sur <b>OK</b>. Pas de case ? Le fichier n'est pas bloqué, passe à la suite.</p></div>
+      <div class="aside menu fenetre" aria-label="Fenêtre Propriétés avec la case Débloquer cochée"><span><b>Propriétés</b></span><hr><span>Sécurité :</span><span class="on"><em aria-hidden="true">✓</em>Débloquer</span><hr><span class="boutons"><u>OK</u><s>Annuler</s></span></div>
+    </li>
+    <li>
+      <div><h3>Extrais le dossier</h3><p>Clic droit sur le zip, <b>Extraire tout…</b>, puis le bouton <b>Extraire</b>.</p></div>
+      <div class="aside menu" aria-label="Menu du clic droit, Extraire tout sélectionné"><span><i></i>Ouvrir</span><span class="on"><i></i>Extraire tout…</span><hr><span><i></i>Propriétés</span></div>
+    </li>
+    <li>
+      <div><h3>Double-clic sur « Installer DocDot »</h3><p>Ouvre le dossier extrait, puis <b>DocDot</b>, et lance ce fichier. Une fenêtre noire s'ouvre : quand elle affiche « DocDot est installe », appuie sur une touche pour la fermer.</p></div>
+      <div class="aside menu" aria-label="Contenu du dossier DocDot"><span><i></i>moteur</span><span><i></i>Desinstaller</span><span class="on"><i></i>Installer DocDot</span><span><i></i>LISEZ-MOI</span></div>
+    </li>
+    <li>
+      <div><h3>Colore ton premier dossier</h3><p>Clic droit sur un dossier, <b>Afficher plus d'options</b>, <b>DocDot</b>, puis choisis une couleur.</p></div>
+      <div class="aside"><span class="halo"><img src="images/Vert-jaune.png" alt="Dossier avec une pastille verte"></span></div>
+    </li>
+  </ol>
+  <p class="muted" style="font-size:14px;margin-top:8px">Pourquoi « Débloquer » ? DocDot n'a pas encore de signature, et Windows bloque les scripts venus d'Internet. Si Windows bloque quand même, ne désactive aucune protection : supprime le dossier extrait et reprends à l'étape 1. Pour l'enlever : double-clic sur <b>Desinstaller</b>.</p>
+</section>
 
 <section>
   <h2>Ce que tu vois dans l'Explorateur</h2>
