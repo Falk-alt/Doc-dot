@@ -7,7 +7,7 @@ Vérifié le 1er janvier 2027.
 - Smart App Control laisse passer ce qui est signé par une autorité reconnue, ou jugé sûr par Microsoft.
 - `Installer.cmd` ne peut pas porter de signature : téléchargé, il reste bloqué.
 - Il faut donc un programme `.exe` construit automatiquement depuis le code, puis signé.
-- `Lanceur.vbs` dépend de VBScript, que Windows désactivera par défaut avec la mise à jour annuelle de 2027. Le `.exe` le remplacerait.
+- `Lanceur.vbs` (6.1) dépend de VBScript, que Windows désactivera par défaut avec la mise à jour annuelle de 2027. La 7.0 n'en a plus besoin.
 
 ## Signature gratuite : SignPath Foundation
 
@@ -20,7 +20,8 @@ Après acceptation seulement, ajouter au README : « Free code signing provided 
 - [x] Licence MIT, logos réservés
 - [x] Règles de signature (`CODE_SIGNING_POLICY.md`)
 - [x] Aucun appel réseau dans le code, aucune donnée personnelle dans l'historique
-- [ ] Programme `.exe` et construction automatique (GitHub Actions)
+- [x] Programme `.exe` (7.0) et construction automatique (GitHub Actions), essai complet sur Windows
+- [ ] Essai à l'œil sur un vrai PC : fenêtres d'installation et rendu dans l'Explorateur
 - [ ] Dépôt public, retirer du README le lien vers la page privée
 - [ ] Première version publiée
 - [ ] Candidature sur https://signpath.org (par Falk-alt)

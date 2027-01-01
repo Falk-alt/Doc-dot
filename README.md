@@ -31,6 +31,10 @@ Depuis un zip téléchargé : **avant de décompresser**, clic droit sur le zip 
 
 Désinstaller : `app\Desinstaller.cmd`.
 
+### Version 7.0 en préparation : un seul `DocDot.exe`
+
+Sans PowerShell ni VBScript. Construite et essayée sur Windows par GitHub (onglet Actions, fichier `DocDot-non-signe`). **Pas encore signée** : Smart App Control la bloque. Mémoire utilisée par l'application en fond : 43 Mo, contre 108 Mo pour la 6.1, sur la même machine de test.
+
 ## Utiliser
 
 Clic droit sur un dossier > Afficher plus d'options > DocDot > une couleur.
@@ -42,12 +46,12 @@ Détails et limites : [app/LISEZ-MOI.txt](app/LISEZ-MOI.txt). En cas de souci : 
 | Dossier | Rôle |
 |---|---|
 | `app/` | Le programme et son installateur |
-| `app/moteur/` | Moteur C# (`DocDot.cs`), lanceur, police Inter |
+| `app/moteur/` | Moteur C# (`DocDot.cs`), programme 7.0 (`Programme.cs`), lanceur 6.1, police Inter |
 | `marque/v2/` | Logo actuel : le D avec son point, et le mot DocDot |
 | `marque/` (hors `v2/`) | Première proposition (verre), gardée pour mémoire |
 | `presentation/` | Page animée et ses images (`outils/rendus.sh` les redessine) |
 | `CHANGELOG.md` | Ce qui change à chaque mise à jour |
-| `tests/` | Tests du moteur (Linux, mono) |
+| `tests/` | Tests du moteur (Linux, mono) et essai complet du .exe (`windows.ps1`, GitHub) |
 | `historique/v5/` | Code de l'ancienne version, pour mémoire |
 
 ## Licence et signature
@@ -62,4 +66,4 @@ DocDot n'est pas encore signé : voir [où on en est](docs/signature.md) et la [
 - Choix de l'image de couverture d'un dossier.
 - Note sur les limites imposées par Windows.
 - Signature du code, pour que quelqu'un d'autre installe sans manipulation.
-- Alléger l'application en fond (environ 100 Mo de mémoire aujourd'hui).
+- Publier la 7.0 signée (elle réduit aussi la mémoire).
