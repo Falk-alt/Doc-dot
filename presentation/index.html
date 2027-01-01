@@ -52,7 +52,13 @@ footer .mark img,header .mark img{position:relative}
 
 header{display:flex;justify-content:space-between;align-items:center;padding-top:28px}
 header .mark{width:64px}
+header{gap:12px 20px;flex-wrap:wrap}
 header span{color:var(--muted);font-size:14px}
+.langues{display:flex;gap:4px;margin-left:auto}
+.langues button{min-height:36px;padding:4px 14px;border-radius:999px;font-size:14px;color:var(--muted)}
+.langues button:hover{color:var(--text)}
+.langues button[aria-pressed="true"]{background:#fff;color:#000}
+ol p a{color:var(--text)}
 
 .hero{text-align:center;padding-top:64px}
 .hero p{margin:18px auto 0;color:var(--muted);max-width:46ch}
@@ -149,7 +155,11 @@ footer p{margin:28px auto 0;color:var(--muted);font-size:14px}
 <div class="wrap">
 <header>
   <span class="mark d" role="img" aria-label="DocDot"><img src="images/logo-d.svg" alt=""></span>
-  <span>Version 6.4 bêta pour Windows 11</span>
+  <span>Version 6.5 bêta pour Windows 11</span>
+  <div class="langues" role="group" aria-label="Langue / Language">
+    <button type="button" data-langue="fr" lang="fr" aria-pressed="true">Français</button>
+    <button type="button" data-langue="en" lang="en" aria-pressed="false">English</button>
+  </div>
 </header>
 
 <main>
@@ -188,7 +198,7 @@ footer p{margin:28px auto 0;color:var(--muted);font-size:14px}
   <p class="muted">Pour Windows 11. Pas besoin de droits administrateur, et rien à désactiver dans Windows.</p>
   <ol>
     <li>
-      <div><h3>Clic droit sur le zip, puis Propriétés</h3><p>Ne l'ouvre pas encore. Sur le fichier <b>DocDot-6.4.zip</b>, fais un clic droit et choisis <b>Propriétés</b>.</p></div>
+      <div><h3>Clic droit sur le zip, puis Propriétés</h3><p>Télécharge-le depuis <a href="https://github.com/Falk-alt/Doc-dot">la page GitHub de DocDot</a>, mais ne l'ouvre pas encore. Fais un clic droit dessus et choisis <b>Propriétés</b>.</p></div>
       <div class="aside menu" aria-label="Menu du clic droit, Propriétés sélectionné"><span><i></i>Ouvrir</span><span><i></i>Extraire tout…</span><hr><span class="on"><i></i>Propriétés</span></div>
     </li>
     <li>
@@ -200,8 +210,8 @@ footer p{margin:28px auto 0;color:var(--muted);font-size:14px}
       <div class="aside menu" aria-label="Menu du clic droit, Extraire tout sélectionné"><span><i></i>Ouvrir</span><span class="on"><i></i>Extraire tout…</span><hr><span><i></i>Propriétés</span></div>
     </li>
     <li>
-      <div><h3>Double-clic sur « Installer DocDot »</h3><p>Ouvre le dossier extrait, puis <b>DocDot</b>, et lance ce fichier. Une fenêtre noire s'ouvre : quand elle affiche « DocDot est installe », appuie sur une touche pour la fermer.</p></div>
-      <div class="aside menu" aria-label="Contenu du dossier DocDot"><span><i></i>moteur</span><span><i></i>Desinstaller</span><span class="on"><i></i>Installer DocDot</span><span><i></i>LISEZ-MOI</span></div>
+      <div><h3>Double-clic sur « Installer DocDot »</h3><p>Ouvre le dossier extrait, puis <b>app</b>, et lance ce fichier. Une fenêtre noire s'ouvre : quand elle affiche « DocDot est installe », appuie sur une touche pour la fermer.</p></div>
+      <div class="aside menu" aria-label="Contenu du dossier app"><span><i></i>moteur</span><span><i></i>Desinstaller</span><span class="on"><i></i>Installer DocDot</span><span><i></i>LISEZ-MOI</span></div>
     </li>
     <li>
       <div><h3>Colore ton premier dossier</h3><p>Clic droit sur un dossier, <b>Afficher plus d'options</b>, <b>DocDot</b>, puis choisis une couleur.</p></div>
@@ -289,12 +299,103 @@ footer p{margin:28px auto 0;color:var(--muted);font-size:14px}
 
 <footer>
   <span class="mark word" role="img" aria-label="Doc Dot"><img src="images/logo-mot.svg" alt=""></span>
-  <p>Mis à jour le 1er janvier 2027</p>
+  <p>Logo créé par Falkland<br>Mis à jour le 1er janvier 2027</p>
 </footer>
 </div>
 
 <script>
 (function(){
+  var L="fr";
+  var EN={
+    "Version 6.5 bêta pour Windows 11":"Version 6.5 beta for Windows 11",
+    "Tes dossiers, d'un coup d'œil.":"Your folders, at a glance.",
+    "Une couleur, un aperçu du contenu et le poids, directement dans l'Explorateur Windows.":"A color, a preview of what's inside and the size, right in Windows File Explorer.",
+    "Comment l'installer":"How to install it",
+    "216 Mo":"216 MB","124 Mo":"124 MB","86 Mo":"86 MB","4,2 Mo":"4.2 MB","1,8 Mo":"1.8 MB",
+    "affiche.psd":"poster.psd",
+    "Projet client<small>4 fichiers</small>":"Client project<small>4 files</small>",
+    "Couleur du dossier animé":"Color of the animated folder",
+    "Violet DocDot":"DocDot purple",
+    "Rouge":"Red","Orange":"Orange","Jaune":"Yellow","Vert":"Green","Bleu":"Blue","Violet":"Purple","Gris":"Gray",
+    "Animation de présentation. Dans l'Explorateur, DocDot change l'icône du dossier.":"Demo animation. In File Explorer, DocDot changes the folder's icon.",
+
+    "Installer DocDot, étape par étape":"Install DocDot, step by step",
+    "Pour Windows 11. Pas besoin de droits administrateur, et rien à désactiver dans Windows.":"For Windows 11. No administrator rights needed, and nothing to turn off in Windows.",
+    "Clic droit sur le zip, puis Propriétés":"Right-click the zip, then Properties",
+    "Télécharge-le depuis <a href=\"https://github.com/Falk-alt/Doc-dot\">la page GitHub de DocDot</a>, mais ne l'ouvre pas encore. Fais un clic droit dessus et choisis <b>Propriétés</b>.":"Download it from <a href=\"https://github.com/Falk-alt/Doc-dot\">the DocDot page on GitHub</a>, but don't open it yet. Right-click it and choose <b>Properties</b>.",
+    "Menu du clic droit, Propriétés sélectionné":"Right-click menu, Properties selected",
+    "<i></i>Ouvrir":"<i></i>Open","<i></i>Extraire tout…":"<i></i>Extract All…","<i></i>Propriétés":"<i></i>Properties",
+    "Coche « Débloquer », puis OK":"Tick “Unblock”, then OK",
+    "En bas de l'onglet <b>Général</b>, à la ligne Sécurité, clique dans la case <b>Débloquer</b> pour la cocher, puis clique sur <b>OK</b>. Pas de case ? Le fichier n'est pas bloqué, passe à la suite.":"At the bottom of the <b>General</b> tab, on the Security line, tick the <b>Unblock</b> box, then click <b>OK</b>. No box? The file isn't blocked, so move on.",
+    "Fenêtre Propriétés avec la case Débloquer cochée":"Properties window with the Unblock box ticked",
+    "<b>Propriétés</b>":"<b>Properties</b>","Sécurité :":"Security:",
+    "<em aria-hidden=\"true\">✓</em>Débloquer":"<em aria-hidden=\"true\">✓</em>Unblock",
+    "<u>OK</u><s>Annuler</s>":"<u>OK</u><s>Cancel</s>",
+    "Extrais le dossier":"Extract the folder",
+    "Clic droit sur le zip, <b>Extraire tout…</b>, puis le bouton <b>Extraire</b>.":"Right-click the zip, <b>Extract All…</b>, then the <b>Extract</b> button.",
+    "Menu du clic droit, Extraire tout sélectionné":"Right-click menu, Extract All selected",
+    "Double-clic sur « Installer DocDot »":"Double-click “Installer DocDot”",
+    "Ouvre le dossier extrait, puis <b>app</b>, et lance ce fichier. Une fenêtre noire s'ouvre : quand elle affiche « DocDot est installe », appuie sur une touche pour la fermer.":"Open the extracted folder, then <b>app</b>, and run this file. A black window opens: when it says “DocDot is installed”, press any key to close it.",
+    "Contenu du dossier app":"Contents of the app folder",
+    "Colore ton premier dossier":"Color your first folder",
+    "Clic droit sur un dossier, <b>Afficher plus d'options</b>, <b>DocDot</b>, puis choisis une couleur.":"Right-click a folder, <b>Show more options</b>, <b>DocDot</b>, then pick a color.",
+    "Dossier avec une pastille verte":"Folder with a green dot",
+    "Pourquoi « Débloquer » ? DocDot n'a pas encore de signature, et Windows bloque les scripts venus d'Internet. Si Windows bloque quand même, ne désactive aucune protection : supprime le dossier extrait et reprends à l'étape 1. Pour l'enlever : double-clic sur <b>Desinstaller</b>.":"Why “Unblock”? DocDot isn't signed yet, and Windows blocks scripts that come from the Internet. If Windows still blocks it, don't turn off any protection: delete the extracted folder and start again from step 1. To remove DocDot, double-click <b>Desinstaller</b>.",
+
+    "Ce que tu vois dans l'Explorateur":"What you see in File Explorer",
+    "Ces icônes sont dessinées par le moteur de DocDot lui-même. Le rendu sous Windows peut différer très légèrement.":"These icons are drawn by DocDot's own engine, with sizes in French units (Mo = MB). They may look very slightly different in Windows.",
+    "Le fichier le plus récent dépasse du dossier, le poids est écrit dans une bulle sombre et la couleur est une pastille à part.":"The latest file peeks out of the folder, the size sits in a dark bubble, and the color is a separate dot.",
+    "Couleur de la pastille":"Dot color","Style des dossiers":"Folder style",
+    "Dossier jaune et pastille":"Yellow folder and dot","Dossier coloré":"Colored folder",
+    "Le menu propose aussi « Autre couleur » pour choisir n'importe quelle teinte.":"The menu also has “Other color” to pick any shade.",
+    "Icône en 16 pixels":"Icon at 16 pixels","Icône en 32 pixels":"Icon at 32 pixels",
+    "Icône en 64 pixels avec le poids":"Icon at 64 pixels with the size","Icône en 128 pixels avec le poids":"Icon at 128 pixels with the size",
+    "Le poids s'affiche à partir de 64 px. En dessous, la pastille grossit pour rester visible.":"The size shows from 64 px up. Below that, the dot gets bigger so you can still see it.",
+
+    "Comment ça marche":"How it works",
+    "Tu fais un clic droit sur un dossier":"You right-click a folder",
+    "Afficher plus d'options, puis DocDot, puis une couleur. Un réglage facultatif affiche le menu complet dès le premier clic droit.":"Show more options, then DocDot, then a color. An optional setting shows the full menu on the first right-click.",
+    "Aperçu du menu DocDot":"Preview of the DocDot menu",
+    "<i></i>Rouge":"<i></i>Red","<i></i>Jaune":"<i></i>Yellow","<i></i>Vert":"<i></i>Green","<i></i>Bleu":"<i></i>Blue","<i></i>Violet":"<i></i>Purple","<i></i>Gris":"<i></i>Gray",
+    "<i></i>Autre couleur…":"<i></i>Other color…","<i></i>Actualiser l'aperçu":"<i></i>Refresh preview","<i></i>Style : jaune ou coloré":"<i></i>Style: yellow or colored","<i></i>Retirer la pastille":"<i></i>Remove dot",
+    "DocDot reçoit ton clic sans ouvrir de fenêtre":"DocDot gets your click without opening a window",
+    "Une petite application tourne en fond depuis le démarrage de Windows. Elle exécute la demande tout de suite : rien à recharger, rien à fermer.":"A small app runs in the background from the moment Windows starts. It acts right away: nothing to reload, nothing to close.",
+    "0,13 à 0,23 s":"0.13 to 0.23 s",
+    "pour appliquer une couleur, mesuré sur un PC Windows 11":"to apply a color, measured on a Windows 11 PC",
+    "Il choisit quoi montrer":"It picks what to show",
+    "Le fichier visuel le plus récent : image, vidéo, PDF, PSD, AI et d'autres, si Windows sait en faire une vignette. Les icônes et les logos sont posés directement sur l'intérieur du dossier, aux teintes de Windows, sans feuille blanche ni noire. Sinon, l'icône du dernier fichier. Un dossier vide reste fermé, et les fichiers restés dans le cloud ne sont pas téléchargés.":"The latest visual file: image, video, PDF, PSD, AI and more, if Windows can make a thumbnail of it. Icons and logos sit directly on the inside of the folder, in Windows' own shades, with no white or black sheet. Otherwise, the icon of the latest file. An empty folder stays closed, and files kept in the cloud aren't downloaded.",
+    "Dossier avec un logo blanc posé sans fond":"Folder with a white logo and no background",
+    "Logo posé sur le dossier":"Logo placed on the folder","Dossier vide, dessiné fermé":"Empty folder, drawn closed","Dossier vide":"Empty folder",
+    "Il additionne le poids":"It adds up the size",
+    "Sous-dossiers compris. Sur un gros dossier, la couleur apparaît d'abord et le poids arrive dès que le calcul est fini.":"Subfolders included. On a big folder, the color shows first and the size follows as soon as it's worked out.",
+    "Il dessine la nouvelle icône":"It draws the new icon",
+    "Dix tailles, de 16 à 256 pixels, enregistrées dans un fichier d'icône. Windows est prévenu et l'affiche sans que tu appuies sur F5.":"Ten sizes, from 16 to 256 pixels, saved in one icon file. Windows is told about it and shows it without you pressing F5.",
+    "Icône terminée":"Finished icon",
+    "Il continue de surveiller":"It keeps watching",
+    "Tu ajoutes ou supprimes un fichier : après 1,5 s de calme, l'aperçu et le poids se mettent à jour. Un dossier renommé ou déplacé sur le même disque reste suivi. « Retirer la pastille » rend au dossier son icône d'origine.":"You add or delete a file: after 1.5 quiet seconds, the preview and size update. A folder you rename or move on the same drive is still tracked. “Remove dot” gives the folder its original icon back.",
+    "1,7 s":"1.7 s",
+    "entre l'ajout d'un fichier et le nouveau poids, mesuré sur le même PC":"from adding a file to the new size, measured on the same PC",
+
+    "Léger et sans surprise":"Light, with no surprises",
+    "Moins de 500 Ko":"Under 500 KB",
+    "C'est le poids du programme installé, dont 420 Ko pour la police Inter. Les icônes de tes dossiers s'ajoutent ensuite.":"That's the size of the installed program, 420 KB of it for the Inter font. Your folders' icons come on top.",
+    "Aucun .exe ni .dll":"No .exe or .dll",
+    "Le moteur est compilé en mémoire par Windows. Aucun droit administrateur n'est demandé.":"Windows compiles the engine in memory. No administrator rights are requested.",
+    "Ce qui est ajouté":"What gets added",
+    "Un menu clic droit, un lancement au démarrage pour ton compte, un dossier DocDot dans tes données locales et un fichier caché desktop.ini dans chaque dossier coloré.":"A right-click menu, a startup entry for your account, a DocDot folder in your local data, and a hidden desktop.ini file in each colored folder.",
+    "À savoir":"Good to know",
+    "L'application en fond prend environ 100 Mo de mémoire. Elle peut aussi retenir l'éjection d'un disque externe qui contient des dossiers colorés.":"The background app uses about 100 MB of memory. It can also hold up ejecting an external drive that contains colored folders.",
+
+    "Ce qui vient ensuite":"What's next",
+    "Installer en un geste":"Install in one go",
+    "La 7.0 s'installe en ouvrant un seul fichier. Tant qu'elle n'est pas signée, Smart App Control la bloque.":"Version 7.0 installs by opening a single file. Until it's signed, Smart App Control blocks it.",
+    "Alléger la mémoire":"Use less memory",
+    "La version 7.0, un seul fichier .exe, est en préparation : 43 Mo, contre 108 Mo pour la version en scripts sur le même Windows de test.":"Version 7.0, a single .exe file, is in the works: 43 MB, against 108 MB for the script version on the same test copy of Windows.",
+    "Poids sur les fichiers":"Size on files","Aujourd'hui, seuls les dossiers l'affichent.":"For now, only folders show it.",
+    "Image de couverture":"Cover image","Choisir soi-même ce qui dépasse du dossier.":"Choose for yourself what peeks out of the folder.",
+    "Logo créé par Falkland<br>Mis à jour le 1er janvier 2027":"Logo by Falkland<br>Updated January 1, 2027"
+  };
+
   var COLORS=[["Violet DocDot","#7976ff"],["Bleu","#0a84ff"],["Vert","#30d158"],["Orange","#ff7a00"],["Rouge","#ff453a"]];
   var FILES=[["affiche.psd","124 Mo","affiche"],["teaser.mp4","86 Mo","video"],["logo.ai","4,2 Mo","logo"],["brief.pdf","1,8 Mo","brief"]];
   var LOOP=10, START=4.2;
@@ -367,7 +468,7 @@ footer p{margin:28px auto 0;color:var(--muted);font-size:14px}
     }
     last=now; requestAnimationFrame(frame);
   }
-  function label(){$("play").textContent=playing?"Pause":"Lecture"; root.classList.toggle("fige",!playing)}
+  function label(){$("play").textContent=playing?"Pause":(L==="en"?"Play":"Lecture"); root.classList.toggle("fige",!playing)}
 
   COLORS.forEach(function(c,i){
     var b=document.createElement("button"); b.type="button"; b.className="swatch"; b.style.setProperty("--c",c[1]);
@@ -386,17 +487,38 @@ footer p{margin:28px auto 0;color:var(--muted);font-size:14px}
   function show(){
     var img=$("icon");
     img.src="images/"+teinte+"-"+style+".png";
-    img.alt=(style==="jaune"?"Dossier jaune avec une pastille ":"Dossier coloré en ")+teinte.toLowerCase()+", aperçu et poids 216 Mo";
-    [].forEach.call($("realSwatches").children,function(b){b.setAttribute("aria-pressed",String(b.getAttribute("aria-label")===teinte))});
+    var n=(L==="en"?EN[teinte]:teinte).toLowerCase(); img.alt=L==="en"?(style==="jaune"?"Yellow folder with a "+n+" dot":"Folder colored "+n)+", preview and size 216 MB":(style==="jaune"?"Dossier jaune avec une pastille ":"Dossier coloré en ")+n+", aperçu et poids 216 Mo";
+    [].forEach.call($("realSwatches").children,function(b){b.setAttribute("aria-pressed",String(b.dataset.nom===teinte))});
     [].forEach.call(document.querySelectorAll("[data-style]"),function(b){b.setAttribute("aria-pressed",String(b.dataset.style===style))});
   }
   REAL.forEach(function(c){
     var b=document.createElement("button"); b.type="button"; b.className="swatch"; b.style.setProperty("--c",c[1]);
-    b.setAttribute("aria-label",c[0]); b.onclick=function(){teinte=c[0]; show()};
+    b.setAttribute("aria-label",c[0]); b.dataset.nom=c[0]; b.onclick=function(){teinte=c[0]; show()};
     $("realSwatches").appendChild(b);
   });
   [].forEach.call(document.querySelectorAll("[data-style]"),function(b){b.onclick=function(){style=b.dataset.style; show()}});
   show();
+
+  /* langue : chaque texte garde sa version française, l'anglais vient du dictionnaire EN */
+  var ZONES="h1,h2,h3,p,dt,dd,figcaption,header>span,.time,.aside small,.menu span,.name,.bubble,.file b,.file span,.pill:not(#play)";
+  var textes=[], attributs=[];
+  function cle(s){return s.replace(/\s+/g," ").trim()}
+  [].forEach.call(document.querySelectorAll(ZONES),function(e){var k=cle(e.innerHTML); if(EN[k]) textes.push([e,e.innerHTML,EN[k]])});
+  ["alt","aria-label"].forEach(function(a){
+    [].forEach.call(document.querySelectorAll("["+a+"]:not(#icon)"),function(e){var v=e.getAttribute(a); if(EN[v]) attributs.push([e,a,v,EN[v]])});
+  });
+  function langue(l){
+    L=l; root.lang=l;
+    textes.forEach(function(t){t[0].innerHTML=l==="en"?t[2]:t[1]});
+    attributs.forEach(function(t){t[0].setAttribute(t[1],l==="en"?t[3]:t[2])});
+    [].forEach.call(document.querySelectorAll("[data-langue]"),function(b){b.setAttribute("aria-pressed",String(b.dataset.langue===l))});
+    label(); show();
+  }
+  [].forEach.call(document.querySelectorAll("[data-langue]"),function(b){
+    b.onclick=function(){langue(b.dataset.langue); try{localStorage.setItem("docdot-langue",b.dataset.langue)}catch(e){}};
+  });
+  var choix=null; try{choix=localStorage.getItem("docdot-langue")}catch(e){}
+  langue(choix==="fr"||choix==="en"?choix:/^fr/i.test(navigator.language||"fr")?"fr":"en");
 })();
 </script>
 </body>
