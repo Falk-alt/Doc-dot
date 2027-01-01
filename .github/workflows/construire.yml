@@ -1,0 +1,31 @@
+name: Construire DocDot.exe
+on:
+  push:
+    branches: [main]
+    paths: ['app/**', 'tests/windows.ps1', '.github/workflows/construire.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  construire:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Compiler
+        shell: powershell
+        run: |
+          New-Item -ItemType Directory -Force sortie | Out-Null
+          $csc = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+          & $csc /nologo /optimize /target:winexe /main:Programme /r:System.Drawing.dll /r:System.Windows.Forms.dll `
+              /win32icon:app\DocDot.ico `
+              /resource:app\moteur\Inter-SemiBold.ttf,Inter-SemiBold.ttf /resource:app\moteur\Inter-LICENCE.txt,Inter-LICENCE.txt `
+              /out:sortie\DocDot.exe app\moteur\DocDot.cs app\moteur\Programme.cs app\moteur\Infos.cs
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+      - name: Essayer sur Windows
+        shell: powershell
+        run: .\tests\windows.ps1 -Programme sortie\DocDot.exe
+      - uses: actions/upload-artifact@v7
+        with:
+          name: DocDot-non-signe
+          path: sortie/DocDot.exe

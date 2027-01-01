@@ -1,0 +1,230 @@
+// DocDot.exe : installation, desinstallation et clic droit, sans PowerShell ni VBScript.
+// Le dessin et l'application residente restent dans DocDot.cs (partage avec la version en scripts).
+// Contrainte : C# 5, compilateur fourni avec Windows.
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Reflection;
+using System.Text;
+using System.Threading;
+using System.Windows.Forms;
+using Microsoft.Win32;
+
+static class Programme
+{
+    const string Cle = @"Software\Classes\Directory\shell\DocDot";
+    const string Demarrage = @"Software\Microsoft\Windows\CurrentVersion\Run";
+    const string Applications = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\DocDot";
+    const string Menu11 = @"Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}";
+
+    static readonly string Installe = Path.Combine(DocDot.Racine, "DocDot.exe");
+    static readonly bool Muet = Environment.GetEnvironmentVariable("DOCDOT_MUET") == "1";
+
+    [STAThread]
+    public static int Main(string[] a)
+    {
+        string action = a.Length > 0 ? a[0].ToLowerInvariant() : "";
+        try {
+            if (action == "clic" && a.Length > 1) { Clic(a); return 0; }
+            if (action == "" || action == "installer" || action.StartsWith("desinstaller") || action == "menudirect") Application.EnableVisualStyles();
+            if (action == "") return Accueil();
+            if (action == "installer") return Installer();
+            if (action == "desinstaller") return Desinstaller();
+            if (action == "desinstaller-ici") return Supprimer();
+            if (action == "menudirect") { MenuDirect(); return 0; }
+            return DocDot.Main(a);                  // agent et commandes du moteur
+        } catch (Exception e) {
+            DocDot.Noter("ERREUR " + string.Join(" | ", a) + " : " + e.Message);
+            DocDot.Dire(e is Avis ? e.Message : "Cette action n'a pas abouti.\n\n" + e.Message);
+            return 1;
+        }
+    }
+
+    static bool Demander(string texte, MessageBoxButtons boutons, DialogResult attendu)
+    {
+        return Muet || MessageBox.Show(texte, "DocDot", boutons, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1,
+                                       MessageBoxOptions.DefaultDesktopOnly) == attendu;
+    }
+
+    // Double-clic sur le fichier telecharge, ou sur celui deja installe.
+    static int Accueil()
+    {
+        if (!File.Exists(Installe)) return Installer();
+        if (Muet) return Installer();
+        DialogResult r = MessageBox.Show("DocDot est d\u00e9j\u00e0 install\u00e9.\n\nOui : r\u00e9installer ou mettre \u00e0 jour.\nNon : d\u00e9sinstaller.", "DocDot",
+            MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question, MessageBoxDefaultButton.Button3, MessageBoxOptions.DefaultDesktopOnly);
+        return r == DialogResult.Yes ? Installer() : r == DialogResult.No ? Desinstaller() : 0;
+    }
+
+    // ---------------------------------------------------------------- Installation
+
+    static int Installer()
+    {
+        if (!Demander("Installer DocDot pour ton compte ?\n\nCe qui sera ajout\u00e9, sans droits administrateur :\n"
+                    + "\u2022 un menu \u00ab DocDot \u00bb au clic droit sur les dossiers\n"
+                    + "\u2022 une petite application lanc\u00e9e au d\u00e9marrage de Windows\n"
+                    + "\u2022 le dossier " + DocDot.Racine + "\n"
+                    + "\u2022 DocDot dans la liste des applications install\u00e9es, pour le retirer",
+                    MessageBoxButtons.OKCancel, DialogResult.OK)) return 0;
+
+        Directory.CreateDirectory(DocDot.Racine);
+        Arreter();
+        string moi = Assembly.GetExecutingAssembly().Location;
+        if (!string.Equals(moi, Installe, StringComparison.OrdinalIgnoreCase)) File.Copy(moi, Installe, true);
+        Extraire("Inter-SemiBold.ttf"); Extraire("Inter-LICENCE.txt");
+        // Fichiers de l'ancienne version en scripts.
+        foreach (string f in new string[] { "DocDot.cs", "DocDot.ps1", "Lanceur.vbs" }) File.Delete(Path.Combine(DocDot.Racine, f));
+
+        string icones = Path.Combine(DocDot.Racine, "icones");
+        if (DocDot.Main(new string[] { "icones", icones }) != 0) return 1;
+
+        RegistryKey u = Registry.CurrentUser;
+        u.DeleteSubKeyTree(Cle, false);
+        using (RegistryKey r = u.CreateSubKey(Cle)) {
+            r.SetValue("MUIVerb", "DocDot"); r.SetValue("SubCommands", ""); r.SetValue("Position", "Top");
+            r.SetValue("Icon", Path.Combine(icones, "Bleu.ico"));
+        }
+        int i = 1;
+        foreach (string c in new string[] { "Rouge", "Orange", "Jaune", "Vert", "Bleu", "Violet", "Gris" })
+            Entree(i++, c, "couleur " + c, Path.Combine(icones, c + ".ico"), false);
+        Entree(8, "Autre couleur...", "choisir", null, false);
+        Entree(9, "Actualiser l'aper\u00e7u", "actualiser", null, true);
+        Entree(10, "Style : jaune ou color\u00e9 (tous les dossiers)", "style", null, false);
+        Entree(11, "Retirer la pastille", "retirer", null, true);
+
+        using (RegistryKey r = u.CreateSubKey(Demarrage)) r.SetValue("DocDot", "\"" + Installe + "\" agent");
+        using (RegistryKey r = u.CreateSubKey(Applications)) {
+            r.SetValue("DisplayName", "DocDot");
+            r.SetValue("DisplayVersion", Assembly.GetExecutingAssembly().GetName().Version.ToString(3));
+            r.SetValue("Publisher", "Falk-alt");
+            r.SetValue("DisplayIcon", Installe);
+            r.SetValue("InstallLocation", DocDot.Racine);
+            r.SetValue("UninstallString", "\"" + Installe + "\" desinstaller");
+            r.SetValue("NoModify", 1, RegistryValueKind.DWord); r.SetValue("NoRepair", 1, RegistryValueKind.DWord);
+        }
+
+        DocDot.Main(new string[] { "tout" });        // redessine les dossiers deja colores
+        DemarrerAgent();
+        DocDot.Noter("Installe");
+        DocDot.Dire("DocDot est install\u00e9.\n\nClic droit sur un dossier > DocDot.");
+        return 0;
+    }
+
+    static void Entree(int num, string texte, string commande, string icone, bool separateur)
+    {
+        using (RegistryKey k = Registry.CurrentUser.CreateSubKey(Cle + @"\shell\" + num.ToString("00"))) {
+            k.SetValue("MUIVerb", texte);
+            if (icone != null) k.SetValue("Icon", icone);
+            if (separateur) k.SetValue("CommandFlags", 0x20, RegistryValueKind.DWord);
+            using (RegistryKey c = k.CreateSubKey("command")) c.SetValue("", "\"" + Installe + "\" clic " + commande + " \"%1\"");
+        }
+    }
+
+    static void Extraire(string nom)
+    {
+        using (Stream s = Assembly.GetExecutingAssembly().GetManifestResourceStream(nom)) {
+            if (s == null) throw new Avis("Fichier manquant dans le programme : " + nom);
+            using (FileStream f = File.Create(Path.Combine(DocDot.Racine, nom))) s.CopyTo(f);
+        }
+    }
+
+    // ---------------------------------------------------------------- Desinstallation
+
+    static int Desinstaller()
+    {
+        if (!Demander("D\u00e9sinstaller DocDot ?\n\nLes pastilles seront retir\u00e9es et les dossiers reprendront leur ic\u00f4ne d'origine.",
+                      MessageBoxButtons.OKCancel, DialogResult.OK)) return 0;
+        // Un programme ne peut pas supprimer le dossier d'ou il tourne : on continue depuis une copie temporaire.
+        string moi = Assembly.GetExecutingAssembly().Location;
+        if (moi.StartsWith(DocDot.Racine + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) {
+            string copie = Path.Combine(Path.GetTempPath(), "DocDot-desinstallation.exe");
+            File.Copy(moi, copie, true);
+            Process.Start(new ProcessStartInfo(copie, "desinstaller-ici") { UseShellExecute = false });
+            return 0;
+        }
+        return Supprimer();
+    }
+
+    static int Supprimer()
+    {
+        Directory.CreateDirectory(DocDot.Racine);
+        Arreter();
+        if (DocDot.Main(new string[] { "toutretirer" }) != 0)
+            throw new Avis("Certaines pastilles n'ont pas pu \u00eatre retir\u00e9es (disque d\u00e9branch\u00e9 ?). Rien n'a \u00e9t\u00e9 supprim\u00e9.");
+        RegistryKey u = Registry.CurrentUser;
+        u.DeleteSubKeyTree(Cle, false);
+        u.DeleteSubKeyTree(Applications, false);
+        using (RegistryKey r = u.OpenSubKey(Demarrage, true)) if (r != null) r.DeleteValue("DocDot", false);
+        // Le programme qui a lance la copie temporaire peut mettre un instant a se fermer.
+        for (int essai = 0; Directory.Exists(DocDot.Racine); essai++) {
+            try { Directory.Delete(DocDot.Racine, true); }
+            catch (Exception) { if (essai >= 20) throw; Thread.Sleep(250); }
+        }
+        if (!Muet) MessageBox.Show("DocDot est d\u00e9sinstall\u00e9.", "DocDot", MessageBoxButtons.OK, MessageBoxIcon.Information,
+                                   MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
+        return 0;
+    }
+
+    // ---------------------------------------------------------------- Clic droit et application residente
+
+    static bool AgentLance()
+    {
+        try {
+            using (new FileStream(Path.Combine(DocDot.Racine, "agent.lock"), FileMode.Open, FileAccess.ReadWrite, FileShare.None)) return false;
+        } catch (FileNotFoundException) { return false; }
+        catch (DirectoryNotFoundException) { return false; }
+        catch (IOException) { return true; }
+    }
+
+    static void DemarrerAgent()
+    {
+        if (AgentLance()) return;
+        Process.Start(new ProcessStartInfo(Assembly.GetExecutingAssembly().Location, "agent") { UseShellExecute = false });
+    }
+
+    static void Deposer(IList<string> lignes)
+    {
+        string file = Path.Combine(DocDot.Racine, "file");
+        Directory.CreateDirectory(file);
+        string nom = Path.Combine(file, DateTime.UtcNow.Ticks.ToString("D19") + "-" + Process.GetCurrentProcess().Id);
+        File.WriteAllLines(nom + ".tmp", new List<string>(lignes).ToArray(), Encoding.Unicode);
+        File.Move(nom + ".tmp", nom + ".ask");
+    }
+
+    // a = { "clic", action, ... } : on depose la demande et l'application residente l'execute.
+    static void Clic(string[] a)
+    {
+        var demande = new List<string>(a); demande.RemoveAt(0);
+        // La palette de couleurs doit s'ouvrir au premier plan : elle reste dans ce programme.
+        if (demande[0] == "choisir") { DocDot.Main(demande.ToArray()); DemarrerAgent(); return; }
+        Deposer(demande);
+        DemarrerAgent();
+    }
+
+    // Demande a l'application residente (scripts ou .exe) de se fermer et attend qu'elle l'ait fait.
+    static void Arreter()
+    {
+        if (!AgentLance()) return;
+        Deposer(new string[] { "quitter" });
+        for (int essai = 0; essai < 40; essai++) {
+            Thread.Sleep(250);
+            if (!AgentLance()) return;
+        }
+        throw new Avis("DocDot est encore ouvert. Red\u00e9marre le PC puis recommence.");
+    }
+
+    // Menu complet de Windows 11 des le premier clic droit (reglage facultatif, DocDot.exe menudirect).
+    static void MenuDirect()
+    {
+        bool actif;
+        using (RegistryKey k = Registry.CurrentUser.OpenSubKey(Menu11)) actif = k != null;
+        if (!Demander((actif ? "R\u00e9tablir le menu de Windows 11" : "Afficher le menu complet d\u00e8s le premier clic droit")
+                      + " ?\n\nL'Explorateur va red\u00e9marrer.", MessageBoxButtons.OKCancel, DialogResult.OK)) return;
+        if (actif) Registry.CurrentUser.DeleteSubKeyTree(Menu11, false);
+        else using (RegistryKey k = Registry.CurrentUser.CreateSubKey(Menu11 + @"\InprocServer32")) k.SetValue("", "");
+        foreach (Process p in Process.GetProcessesByName("explorer")) p.Kill();
+        Thread.Sleep(3000);
+        if (Process.GetProcessesByName("explorer").Length == 0) Process.Start("explorer.exe");
+    }
+}
