@@ -117,7 +117,10 @@ foreach ($l in @('en', 'Red', 'Remove dot'), @('fr', 'Rouge', 'Retirer la pastil
     $tenue.Close()
     Write-Host $sortie
     Verifier "scripts ($($l[0])) : mise a jour" ($sortie -notmatch 'ERREUR :|ERROR:')
-    Scripts 'Desinstaller'
+    # La nouvelle application met quelques secondes a demarrer : on l'attend avant de desinstaller.
+    Verifier "scripts ($($l[0])) : application relancee" (Attendre { Test-Path "$Base\agent.lock" } 30)
+    $sortie = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File app\Installer.ps1 -Action Desinstaller *>&1 | Out-String
+    Write-Host ("::notice::Desinstallation : {0} | reste : {1}" -f ($sortie -replace '\s+', ' '), (@(Get-ChildItem -LiteralPath $Base -Recurse -ErrorAction SilentlyContinue | ForEach-Object Name) -join ', '))
     Verifier "scripts ($($l[0])) : desinstallation" (-not (Test-Path -LiteralPath $Base) -and -not (Test-Path -LiteralPath $menu))
     Verifier "scripts ($($l[0])) : dossier rendu" (-not (Test-Path -LiteralPath (Join-Path $essai 'desktop.ini')))
 }
