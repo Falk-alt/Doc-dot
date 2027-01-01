@@ -78,8 +78,9 @@ static class Programme
         Directory.CreateDirectory(DocDot.Racine);
         Arreter();
         string moi = Assembly.GetExecutingAssembly().Location;
-        if (!string.Equals(moi, Installe, StringComparison.OrdinalIgnoreCase)) File.Copy(moi, Installe, true);
+        // La police d'abord : si elle resiste, rien d'autre n'a encore ete remplace.
         Extraire("Inter-SemiBold.ttf"); Extraire("Inter-LICENCE.txt");
+        if (!string.Equals(moi, Installe, StringComparison.OrdinalIgnoreCase)) Reessayer(delegate { File.Copy(moi, Installe, true); });
         // Fichiers de l'ancienne version en scripts.
         foreach (string f in new string[] { "DocDot.cs", "DocDot.ps1", "Lanceur.vbs" }) File.Delete(Path.Combine(DocDot.Racine, f));
 
@@ -146,7 +147,24 @@ static class Programme
     {
         using (Stream s = Assembly.GetExecutingAssembly().GetManifestResourceStream(nom)) {
             if (s == null) throw new Avis(DocDot.T("Fichier manquant dans le programme : ", "File missing from the program: ") + nom);
-            using (FileStream f = File.Create(Path.Combine(DocDot.Racine, nom))) s.CopyTo(f);
+            var lu = new MemoryStream();
+            s.CopyTo(lu);
+            byte[] neuf = lu.ToArray();
+            string cible = Path.Combine(DocDot.Racine, nom);
+            // Un fichier deja identique (la police) est laisse en place.
+            if (File.Exists(cible) && Convert.ToBase64String(File.ReadAllBytes(cible)) == Convert.ToBase64String(neuf)) return;
+            Reessayer(delegate { File.WriteAllBytes(cible, neuf); });
+        }
+    }
+
+    // Reessaie pendant 10 s : l'ancienne application peut tenir un fichier un instant apres avoir rendu son verrou.
+    static void Reessayer(Action geste)
+    {
+        for (int essai = 1; ; essai++) {
+            try { geste(); return; }
+            catch (IOException) { if (essai >= 40) throw; }
+            catch (UnauthorizedAccessException) { if (essai >= 40) throw; }
+            Thread.Sleep(250);
         }
     }
 

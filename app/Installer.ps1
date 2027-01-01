@@ -26,6 +26,22 @@ function Arreter {
     if (Test-Path -LiteralPath $verrou) { throw (T 'DocDot est encore ouvert. Redemarre le PC puis recommence.' 'DocDot is still open. Restart your PC and try again.') }
 }
 
+# Reessaie pendant 10 s : l'ancienne application peut tenir un fichier un instant apres avoir rendu son verrou.
+function Reessayer([scriptblock]$geste) {
+    foreach ($essai in 1..40) {
+        try { & $geste; return } catch { if ($essai -eq 40) { throw }; Start-Sleep -Milliseconds 250 }
+    }
+}
+
+# Copie un fichier du moteur. Un fichier deja identique (la police) est laisse en place.
+function Copier([string]$nom) {
+    $source = Join-Path $PSScriptRoot "moteur\$nom"
+    $cible = Join-Path $Base $nom
+    if ((Test-Path -LiteralPath $cible) -and (Get-FileHash -LiteralPath $source).Hash -eq (Get-FileHash -LiteralPath $cible).Hash) { return }
+    Reessayer { Copy-Item -LiteralPath $source -Destination $cible -Force }
+    Unblock-File -LiteralPath $cible
+}
+
 # Lance le moteur sans boite de dialogue et renvoie son code (0 = tout va bien).
 function Moteur([string[]]$commande) {
     $env:DOCDOT_MUET = '1'
@@ -50,10 +66,7 @@ try {
         'Installer' {
             [void][IO.Directory]::CreateDirectory("$Base\icones")
             Arreter
-            foreach ($f in 'DocDot.cs', 'DocDot.ps1', 'Lanceur.vbs', 'Inter-SemiBold.ttf', 'Inter-LICENCE.txt') {
-                Copy-Item -LiteralPath (Join-Path $PSScriptRoot "moteur\$f") -Destination $Base -Force
-                Unblock-File -LiteralPath (Join-Path $Base $f)
-            }
+            foreach ($f in 'Inter-SemiBold.ttf', 'Inter-LICENCE.txt', 'DocDot.cs', 'DocDot.ps1', 'Lanceur.vbs') { Copier $f }
             Write-Host (T 'Preparation du moteur...' 'Preparing the engine...')
             # Premier test : si le moteur ne demarre pas, on s'arrete ici et l'ancienne version reste intacte.
             if ((Moteur 'icones', "$Base\icones") -ne 0) { throw (T "Le moteur ne demarre pas. Rien n'a ete retire. Voir $Base\journal.txt" "The engine doesn't start. Nothing was removed. See $Base\journal.txt") }
@@ -99,7 +112,7 @@ try {
             $HKCU.DeleteSubKeyTree($Cle, $false)
             $run = $HKCU.OpenSubKey($Demarrage, $true)
             if ($run) { $run.DeleteValue('DocDot', $false); $run.Close() }
-            if (Test-Path -LiteralPath $Base) { Remove-Item -LiteralPath $Base -Recurse -Force }
+            if (Test-Path -LiteralPath $Base) { Reessayer { Remove-Item -LiteralPath $Base -Recurse -Force } }
             Write-Host (T 'DocDot est desinstalle.' 'DocDot is uninstalled.') -ForegroundColor Green
         }
         'MenuDirect' {
